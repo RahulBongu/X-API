@@ -465,14 +465,22 @@ def run_loop(args) -> int:
                           allow_network=args.allow_network, db_path=db)
     model = args.model
     if model == "auto":
-        model = "subq" if ml.available(ml.subq_config()) else "offline"
+        if ml.available(ml.subq_config()):
+            model = "subq"
+        elif ml.ready(ml.nvidia_config()):
+            model = "nvidia"
+        else:
+            model = "offline"
     if model == "offline":
         client = OfflinePlannerClient()
     else:
         cfg = ml.provider_config(model)
         if not ml.available(cfg):
-            print(f"PROVIDER UNAVAILABLE: {cfg.api_key_env} is not set; cannot call {cfg.name}/{cfg.model}.")
+            print(f"PROVIDER UNAVAILABLE: {cfg.api_key_env} is not set; cannot call {cfg.name}/{cfg.model or '(no model)'}.")
             print("No silent fallback. Re-run with --model offline to use the deterministic planner.")
+            return 2
+        if not cfg.model:
+            print(f"MODEL REQUIRED: {cfg.name} needs an explicit model ID (NVIDIA_MODEL). See https://build.nvidia.com/models")
             return 2
         client = ml.ChatClient(cfg)
     loop = AgentLoop(client, runtime, max_steps=args.max_steps, guard=runtime.missing_reference)
@@ -485,9 +493,9 @@ def run_loop(args) -> int:
 
 def providers_cmd(args) -> int:
     import model_layer as ml
-    for cfg in (ml.subq_config(), ml.openrouter_config()):
-        print(f"{cfg.name}: model={cfg.model}  base={cfg.base_url}  key_env={cfg.api_key_env}  "
-              f"available={ml.available(cfg)}  tools={cfg.supports_tools}  vision={cfg.supports_vision}")
+    for cfg in (ml.subq_config(), ml.openrouter_config(), ml.nvidia_config()):
+        print(f"{cfg.name}: model={cfg.model or '(none selected)'}  base={cfg.base_url}  key_env={cfg.api_key_env}  "
+              f"available={ml.available(cfg)}  ready={ml.ready(cfg)}  tools={cfg.supports_tools}  vision={cfg.supports_vision}")
     return 0
 
 
@@ -500,7 +508,7 @@ def main() -> int:
     sub.add_parser("tools")
     p = sub.add_parser("providers"); p.set_defaults(fn=providers_cmd)
     p = sub.add_parser("loop"); p.add_argument("request")
-    p.add_argument("--model", default="auto", choices=["auto", "subq", "openrouter", "offline"])
+    p.add_argument("--model", default="auto", choices=["auto", "subq", "openrouter", "nvidia", "offline"])
     p.add_argument("--max-steps", type=int, default=6)
     p.add_argument("--allow-network", action="store_true")
     p.add_argument("--project")

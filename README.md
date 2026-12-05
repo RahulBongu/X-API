@@ -129,6 +129,7 @@ evidence label (`VERIFIED PRIMARY EVIDENCE`, `MIRROR-ATTRIBUTED`, `MIXED EVIDENC
 | Provider | Model | Endpoint | Key env |
 |---|---|---|---|
 | SubQ | `subq-savant-1.4` | `https://api.subq.ai/v1` | `SUBQ_API_KEY` |
+| NVIDIA NIM | select from the [API Catalog](https://build.nvidia.com/models) via `NVIDIA_MODEL` | `https://integrate.api.nvidia.com/v1` | `NVIDIA_API_KEY` |
 | OpenRouter (optional worker) | `stealth/tinsel-alpha` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
 | offline | deterministic planner | local | none |
 
@@ -136,6 +137,33 @@ evidence label (`VERIFIED PRIMARY EVIDENCE`, `MIRROR-ATTRIBUTED`, `MIXED EVIDENC
 Without a key, `loop` reports `PROVIDER UNAVAILABLE` and never silently pretends a model ran.
 The runtime is stdlib-only (urllib); no SDK is required. Tools are restricted: file reads
 inside the workspace, writes/tests only in a designated project, X hosts always blocked.
+
+### NVIDIA NIM
+
+NVIDIA NIM is a first-class provider using its documented OpenAI-compatible endpoint
+(`POST https://integrate.api.nvidia.com/v1/chat/completions`). Model IDs come from the
+NVIDIA API Catalog and must be chosen explicitly:
+
+```powershell
+$env:NVIDIA_MODEL = "meta/llama-3.3-70b-instruct"   # any catalog model ID
+py agent.py providers                              # shows availability without the key
+```
+
+The full secure workflow (hidden key input, request plan, cost approval, bounded smoke
+test, real tool-call loop, citation validation, cleanup):
+
+```powershell
+.\scripts\finalize.ps1 -Provider nvidia -Model "meta/llama-3.3-70b-instruct"
+```
+
+Tool calling is sent in the standard chat-completions format; it only works if the
+selected catalog model supports it. Per-model pricing is not assumed: the request plan
+reports cost as unknown and still requires approval. For a session-only manual run:
+
+```powershell
+$env:NVIDIA_API_KEY = "<key>"
+py agent.py loop "How is Proposition 4.1 stated?" --model nvidia
+```
 
 ### Controlled evaluation
 

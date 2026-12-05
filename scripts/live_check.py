@@ -58,13 +58,16 @@ def records_map() -> dict[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--provider", default="subq", choices=["subq", "openrouter"])
+    ap.add_argument("--provider", default="subq", choices=["subq", "openrouter", "nvidia"])
+    ap.add_argument("--model", default=None, help="override the provider model ID (e.g. an NVIDIA catalog ID)")
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--approve", action="store_true", help="explicit approval for billable requests")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     cfg = ml.provider_config(args.provider)
+    if args.model:
+        cfg.model = args.model
     if args.dry_run:
         print(json.dumps(plan(cfg, args.max_tokens), indent=2))
         return 0
@@ -74,6 +77,9 @@ def main() -> int:
     if not ml.available(cfg):
         print(f"PROVIDER UNAVAILABLE: {cfg.api_key_env} is not set.")
         return 3
+    if not cfg.model:
+        print(f"MODEL REQUIRED: select a model for {cfg.name} (NVIDIA_MODEL or --model). See https://build.nvidia.com/models")
+        return 2
 
     client = safe_client(cfg, max_tokens=args.max_tokens)
     summary: dict = {"provider": cfg.name, "model": cfg.model, "requests": []}

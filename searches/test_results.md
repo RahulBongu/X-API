@@ -1,6 +1,6 @@
 # Search-system test results
 
-Generated: 2026-12-05T17:39:36+00:00
+Generated: 2026-12-05T18:00:26+00:00
 
 Questions: 22. Each block shows the exact command and the unmodified output of
 `research_kb.py ask`, including its `[R####]` citations and the source URL/date/verification
@@ -672,12 +672,12 @@ SOURCES (original URLs and provenance):
 ## Test suite: `tests/test_kb.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp3_ef2om0\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpegk3vwy_\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpcsesmsqm\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpdjsrf1xi\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp0zlwpfg0\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpougljhn7\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpih57gfc_\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp_yl8j502\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpleu0w1o3\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpjeqmx75z\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp5zv6xwf_\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpl0iilj5_\test.sqlite3
 test_ask_citations (__main__.TestKB.test_ask_citations) ... ok
 test_changed_text_creates_version (__main__.TestKB.test_changed_text_creates_version) ... ok
 test_dedup_same_text_different_mirror (__main__.TestKB.test_dedup_same_text_different_mirror) ... ok
@@ -688,7 +688,7 @@ test_permitted_host (__main__.TestSafety.test_permitted_host) ... ok
 test_x_hosts_blocked (__main__.TestSafety.test_x_hosts_blocked) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.415s
+Ran 8 tests in 0.410s
 
 OK
 ```
@@ -713,7 +713,7 @@ test_snippet_only_claim (__main__.TestQuestions.test_snippet_only_claim) ... ok
 test_source_url_and_date (__main__.TestQuestions.test_source_url_and_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 14.369s
+Ran 15 tests in 15.530s
 
 OK
 ```
@@ -731,7 +731,7 @@ test_observations_extended (__main__.TestPhase8.test_observations_extended) ... 
 test_recovered_records_preserved (__main__.TestPhase8.test_recovered_records_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.769s
+Ran 8 tests in 0.760s
 
 OK
 ```
@@ -739,7 +739,7 @@ OK
 ## Test suite: `tests/test_targets.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpyby6bwnv\research\T-13ecf0101e56\data\kb.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpyi1zme1g\research\T-13ecf0101e56\data\kb.sqlite3
 test_isolated_init (__main__.TestNamespaces.test_isolated_init) ... ok
 test_legacy_reuse (__main__.TestNamespaces.test_legacy_reuse) ... ok
 test_placeholder_rejected (__main__.TestNormalize.test_placeholder_rejected) ... ok
@@ -748,7 +748,7 @@ test_stable_ids (__main__.TestNormalize.test_stable_ids) ... ok
 test_username_forms (__main__.TestNormalize.test_username_forms) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.084s
+Ran 6 tests in 0.166s
 
 OK
 ```
@@ -785,7 +785,7 @@ test_tool_failure_is_reported_not_fatal (__main__.TestAgent.test_tool_failure_is
 test_uncertainty_labels (__main__.TestAgent.test_uncertainty_labels) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 1.341s
+Ran 12 tests in 1.376s
 
 OK
 ```
@@ -800,7 +800,7 @@ test_retry_resets_only_one_step (__main__.TestOrchestrator.test_retry_resets_onl
 test_state_is_persisted_json (__main__.TestOrchestrator.test_state_is_persisted_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.470s
+Ran 5 tests in 0.581s
 
 OK
 ```
@@ -811,7 +811,7 @@ OK
 registered M0001: image/png (image), 40 bytes
 ERROR: --findings is required for a full or partial inspection.
 recorded M0001: kind=full inspected=True
-ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpt5fzhxsj\nope.png
+ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmp30yiblr6\nope.png
 registered M0001: image/png (image), 40 bytes
 ERROR: the local file no longer exists; refusing to record an inspection of inaccessible media.
 registered M0001: image/png (image), 40 bytes
@@ -826,7 +826,7 @@ test_register_is_idempotent (__main__.TestMediaIntake.test_register_is_idempoten
 test_video_metadata_only (__main__.TestMediaIntake.test_video_metadata_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.194s
+Ran 6 tests in 0.215s
 
 OK
 ```
@@ -871,7 +871,7 @@ test_x (test_mod.T.test_x) ... FAIL
 FAIL: test_x (test_mod.T.test_x)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\rahul\AppData\Local\Temp\tmprpdi7pzz\test_mod.py", line 5, in test_x
+  File "C:\Users\rahul\AppData\Local\Temp\tmpxybwyv2k\test_mod.py", line 5, in test_x
     self.assertEqual(f(), 2)
     ~~~~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 1 != 2
@@ -888,7 +888,7 @@ test_verify_against_real_sandbox (__main__.TestBuildOrchestrator.test_verify_aga
 test_verify_failing_project (__main__.TestBuildOrchestrator.test_verify_failing_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.289s
+Ran 5 tests in 1.337s
 
 OK
 ```
@@ -913,9 +913,15 @@ test_availability_reads_env_only (__main__.TestConfig.test_availability_reads_en
 test_config_dict_has_no_key (__main__.TestConfig.test_config_dict_has_no_key) ... ok
 test_provider_ids (__main__.TestConfig.test_provider_ids) ... ok
 test_redaction (__main__.TestConfig.test_redaction) ... ok
+test_auth_failure_not_retried_and_redacted (__main__.TestNvidiaProvider.test_auth_failure_not_retried_and_redacted) ... ok
+test_chat_completion_parsing (__main__.TestNvidiaProvider.test_chat_completion_parsing) ... ok
+test_config_and_readiness (__main__.TestNvidiaProvider.test_config_and_readiness) ... ok
+test_missing_key_raises_before_request (__main__.TestNvidiaProvider.test_missing_key_raises_before_request) ... ok
+test_retry_on_429 (__main__.TestNvidiaProvider.test_retry_on_429) ... ok
+test_tool_call_parsing (__main__.TestNvidiaProvider.test_tool_call_parsing) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.020s
+Ran 23 tests in 0.035s
 
 OK
 ```
@@ -945,7 +951,7 @@ test_unknown_tool_is_error (__main__.TestToolRuntime.test_unknown_tool_is_error)
 test_write_file_restricted_to_project (__main__.TestToolRuntime.test_write_file_restricted_to_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.548s
+Ran 20 tests in 0.592s
 
 OK
 ```
@@ -957,7 +963,7 @@ test_eval_runs_and_reports_metrics (__main__.TestEvalSuite.test_eval_runs_and_re
 test_task_set (__main__.TestEvalSuite.test_task_set) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.871s
+Ran 2 tests in 2.174s
 
 OK
 ```

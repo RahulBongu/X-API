@@ -47,10 +47,13 @@ nothing here requires it).
 
 ## Model configuration
 
-- Keys come only from environment variables (`SUBQ_API_KEY`, `OPENROUTER_API_KEY`);
-  they are never printed, stored or committed.
+- Keys come only from environment variables (`SUBQ_API_KEY`, `NVIDIA_API_KEY`,
+  `OPENROUTER_API_KEY`); they are never printed, stored or committed.
 - `subq-savant-1.4` coordinates research and hard reasoning. `stealth/tinsel-alpha`
   is an optional worker and is used only if its endpoint actually succeeds.
+- NVIDIA NIM is available as a first-class provider at
+  `https://integrate.api.nvidia.com/v1`; its model must be selected from the NVIDIA
+  API Catalog via `NVIDIA_MODEL` (no model is assumed).
 - Capabilities (tools, vision, structured output) are declared per provider and are
   conservative by default. Availability of a key does not prove the model works.
 - The loop, retrieval, storage and evaluation are provider-independent; no database

@@ -68,11 +68,25 @@ def openrouter_config() -> ProviderConfig:
                           notes="capabilities not verified; vision disabled until documented")
 
 
+def nvidia_config() -> ProviderConfig:
+    # NVIDIA NIM OpenAI-compatible endpoint (docs.api.nvidia.com, 2026-12-05).
+    # Model IDs come from the NVIDIA API Catalog and must be selected
+    # explicitly: NVIDIA_MODEL, e.g. "meta/llama-3.3-70b-instruct".
+    return ProviderConfig(name="nvidia", base_url="https://integrate.api.nvidia.com/v1",
+                          api_key_env="NVIDIA_API_KEY",
+                          model=os.environ.get("NVIDIA_MODEL", ""),
+                          supports_tools=True,
+                          supports_vision=os.environ.get("NVIDIA_VISION", "0") == "1",
+                          notes="select a catalog model via NVIDIA_MODEL; tools depend on that model")
+
+
 def provider_config(name: str) -> ProviderConfig:
     if name == "subq":
         return subq_config()
     if name == "openrouter":
         return openrouter_config()
+    if name == "nvidia":
+        return nvidia_config()
     raise ValueError(f"unknown provider: {name}")
 
 
@@ -82,6 +96,11 @@ def api_key(cfg: ProviderConfig) -> str | None:
 
 def available(cfg: ProviderConfig) -> bool:
     return bool(api_key(cfg))
+
+
+def ready(cfg: ProviderConfig) -> bool:
+    """A provider is usable only when its key AND a model ID are configured."""
+    return available(cfg) and bool(cfg.model)
 
 
 def redact(text: str, cfg: ProviderConfig | None = None) -> str:

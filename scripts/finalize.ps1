@@ -21,6 +21,9 @@
   .\scripts\finalize.ps1 -NonInteractive -SkipLive
 #>
 param(
+    [ValidateSet('subq', 'nvidia', 'openrouter')]
+    [string]$Provider = 'subq',
+    [string]$Model,
     [switch]$NonInteractive,
     [switch]$SkipLive,
     [switch]$ApproveLiveCosts,
@@ -37,6 +40,13 @@ $script:Exit = 0
 $script:LiveStatus = 'not requested'
 $script:Lines = @()
 $started = Get-Date
+
+$KeyEnv = switch ($Provider) {
+    'subq' { 'SUBQ_API_KEY' }
+    'nvidia' { 'NVIDIA_API_KEY' }
+    'openrouter' { 'OPENROUTER_API_KEY' }
+}
+$ModelEnv = if ($Provider -eq 'nvidia') { 'NVIDIA_MODEL' } else { $null }
 
 function Step([string]$Text) {
     Write-Host ""
@@ -78,15 +88,30 @@ try {
     if ($script:Exit -eq 1) { throw 'offline checks failed' }
 
     # 3. provider availability (never prints the key) -----------------------
-    Step "Provider availability"
-    $keyPresent = [bool]$env:SUBQ_API_KEY
-    Note "SUBQ_API_KEY: $(if ($keyPresent) { 'present in environment' } else { 'not set' })"
+    Step "Provider availability ($Provider)"
+    $keyPresent = [bool](Get-Item "Env:$KeyEnv" -ErrorAction SilentlyContinue)
+    Note "$($KeyEnv): $(if ($keyPresent) { 'present in environment' } else { 'not set' })"
     Note "OPENROUTER_API_KEY: $(if ($env:OPENROUTER_API_KEY) { 'present in environment' } else { 'not set' })"
+    if ($ModelEnv -and -not $SkipLive) {
+        if ($Model) { $env:NVIDIA_MODEL = $Model }
+        if (-not $env:NVIDIA_MODEL) {
+            if ($NonInteractive) {
+                Note "MODEL REQUIRED: pass -Model <catalog id> or set NVIDIA_MODEL. See https://build.nvidia.com/models" 'Red'
+                $script:Exit = 2
+                throw 'nvidia model missing'
+            }
+            Note "Select an NVIDIA API Catalog model at https://build.nvidia.com/models"
+            $entered = Read-Host "NVIDIA model ID (e.g. meta/llama-3.3-70b-instruct)"
+            if (-not $entered) { Note "No model selected." 'Red'; $script:Exit = 2; throw 'nvidia model missing' }
+            $env:NVIDIA_MODEL = $entered
+        }
+        Note "NVIDIA model: $($env:NVIDIA_MODEL)"
+    }
 
     # 4. optional secure key input -----------------------------------------
     if (-not $keyPresent -and -not $NonInteractive -and -not $SkipLive) {
         Step "Secure key input"
-        $secure = Read-Host "Paste SUBQ_API_KEY (hidden; Enter to skip)" -AsSecureString
+        $secure = Read-Host "Paste $($KeyEnv) (hidden; Enter to skip)" -AsSecureString
         $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
         try {
             $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
@@ -94,7 +119,7 @@ try {
             [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
         }
         if ($plain) {
-            $env:SUBQ_API_KEY = $plain
+            Set-Item -Path "Env:$KeyEnv" -Value $plain
             $script:KeyFromPrompt = $true
             $keyPresent = $true
             Note "Key accepted for this process only (not persisted)."
@@ -111,13 +136,14 @@ try {
         Note "Skipped by request; offline results above are complete."
     } elseif (-not $keyPresent) {
         $script:LiveStatus = 'unavailable (no key)'
-        Note "PROVIDER UNAVAILABLE: SUBQ_API_KEY is not set. Offline checks are complete."
+        Note "PROVIDER UNAVAILABLE: $($KeyEnv) is not set. Offline checks are complete."
         Note "Set it in your environment and re-run, or run interactively to enter it securely."
         Note "Use -SkipLive for an offline-only run (exit 0)." 
         $script:Exit = 3
     } else {
         Step "Request plan (bounded)"
-        $planOut = (& $pyCmd.Source scripts\live_check.py --dry-run --max-tokens $MaxTokens 2>&1) -join "`n"
+        $modelArg = if ($ModelEnv -and $env:NVIDIA_MODEL) { @('--model', $env:NVIDIA_MODEL) } else { @() }
+        $planOut = (& $pyCmd.Source scripts\live_check.py --dry-run --provider $Provider --max-tokens $MaxTokens @modelArg 2>&1) -join "`n"
         Write-Host $planOut
         $script:Lines += '```json'; $script:Lines += $planOut; $script:Lines += '```'
         $approved = $ApproveLiveCosts
@@ -131,11 +157,12 @@ try {
             }
         }
         if ($approved) {
-            & $pyCmd.Source scripts\live_check.py --approve --max-tokens $MaxTokens
+            & $pyCmd.Source scripts\live_check.py --approve --provider $Provider --max-tokens $MaxTokens @modelArg
             $liveRc = $LASTEXITCODE
             switch ($liveRc) {
                 0 { $script:LiveStatus = 'PASSED'; Note "Live smoke + tool loop: PASSED" 'Green' }
                 1 { $script:LiveStatus = 'validation failed'; Note "Live validation FAILED (citation validation)" 'Red'; $script:Exit = 1 }
+                2 { $script:LiveStatus = 'configuration error'; Note "Live check configuration error (model selection)" 'Red'; $script:Exit = 2 }
                 3 { $script:LiveStatus = 'provider unavailable'; Note "Provider unavailable during live call" 'Yellow'; $script:Exit = 3 }
                 default { $script:LiveStatus = "error ($liveRc)"; Note "Live check exited $liveRc" 'Red'; $script:Exit = 1 }
             }
@@ -162,17 +189,18 @@ catch {
 }
 finally {
     if ($script:KeyFromPrompt) {
-        Remove-Item Env:SUBQ_API_KEY -ErrorAction SilentlyContinue
+        Remove-Item "Env:$KeyEnv" -ErrorAction SilentlyContinue
         Write-Host "Process-scoped API key removed." -ForegroundColor DarkGray
     }
     $finished = Get-Date
+    $elapsed = $finished - $started
     $header = @(
         '# Finalization report',
         '',
         "- Generated: $($finished.ToString('yyyy-MM-dd HH:mm:ss zzz'))",
-        "- Duration: $([int]($finished - $started).TotalSeconds)s",
+        "- Duration: $([int]$elapsed.TotalSeconds)s",
         "- Exit code: $($script:Exit)",
-        "- Live provider status: $($script:LiveStatus)",
+        "- Live provider status: $($script:LiveStatus) ($Provider)",
         "- Records: 57 preserved (database not modified by this script)",
         "- Keys: never written to disk; process-scoped only",
         ''
@@ -180,7 +208,7 @@ finally {
     $dir = Split-Path -Parent $ReportPath
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
     ($header + $script:Lines + @('', '## Remaining external action', '',
-        '- If live validation was not performed: set SUBQ_API_KEY and re-run .\scripts\finalize.ps1 (it will ask for cost approval).',
+        "- If live validation was not performed: provide the $KeyEnv credential and re-run .\scripts\finalize.ps1 -Provider $Provider (it will ask for cost approval).",
         '- If media or X-native content is needed: supply the actual files or authorized export; mirrors cannot provide them.')) |
         Set-Content -Path $ReportPath -Encoding UTF8
     Write-Host ""

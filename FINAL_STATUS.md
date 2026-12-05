@@ -14,7 +14,7 @@ the only unfinished acceptance item, and it is blocked solely by a missing
 | Item | Result |
 |---|---|
 | Knowledge base | 57 records, `PRAGMA integrity_check` = ok, backup at `data/backups/kb_2026-12-05_pre-final.sqlite3` |
-| Test suites | 12 suites, 109 tests passing (8+15+8+6+5+12+5+6+5+17+20+2) |
+| Test suites | 12 suites, 115 tests passing (8+15+8+6+5+12+5+6+5+23+20+2) |
 | Golden evaluation (`agent.py eval`) | 15/15 |
 | Controlled evaluation (`eval_agent.py`) | 29/29 (3/3 held-out) |
 | E17 / E18 regressions | Fixed at root cause, covered by `test_math_notation_normalization` and `test_strict_matches_fill_with_ranked_or_candidates` |
@@ -28,6 +28,7 @@ the only unfinished acceptance item, and it is blocked solely by a missing
 |---|---|---|---|---|
 | SubQ | `subq-savant-1.4` | `https://api.subq.ai/v1` | `SUBQ_API_KEY` | **Adapter verified against official docs; live request NOT made (no key)** |
 | OpenRouter | `stealth/tinsel-alpha` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` | **Adapter present; not tested (no key); no comparison performed** |
+| NVIDIA NIM | selected from the API Catalog via `NVIDIA_MODEL` | `https://integrate.api.nvidia.com/v1` | `NVIDIA_API_KEY` | **Adapter added and mock-tested; live request NOT made (no key)** |
 
 ## Remaining external dependencies
 

@@ -178,5 +178,84 @@ class TestChatClient(unittest.TestCase):
         self.assertEqual(m.generate([], tools=[]).text, "two")
 
 
+class TestNvidiaProvider(unittest.TestCase):
+    """NVIDIA NIM adapter, fully mocked: no network, no real key."""
+
+    ENV = {"NVIDIA_API_KEY": "nv-test-key", "NVIDIA_MODEL": "meta/llama-3.3-70b-instruct"}
+
+    def setUp(self):
+        self.env = mock.patch.dict(os.environ, self.ENV, clear=True)
+        self.env.start()
+        self.addCleanup(self.env.stop)
+
+    def client(self, transport, **kw):
+        return ml.ChatClient(ml.nvidia_config(), transport=transport, sleep=lambda s: None, **kw)
+
+    def test_config_and_readiness(self):
+        cfg = ml.nvidia_config()
+        self.assertEqual(cfg.name, "nvidia")
+        self.assertEqual(cfg.base_url, "https://integrate.api.nvidia.com/v1")
+        self.assertEqual(cfg.api_key_env, "NVIDIA_API_KEY")
+        self.assertEqual(cfg.model, "meta/llama-3.3-70b-instruct")
+        self.assertTrue(ml.available(cfg))
+        self.assertTrue(ml.ready(cfg))
+        self.assertNotIn("nv-test-key", json.dumps(cfg.to_dict()))
+        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "nv-test-key"}, clear=True):
+            self.assertTrue(ml.available(ml.nvidia_config()))
+            self.assertFalse(ml.ready(ml.nvidia_config()))  # no model selected
+
+    def test_chat_completion_parsing(self):
+        seen = {}
+
+        def transport(url, headers, payload, timeout):
+            seen.update(url=url, headers=headers, payload=payload)
+            return 200, ok_body("nim answer", usage={"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10})
+
+        resp = self.client(transport).generate([{"role": "user", "content": "hi"}])
+        self.assertEqual(seen["url"], "https://integrate.api.nvidia.com/v1/chat/completions")
+        self.assertEqual(seen["headers"]["Authorization"], "Bearer nv-test-key")
+        self.assertEqual(seen["payload"]["model"], "meta/llama-3.3-70b-instruct")
+        self.assertEqual(resp.text, "nim answer")
+        self.assertEqual(resp.usage.total_tokens, 10)
+        self.assertEqual(resp.provider, "nvidia")
+
+    def test_tool_call_parsing(self):
+        tc = [{"id": "call_9", "type": "function",
+               "function": {"name": "kb_search", "arguments": "{\"query\": \"Bregman\", \"limit\": 2}"}}]
+        resp = self.client(lambda *a: (200, ok_body("", tool_calls=tc))).generate(
+            [{"role": "user", "content": "hi"}],
+            tools=[{"type": "function", "function": {"name": "kb_search"}}])
+        self.assertEqual(resp.tool_calls[0].id, "call_9")
+        self.assertEqual(resp.tool_calls[0].name, "kb_search")
+        self.assertEqual(resp.tool_calls[0].arguments, {"query": "Bregman", "limit": 2})
+
+    def test_auth_failure_not_retried_and_redacted(self):
+        c = self.client(lambda *a: (401, b"invalid key nv-test-key"))
+        with self.assertRaises(ml.ProviderError) as ctx:
+            c.generate([{"role": "user", "content": "hi"}])
+        self.assertFalse(ctx.exception.retryable)
+        self.assertEqual(c.requests_made, 1)
+        self.assertNotIn("nv-test-key", str(ctx.exception))
+
+    def test_retry_on_429(self):
+        statuses = [429, 200]
+
+        def transport(*a):
+            return statuses.pop(0), (ok_body("ok after retry") if not statuses else b"rate limited")
+
+        c = self.client(transport)
+        self.assertEqual(c.generate([{"role": "user", "content": "hi"}]).text, "ok after retry")
+        self.assertEqual(c.requests_made, 2)
+
+    def test_missing_key_raises_before_request(self):
+        calls = []
+        with mock.patch.dict(os.environ, {"NVIDIA_MODEL": "meta/llama-3.3-70b-instruct"}, clear=True):
+            c = self.client(lambda *a: calls.append(1) or (200, ok_body()))
+            with self.assertRaises(ml.ProviderError) as ctx:
+                c.generate([{"role": "user", "content": "hi"}])
+        self.assertIn("NVIDIA_API_KEY", str(ctx.exception))
+        self.assertEqual(calls, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
