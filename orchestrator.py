@@ -99,7 +99,7 @@ def run_step(step: dict, t: dict) -> dict:
         return {"media_references": len(m), "media_inspected": sum(1 for x in m if x.get("inspected")),
                 "note": "Media are reference-only unless the actual file was supplied and viewed."}
     if kind == "retrieval_smoke":
-        out = agent.run_ask("Bregman projection theorem")
+        out = agent.run_ask("Bregman projection theorem", target=t["raw"])
         ids = [s["id"] for s in out["sources"]]
         if not ids:
             raise RuntimeError("probe question returned no sources")

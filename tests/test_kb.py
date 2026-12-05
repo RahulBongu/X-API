@@ -67,6 +67,13 @@ class TestKB(unittest.TestCase):
         old = self.con.execute("SELECT superseded FROM records WHERE canonical_url=?", ("https://a.example/3",)).fetchone()
         self.assertEqual(old["superseded"], 1)
 
+    def test_import_without_url_is_idempotent(self):
+        # Same text, no URL: the key must derive from content, not from time.
+        first = self.add(None, "Unique text imported without a source URL.")
+        second = self.add(None, "Unique text imported without a source URL.")
+        self.assertTrue(first.startswith("new:"), first)
+        self.assertTrue(second.startswith("unchanged:"), second)
+
     def test_fts_search_and_filters(self):
         self.add("https://a.example/4", "A long article about Bregman projection and arbitrage.",
                  source_type="rattibha_mirror", date="2026-04-08", topics=["arbitrage"])

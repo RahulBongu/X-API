@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.sqlite3-wal
 *.sqlite3-shm
+data/backups/

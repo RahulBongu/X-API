@@ -147,7 +147,61 @@ Current result: **29/29 passed (3/3 held-out)**; 22/22 citation checks and 22/22
 uncertainty checks. Provider comparison is blocked while no API keys are configured.
 Phase 10 record: `searches/phase10_verification.md`.
 
-### New targets
+### Final setup and verification (one command)
+
+```powershell
+.\scripts\finalize.ps1
+```
+
+It verifies Python/workspace/config, runs all 12 suites and the golden eval,
+checks provider keys without printing them, optionally accepts a hidden key
+input (process-scoped only), shows the bounded request plan and asks before any
+billable call, runs the live smoke + real tool-call test when approved, then runs
+the final regression and writes `searches/finalize_report.md`.
+
+Exit codes: `0` success (or live explicitly skipped), `1` test/eval failure,
+`2` configuration failure, `3` live validation requested but provider unavailable.
+
+```powershell
+.\scripts\finalize.ps1 -NonInteractive -SkipLive   # CI / offline-only, never prompts
+```
+
+## Backup and recovery
+
+```powershell
+Copy-Item data\kb.sqlite3 data\backups\kb_manual.sqlite3
+py -c "import sqlite3; print(sqlite3.connect(r'data/backups/kb_manual.sqlite3').execute('PRAGMA integrity_check').fetchone()[0])"
+Copy-Item data\backups\kb_manual.sqlite3 data\kb.sqlite3 -Force   # restore
+py research_kb.py stats
+```
+
+`data/backups/` is gitignored. The KB is fully rebuildable from
+`data/extracted/*.json` with `py research_kb.py init --reset; py research_kb.py ingest;
+py migrate.py`.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `PROVIDER UNAVAILABLE` | `SUBQ_API_KEY` not set. Set it and retry; nothing was sent. |
+| HTTP 400 `unsupported_value` | `temperature` sent to SubQ. Omit it (the adapter does by default). |
+| `content: null`, `finish_reason: length` | Reasoning consumed `max_tokens`. Omit `max_tokens` or set it above 16,000. |
+| `NO EVIDENCE` / `INSUFFICIENT EVIDENCE` | The archive genuinely lacks the answer; import material or accept the limit. |
+| DuckDuckGo/Mojeek challenge | Search providers are blocked. Do not bypass; use permitted mirrors or user-supplied material. |
+| Cloudflare 403 on Rattibha | Direct scripted access is blocked by design; use the web fetch tool or supplied text. |
+
+## Cost and execution limits
+
+- Billable calls never happen without an explicit approval (`-ApproveLiveCosts`
+  or an interactive `y`). Noninteractive mode never auto-approves.
+- The live check is bounded: at most 4 requests, `--max-tokens 512` by default,
+  3 loop steps and 3 tool calls. Documented pricing is $0.10/M input and $0.50/M
+  output, so a bounded run costs well under one cent.
+- `AgentLoop` enforces `max_steps`, `max_tool_calls`, a request limit, context
+  trimming and cooperative cancellation.
+
+## New targets
+
 
 ```powershell
 py targets.py normalize '@some_user'      # or a post URL / numeric post ID
@@ -211,19 +265,19 @@ the ranked intake manifest in `data/next_round.md`.
 
 ## Test results (2026-12-05)
 
-- `tests/test_kb.py`: 7 tests, OK.
+- `tests/test_kb.py`: 8 tests, OK.
 - `tests/test_retrieval.py`: 15 tests, OK.
 - `tests/test_phase8.py`: 8 tests, OK.
 - `tests/test_targets.py`: 6 tests, OK.
 - `tests/test_archive.py`: 5 tests, OK (media references are never marked inspected; coverage honesty).
-- `tests/test_agent.py`: 9 tests, OK (citations, uncertainty labels, target scoping, idempotent memory, no code execution, tool-failure handling, no secret leakage, golden eval).
+- `tests/test_agent.py`: 12 tests, OK.
 - `tests/test_orchestrator.py`: 5 tests, OK (persistent state, retries, coverage).
 - `tests/test_media_intake.py`: 6 tests, OK (idempotent registration; inspection refused for missing files).
 - `tests/test_build.py`: 5 tests, OK (evidence mapping, check, verify pass/fail).
-- `tests/test_model_layer.py`: 16 tests, OK (config/redaction, retries, tool calls, vision gating, limits).
-- `tests/test_agent_loop.py`: 16 tests, OK (tool result feeds next step, citation checks, tool failures, budgets, sandbox guards, cancellation, guard).
+- `tests/test_model_layer.py`: 17 tests, OK (config/redaction, retries, tool calls, vision gating, limits).
+- `tests/test_agent_loop.py`: 20 tests, OK (target DB isolation, context trimming, sandbox guards, cancellation).
 - `tests/test_eval.py`: 2 tests, OK (task coverage and honest metrics).
-- Overall: 12 suites, 104 tests passing. Phase 9 details: `searches/phase9_verification.md`;
+- Overall: 12 suites, 109 tests passing. Phase 9 details: `searches/phase9_verification.md`;
   Phase 10 details: `searches/phase10_verification.md`.
 - 22 questions run; every citation resolved to a real record with matching URL/date;
   no tracebacks. Full output: `searches/test_results.md`.

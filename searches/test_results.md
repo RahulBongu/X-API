@@ -1,6 +1,6 @@
 # Search-system test results
 
-Generated: 2026-12-05T17:03:58+00:00
+Generated: 2026-12-05T17:39:36+00:00
 
 Questions: 22. Each block shows the exact command and the unmodified output of
 `research_kb.py ask`, including its `[R####]` citations and the source URL/date/verification
@@ -672,21 +672,23 @@ SOURCES (original URLs and provenance):
 ## Test suite: `tests/test_kb.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpx12437wh\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpb5f11ky6\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmplvnhwbp4\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp5yhz1dfb\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmprxuq93u7\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp3_ef2om0\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpegk3vwy_\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpcsesmsqm\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpdjsrf1xi\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp0zlwpfg0\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpougljhn7\test.sqlite3
 test_ask_citations (__main__.TestKB.test_ask_citations) ... ok
 test_changed_text_creates_version (__main__.TestKB.test_changed_text_creates_version) ... ok
 test_dedup_same_text_different_mirror (__main__.TestKB.test_dedup_same_text_different_mirror) ... ok
 test_dedup_same_url_and_same_text (__main__.TestKB.test_dedup_same_url_and_same_text) ... ok
 test_fts_search_and_filters (__main__.TestKB.test_fts_search_and_filters) ... ok
+test_import_without_url_is_idempotent (__main__.TestKB.test_import_without_url_is_idempotent) ... ok
 test_permitted_host (__main__.TestSafety.test_permitted_host) ... ok
 test_x_hosts_blocked (__main__.TestSafety.test_x_hosts_blocked) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.265s
+Ran 8 tests in 0.415s
 
 OK
 ```
@@ -711,7 +713,7 @@ test_snippet_only_claim (__main__.TestQuestions.test_snippet_only_claim) ... ok
 test_source_url_and_date (__main__.TestQuestions.test_source_url_and_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 14.884s
+Ran 15 tests in 14.369s
 
 OK
 ```
@@ -729,7 +731,7 @@ test_observations_extended (__main__.TestPhase8.test_observations_extended) ... 
 test_recovered_records_preserved (__main__.TestPhase8.test_recovered_records_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.753s
+Ran 8 tests in 0.769s
 
 OK
 ```
@@ -737,7 +739,7 @@ OK
 ## Test suite: `tests/test_targets.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpjwl6f0tn\research\T-13ecf0101e56\data\kb.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpyby6bwnv\research\T-13ecf0101e56\data\kb.sqlite3
 test_isolated_init (__main__.TestNamespaces.test_isolated_init) ... ok
 test_legacy_reuse (__main__.TestNamespaces.test_legacy_reuse) ... ok
 test_placeholder_rejected (__main__.TestNormalize.test_placeholder_rejected) ... ok
@@ -746,7 +748,7 @@ test_stable_ids (__main__.TestNormalize.test_stable_ids) ... ok
 test_username_forms (__main__.TestNormalize.test_username_forms) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.075s
+Ran 6 tests in 0.084s
 
 OK
 ```
@@ -761,7 +763,7 @@ test_required_documents_exist (__main__.TestArchiveArtifacts.test_required_docum
 test_resources_and_search_log (__main__.TestArchiveArtifacts.test_resources_and_search_log) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.008s
+Ran 5 tests in 0.009s
 
 OK
 ```
@@ -783,7 +785,7 @@ test_tool_failure_is_reported_not_fatal (__main__.TestAgent.test_tool_failure_is
 test_uncertainty_labels (__main__.TestAgent.test_uncertainty_labels) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 1.234s
+Ran 12 tests in 1.341s
 
 OK
 ```
@@ -798,7 +800,7 @@ test_retry_resets_only_one_step (__main__.TestOrchestrator.test_retry_resets_onl
 test_state_is_persisted_json (__main__.TestOrchestrator.test_state_is_persisted_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.456s
+Ran 5 tests in 0.470s
 
 OK
 ```
@@ -809,7 +811,7 @@ OK
 registered M0001: image/png (image), 40 bytes
 ERROR: --findings is required for a full or partial inspection.
 recorded M0001: kind=full inspected=True
-ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpcfqrku15\nope.png
+ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpt5fzhxsj\nope.png
 registered M0001: image/png (image), 40 bytes
 ERROR: the local file no longer exists; refusing to record an inspection of inaccessible media.
 registered M0001: image/png (image), 40 bytes
@@ -824,7 +826,7 @@ test_register_is_idempotent (__main__.TestMediaIntake.test_register_is_idempoten
 test_video_metadata_only (__main__.TestMediaIntake.test_video_metadata_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.174s
+Ran 6 tests in 0.194s
 
 OK
 ```
@@ -869,13 +871,13 @@ test_x (test_mod.T.test_x) ... FAIL
 FAIL: test_x (test_mod.T.test_x)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\rahul\AppData\Local\Temp\tmp7cpplutv\test_mod.py", line 5, in test_x
+  File "C:\Users\rahul\AppData\Local\Temp\tmprpdi7pzz\test_mod.py", line 5, in test_x
     self.assertEqual(f(), 2)
     ~~~~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 1 != 2
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.001s
 
 FAILED (failures=1)
 
@@ -886,7 +888,7 @@ test_verify_against_real_sandbox (__main__.TestBuildOrchestrator.test_verify_aga
 test_verify_failing_project (__main__.TestBuildOrchestrator.test_verify_failing_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.204s
+Ran 5 tests in 1.289s
 
 OK
 ```
@@ -913,7 +915,7 @@ test_provider_ids (__main__.TestConfig.test_provider_ids) ... ok
 test_redaction (__main__.TestConfig.test_redaction) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.032s
+Ran 17 tests in 0.020s
 
 OK
 ```
@@ -929,17 +931,21 @@ test_offline_planner_end_to_end (__main__.TestAgentLoop.test_offline_planner_end
 test_tool_failure_reported (__main__.TestAgentLoop.test_tool_failure_reported) ... ok
 test_tool_result_enters_next_step (__main__.TestAgentLoop.test_tool_result_enters_next_step) ... ok
 test_unknown_citation_flagged (__main__.TestAgentLoop.test_unknown_citation_flagged) ... ok
+test_context_trimming_bounds_messages (__main__.TestToolRuntime.test_context_trimming_bounds_messages) ... ok
 test_fetch_blocked_by_default (__main__.TestToolRuntime.test_fetch_blocked_by_default) ... ok
+test_fetch_ssrf_guard (__main__.TestToolRuntime.test_fetch_ssrf_guard) ... ok
 test_fetch_x_host_blocked_even_with_network (__main__.TestToolRuntime.test_fetch_x_host_blocked_even_with_network) ... ok
+test_file_read_blocks_git_internals (__main__.TestToolRuntime.test_file_read_blocks_git_internals) ... ok
 test_file_read_restricted_to_workspace (__main__.TestToolRuntime.test_file_read_restricted_to_workspace) ... ok
 test_kb_search_returns_real_records (__main__.TestToolRuntime.test_kb_search_returns_real_records) ... ok
 test_run_tests_command_allowlist (__main__.TestToolRuntime.test_run_tests_command_allowlist) ... ok
 test_specs_only_real_tools (__main__.TestToolRuntime.test_specs_only_real_tools) ... ok
+test_tool_runtime_uses_target_db (__main__.TestToolRuntime.test_tool_runtime_uses_target_db) ... ok
 test_unknown_tool_is_error (__main__.TestToolRuntime.test_unknown_tool_is_error) ... ok
 test_write_file_restricted_to_project (__main__.TestToolRuntime.test_write_file_restricted_to_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.446s
+Ran 20 tests in 0.548s
 
 OK
 ```
@@ -951,7 +957,7 @@ test_eval_runs_and_reports_metrics (__main__.TestEvalSuite.test_eval_runs_and_re
 test_task_set (__main__.TestEvalSuite.test_task_set) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.928s
+Ran 2 tests in 1.871s
 
 OK
 ```

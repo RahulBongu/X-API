@@ -457,8 +457,12 @@ def evaluate() -> int:
 def run_loop(args) -> int:
     from agent_loop import AgentLoop, OfflinePlannerClient, ToolRuntime
     import model_layer as ml
+    db, _, tinfo = resolve_db(getattr(args, "target", None))
+    if not db.exists():
+        print(f"NO ARCHIVE: no database exists for this target ({db}). Initialize it with targets.py.")
+        return 2
     runtime = ToolRuntime(project_root=Path(args.project) if args.project else None,
-                          allow_network=args.allow_network)
+                          allow_network=args.allow_network, db_path=db)
     model = args.model
     if model == "auto":
         model = "subq" if ml.available(ml.subq_config()) else "offline"
@@ -500,6 +504,7 @@ def main() -> int:
     p.add_argument("--max-steps", type=int, default=6)
     p.add_argument("--allow-network", action="store_true")
     p.add_argument("--project")
+    p.add_argument("--target", help="username, profile URL or post ID selecting the archive/namespace")
     p.set_defaults(fn=run_loop)
     args = ap.parse_args()
     if args.cmd == "providers" or args.cmd == "loop":

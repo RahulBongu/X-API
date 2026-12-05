@@ -14,8 +14,11 @@ Safety rules enforced by ToolRuntime:
 """
 from __future__ import annotations
 
+import contextlib
+import ipaddress
 import json
 import re
+import socket
 import subprocess
 import sys
 import urllib.parse
@@ -48,14 +51,27 @@ Rules:
 
 class ToolRuntime:
     def __init__(self, workspace: Path = ROOT, project_root: Path | None = None,
-                 allow_network: bool = False, max_fetch: int = 3, timeout: int = 60):
+                 allow_network: bool = False, max_fetch: int = 3, timeout: int = 60,
+                 db_path: Path | None = None):
         self.workspace = Path(workspace).resolve()
         self.project_root = Path(project_root).resolve() if project_root else None
         self.allow_network = allow_network
         self.max_fetch = max_fetch
         self.timeout = timeout
+        self.db_path = Path(db_path) if db_path else None
         self.fetches = 0
         self.calls: list[dict] = []
+
+    @contextlib.contextmanager
+    def _db(self):
+        """Bind the knowledge-base module to this runtime's target database only."""
+        old = kb.DB
+        if self.db_path:
+            kb.DB = self.db_path
+        try:
+            yield
+        finally:
+            kb.DB = old
 
     # -- path guards ------------------------------------------------------
     def _inside(self, base: Path, path: str) -> Path:
@@ -66,19 +82,20 @@ class ToolRuntime:
 
     # -- tool implementations ---------------------------------------------
     def kb_search(self, query: str, limit: int = 5) -> dict:
-        db = agent.resolve_db(None)[0]
-        con = kb.connect()
-        try:
-            return agent.tool_search_kb(con, query, min(int(limit), 10))
-        finally:
-            con.close()
+        with self._db():
+            con = kb.connect()
+            try:
+                return agent.tool_search_kb(con, query, min(int(limit), 10))
+            finally:
+                con.close()
 
     def kb_get_record(self, record_id: str) -> dict:
-        con = kb.connect()
-        try:
-            return agent.tool_get_record(con, record_id)
-        finally:
-            con.close()
+        with self._db():
+            con = kb.connect()
+            try:
+                return agent.tool_get_record(con, record_id)
+            finally:
+                con.close()
 
     def kb_coverage(self) -> dict:
         return agent.tool_coverage()
@@ -94,16 +111,21 @@ class ToolRuntime:
         return agent.tool_media()
 
     def missing_reference(self, question: str) -> str | None:
-        con = kb.connect()
-        try:
-            return kb.absent_reference(con, question)
-        finally:
-            con.close()
+        with self._db():
+            con = kb.connect()
+            try:
+                return kb.absent_reference(con, question)
+            finally:
+                con.close()
 
     def file_read(self, path: str, max_chars: int = 4000) -> dict:
         p = self._inside(self.workspace, path)
+        if any(part == ".git" for part in p.relative_to(self.workspace).parts):
+            return {"error": "reading .git internals is not permitted"}
         if not p.exists() or not p.is_file():
             return {"error": f"file not found: {path}"}
+        if p.stat().st_size > 2_000_000:
+            return {"error": "file too large"}
         text = p.read_text(encoding="utf-8", errors="replace")
         return {"path": str(p.relative_to(self.workspace)), "chars": len(text), "text": text[:max_chars]}
 
@@ -116,6 +138,16 @@ class ToolRuntime:
         if self.fetches >= self.max_fetch:
             return {"error": f"fetch limit reached ({self.max_fetch})"}
         p = urllib.parse.urlparse(url)
+        # SSRF guard: never fetch loopback/private/link-local/reserved hosts.
+        try:
+            infos = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80))
+            for info in infos:
+                ip = ipaddress.ip_address(info[4][0])
+                if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+                        or ip.is_multicast or ip.is_unspecified):
+                    return {"error": f"blocked: host resolves to non-public address {ip}"}
+        except (socket.gaierror, ValueError) as exc:
+            return {"error": f"blocked: cannot resolve host ({exc})"}
         try:
             robots = urllib.robotparser.RobotFileParser()
             robots.set_url(f"{p.scheme}://{p.netloc}/robots.txt")
@@ -213,7 +245,7 @@ def compact(obj, limit: int = 1200):
 class AgentLoop:
     def __init__(self, client, runtime: ToolRuntime, max_steps: int = 8, max_tool_calls: int = 12,
                  cancel=None, memory: bool = True, system_prompt: str = SYSTEM_PROMPT,
-                 guard=None):
+                 guard=None, max_context_chars: int = 300_000):
         self.client = client
         self.runtime = runtime
         self.max_steps = max_steps
@@ -222,6 +254,24 @@ class AgentLoop:
         self.memory = memory
         self.system_prompt = system_prompt
         self.guard = guard
+        self.max_context_chars = max_context_chars
+
+    @staticmethod
+    def _size(messages: list[dict]) -> int:
+        return sum(len(str(m.get("content") or "")) for m in messages)
+
+    def _trim(self, messages: list[dict]) -> list[dict]:
+        """Drop oldest exchanges (never the system/user head) to bound context."""
+        messages = list(messages)
+        while self._size(messages) > self.max_context_chars and len(messages) > 2:
+            i = 2
+            if messages[i].get("role") == "assistant" and messages[i].get("tool_calls"):
+                del messages[i]
+                while i < len(messages) and messages[i].get("role") == "tool":
+                    del messages[i]
+            else:
+                del messages[i]
+        return messages
 
     def _records_seen(self) -> set[str]:
         seen = set()
@@ -262,7 +312,7 @@ class AgentLoop:
             if self.cancel:
                 self.cancel.raise_if_cancelled()
             steps += 1
-            resp = self.client.generate(messages, tools=self.runtime.specs())
+            resp = self.client.generate(self._trim(messages), tools=self.runtime.specs())
             usage = getattr(self.client, "usage", None)
             if resp.tool_calls:
                 if tool_calls >= self.max_tool_calls:

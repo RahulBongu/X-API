@@ -56,9 +56,26 @@ nothing here requires it).
 - The loop, retrieval, storage and evaluation are provider-independent; no database
   code depends on a model.
 
+## Security invariants
+
+- Keys only from environment variables; never in arguments, files, logs, reports,
+  git history or memory. `model_layer.redact()` strips them from error text.
+- `fetch_page` blocks X-family hosts and private/loopback/link-local addresses
+  (SSRF guard), respects robots.txt, and is capped per run.
+- `file_read` is confined to the workspace and refuses `.git` internals.
+- `write_file`/`run_tests` are confined to the designated project root; tests are
+  limited to `python -m unittest` or `python -m pytest`.
+- No tool executes third-party repository code.
+- Billable model calls require explicit approval; noninteractive runs never
+  auto-approve them.
+- No automatic push, deploy or publish.
+
 ## Commands
 
 ```powershell
+# one-command finalization (offline + optional live)
+.\scripts\finalize.ps1
+.\scripts\finalize.ps1 -NonInteractive -SkipLive
 # model layer (Phase 9)
 py agent.py providers
 py agent.py loop "question" --model offline       # no key needed

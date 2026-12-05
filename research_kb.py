@@ -134,8 +134,11 @@ def upsert(con: sqlite3.Connection, rec: dict) -> str:
     text = (rec.get("text") or "").strip()
     if not text:
         return "empty"
-    key = canonical(rec.get("canonical_url") or rec.get("source_urls", [None])[0])
     chash = rec.get("content_hash") or text_hash(text)
+    raw_url = rec.get("canonical_url") or (rec.get("source_urls") or [None])[0]
+    # Deterministic fallback: importing the same text twice without a URL must
+    # deduplicate, so the key derives from the content hash, not from time.
+    key = canonical(raw_url) if raw_url else "user-input:" + chash
     urls = list(dict.fromkeys([rec.get("canonical_url")] + list(rec.get("source_urls") or [])))
     urls = [u for u in urls if u]
 

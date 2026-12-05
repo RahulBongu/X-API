@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ import agent_loop  # noqa: E402
 from model_layer import MockChatClient, ModelResponse, ToolCall  # noqa: E402
 
 SANDBOX = ROOT / "sandbox" / "citation_checker"
+DB_MAIN = ROOT / "data" / "kb.sqlite3"
 
 
 class TestToolRuntime(unittest.TestCase):
@@ -67,6 +69,52 @@ class TestToolRuntime(unittest.TestCase):
         rt = agent_loop.ToolRuntime(allow_network=True)
         for url in ("https://x.com/RohOnChain", "https://twitter.com/i/web/status/1", "https://t.co/x"):
             self.assertIn("blocked", rt.call("fetch_page", {"url": url})["error"])
+
+    def test_tool_runtime_uses_target_db(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "other.sqlite3"
+            shutil.copy(DB_MAIN, db)
+            con = sqlite3.connect(db)
+            con.execute("INSERT INTO records(id,dedup_key,content_hash,canonical_url,source_type,verification_status,text,text_chars,collected_at) "
+                        "VALUES('R9001','https://other.test/9','h9','https://other.test/9','user_import','user_provided_unverified','ZZTOPMARKER unique isolated text',30,'2026-12-05')")
+            con.commit(); con.close()
+            isolated = agent_loop.ToolRuntime(db_path=db)
+            self.assertIn("R9001", [r["id"] for r in isolated.call("kb_search", {"query": "ZZTOPMARKER", "limit": 3})["results"]])
+            main = agent_loop.ToolRuntime()
+            self.assertNotIn("R9001", [r["id"] for r in main.call("kb_search", {"query": "ZZTOPMARKER", "limit": 3})["results"]])
+
+    def test_file_read_blocks_git_internals(self):
+        res = self.rt.call("file_read", {"path": ".git/config"})
+        self.assertIn("not permitted", res["error"])
+
+    def test_fetch_ssrf_guard(self):
+        rt = agent_loop.ToolRuntime(allow_network=True)
+        for url in ("http://127.0.0.1/x", "http://localhost:8080/x", "http://169.254.169.254/latest/meta-data"):
+            res = rt.call("fetch_page", {"url": url})
+            self.assertIn("blocked", res.get("error", ""), url)
+
+    def test_context_trimming_bounds_messages(self):
+        seen = {}
+
+        def transport(messages, tools=None, **kw):
+            seen["size"] = sum(len(str(m.get("content") or "")) for m in messages)
+            return ModelResponse(text="done")
+
+        class BigClient:
+            def generate(self, messages, tools=None, **kw):
+                seen["size"] = sum(len(str(m.get("content") or "")) for m in messages)
+                return ModelResponse(text="done")
+        # Simulate a long history by using a tool that returns a large result and a tiny budget.
+        rt = agent_loop.ToolRuntime()
+        loop = agent_loop.AgentLoop(BigClient(), rt, memory=False, max_context_chars=1500)
+        msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"},
+                {"role": "assistant", "content": "a1"}, {"role": "tool", "content": "x" * 4000, "tool_call_id": "1"},
+                {"role": "assistant", "content": "a2"}, {"role": "tool", "content": "y" * 4000, "tool_call_id": "2"}]
+        trimmed = loop._trim(msgs)
+        self.assertLessEqual(loop._size(trimmed), 1500)
+        self.assertEqual(trimmed[0]["role"], "system")
+        self.assertEqual(trimmed[1]["role"], "user")
 
     def test_unknown_tool_is_error(self):
         self.assertIn("unknown", self.rt.call("rm_rf", {})["error"])
