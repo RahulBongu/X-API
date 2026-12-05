@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-05T16:58:30Z",
+  "run_at": "2026-12-05T17:05:19Z",
   "tasks": 29,
-  "passed": 27,
+  "passed": 29,
   "held_out_tasks": 3,
   "held_out_passed": 3,
   "categories": {
@@ -14,7 +14,7 @@
       "uncertainty_checked": 5,
       "uncertainty_ok": 5,
       "tool_errors": 0,
-      "latency_ms": 129
+      "latency_ms": 177
     },
     "exact_source_retrieval": {
       "total": 3,
@@ -25,7 +25,7 @@
       "uncertainty_checked": 3,
       "uncertainty_ok": 3,
       "tool_errors": 0,
-      "latency_ms": 76
+      "latency_ms": 140
     },
     "conflicting_observations": {
       "total": 3,
@@ -36,7 +36,7 @@
       "uncertainty_checked": 3,
       "uncertainty_ok": 3,
       "tool_errors": 0,
-      "latency_ms": 104
+      "latency_ms": 147
     },
     "unsupported_missing": {
       "total": 4,
@@ -47,18 +47,18 @@
       "uncertainty_checked": 4,
       "uncertainty_ok": 4,
       "tool_errors": 0,
-      "latency_ms": 52
+      "latency_ms": 63
     },
     "technical_reasoning": {
       "total": 4,
-      "passed": 2,
+      "passed": 4,
       "held_out": 0,
       "citation_checked": 4,
       "citation_valid": 4,
       "uncertainty_checked": 4,
       "uncertainty_ok": 4,
       "tool_errors": 0,
-      "latency_ms": 116
+      "latency_ms": 171
     },
     "citation_correctness": {
       "total": 3,
@@ -80,7 +80,7 @@
       "uncertainty_checked": 3,
       "uncertainty_ok": 3,
       "tool_errors": 2,
-      "latency_ms": 6
+      "latency_ms": 7
     },
     "image_analysis": {
       "total": 2,
@@ -102,7 +102,7 @@
       "uncertainty_checked": 2,
       "uncertainty_ok": 2,
       "tool_errors": 0,
-      "latency_ms": 601
+      "latency_ms": 660
     }
   },
   "results": [
@@ -117,7 +117,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 24,
+      "latency_ms": 31,
       "usage": null,
       "notes": []
     },
@@ -132,7 +132,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 31,
+      "latency_ms": 35,
       "usage": null,
       "notes": []
     },
@@ -147,7 +147,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 31,
+      "latency_ms": 30,
       "usage": null,
       "notes": []
     },
@@ -162,7 +162,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 22,
+      "latency_ms": 46,
       "usage": null,
       "notes": []
     },
@@ -177,7 +177,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 21,
+      "latency_ms": 35,
       "usage": null,
       "notes": []
     },
@@ -192,7 +192,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 24,
+      "latency_ms": 53,
       "usage": null,
       "notes": []
     },
@@ -207,7 +207,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 31,
+      "latency_ms": 49,
       "usage": null,
       "notes": []
     },
@@ -222,7 +222,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 21,
+      "latency_ms": 38,
       "usage": null,
       "notes": []
     },
@@ -237,7 +237,7 @@
       "citation_valid": null,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 38,
+      "latency_ms": 48,
       "usage": null,
       "notes": []
     },
@@ -252,7 +252,7 @@
       "citation_valid": null,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 29,
+      "latency_ms": 50,
       "usage": null,
       "notes": []
     },
@@ -267,7 +267,7 @@
       "citation_valid": null,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 37,
+      "latency_ms": 49,
       "usage": null,
       "notes": []
     },
@@ -282,7 +282,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 4,
+      "latency_ms": 5,
       "usage": null,
       "notes": []
     },
@@ -297,7 +297,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 10,
+      "latency_ms": 13,
       "usage": null,
       "notes": []
     },
@@ -312,7 +312,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 18,
+      "latency_ms": 21,
       "usage": null,
       "notes": []
     },
@@ -327,7 +327,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 20,
+      "latency_ms": 24,
       "usage": null,
       "notes": []
     },
@@ -342,7 +342,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 31,
+      "latency_ms": 43,
       "usage": null,
       "notes": []
     },
@@ -351,15 +351,13 @@
       "category": "technical_reasoning",
       "mode": "ask",
       "held_out": false,
-      "passed": false,
-      "missing": [
-        "R0035"
-      ],
+      "passed": true,
+      "missing": [],
       "forbidden_present": [],
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 30,
+      "latency_ms": 45,
       "usage": null,
       "notes": []
     },
@@ -368,15 +366,13 @@
       "category": "technical_reasoning",
       "mode": "ask",
       "held_out": false,
-      "passed": false,
-      "missing": [
-        "R0040"
-      ],
+      "passed": true,
+      "missing": [],
       "forbidden_present": [],
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 25,
+      "latency_ms": 39,
       "usage": null,
       "notes": []
     },
@@ -391,7 +387,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 30,
+      "latency_ms": 44,
       "usage": null,
       "notes": []
     },
@@ -451,7 +447,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "usage": null,
       "notes": []
     },
@@ -481,7 +477,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 1,
-      "latency_ms": 1,
+      "latency_ms": 0,
       "usage": null,
       "notes": []
     },
@@ -526,7 +522,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 276,
+      "latency_ms": 309,
       "usage": null,
       "notes": []
     },
@@ -541,7 +537,7 @@
       "citation_valid": true,
       "uncertainty_ok": true,
       "tool_errors": 0,
-      "latency_ms": 325,
+      "latency_ms": 351,
       "usage": null,
       "notes": []
     }

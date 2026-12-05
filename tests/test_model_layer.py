@@ -79,7 +79,25 @@ class TestChatClient(unittest.TestCase):
         self.assertEqual(seen["url"], "https://api.subq.ai/v1/chat/completions")
         self.assertEqual(seen["headers"]["Authorization"], "Bearer sk-test")
         self.assertEqual(seen["payload"]["model"], "subq-savant-1.4")
+        # SubQ fixes temperature at 1 and rejects other values: omit by default.
+        self.assertNotIn("temperature", seen["payload"])
+        self.assertNotIn("max_tokens", seen["payload"])
+        # Documented pricing: $0.10/M input, $0.50/M output.
+        self.assertAlmostEqual(resp.usage.cost_usd, (10 * 0.10 + 5 * 0.50) / 1_000_000)
         self.assertEqual(c.usage.total_tokens, 15)
+
+    def test_temperature_and_max_tokens_only_when_requested(self):
+        seen = {}
+
+        def transport(url, headers, payload, timeout):
+            seen.update(payload=payload)
+            return 200, ok_body("x")
+
+        self.client(transport).generate([{"role": "user", "content": "hi"}],
+                                        temperature=0.2, max_tokens=64, reasoning_effort="low")
+        self.assertEqual(seen["payload"]["temperature"], 0.2)
+        self.assertEqual(seen["payload"]["max_tokens"], 64)
+        self.assertEqual(seen["payload"]["reasoning_effort"], "low")
 
     def test_tool_call_parsing(self):
         tc = [{"id": "call_1", "type": "function",
@@ -144,15 +162,15 @@ class TestChatClient(unittest.TestCase):
         self.assertEqual(c.generate_structured([{"role": "user", "content": "hi"}], schema={}), {"answer": 42})
 
     def test_vision_requires_capability(self):
-        c = self.client(lambda *a: (200, ok_body("seen")))
-        with self.assertRaises(ml.ProviderError) as ctx:
-            c.generate_with_image("describe", b"\x89PNG", "image/png")
+        with mock.patch.dict(os.environ, {}, clear=True):
+            c = ml.ChatClient(ml.openrouter_config(), transport=lambda *a: (200, ok_body("seen")))
+            with self.assertRaises(ml.ProviderError) as ctx:
+                c.generate_with_image("describe", b"\x89PNG", "image/png")
         self.assertIn("vision", str(ctx.exception))
         cfg = ml.subq_config()
-        cfg.supports_vision = True
-        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-test"}, clear=True):
-            c2 = ml.ChatClient(cfg, transport=lambda *a: (200, ok_body("a chart")))
-            self.assertEqual(c2.generate_with_image("describe", b"\x89PNG", "image/png").text, "a chart")
+        self.assertTrue(cfg.supports_vision)  # documented image input on Chat Completions
+        c2 = ml.ChatClient(cfg, transport=lambda *a: (200, ok_body("a chart")))
+        self.assertEqual(c2.generate_with_image("describe", b"\x89PNG", "image/png").text, "a chart")
 
     def test_mock_client_surface(self):
         m = ml.MockChatClient([ml.ModelResponse(text="one"), ml.ModelResponse(text="two")])

@@ -143,8 +143,9 @@ inside the workspace, writes/tests only in a designated project, X hosts always 
 py eval_agent.py     # 29 tasks, held-out cases, metrics -> searches/eval_results.json
 ```
 
-Current result: 27/29 passed (3/3 held-out); 2 documented retrieval misses (E17, E18).
-Provider comparison is blocked while no API keys are configured.
+Current result: **29/29 passed (3/3 held-out)**; 22/22 citation checks and 22/22
+uncertainty checks. Provider comparison is blocked while no API keys are configured.
+Phase 10 record: `searches/phase10_verification.md`.
 
 ### New targets
 
@@ -201,11 +202,10 @@ only D-tier snippets/teasers are retrieved.
 
 ## Current corpus (2026-12-05)
 
-56 unique records: 12 full ThreadNavigator threads, 10 Rattibha records (7 full-prose
-articles/extracts, 1 teaser, 2 partial profile/index records), 7 GitHub documents,
-2 arXiv abstracts, 2 full arXiv texts, 1 official documentation page, 10 statically
+57 unique records: 12 full ThreadNavigator threads, 11 Rattibha records, 7 GitHub documents,
+2 arXiv abstracts, 2 full arXiv texts, 2 official documentation records, 10 statically
 reviewed source files, 12 search snippets. 21 distinct X status URLs are recorded as
-metadata only. Evidence tiers: A=4, B=18, C=18, D=16.
+metadata only. Evidence tiers: A=4, B=18, C=19, D=16.
 This is a **partial sample**, not the entire account — see `data/limitations.md` and
 the ranked intake manifest in `data/next_round.md`.
 
@@ -223,6 +223,7 @@ the ranked intake manifest in `data/next_round.md`.
 - `tests/test_model_layer.py`: 16 tests, OK (config/redaction, retries, tool calls, vision gating, limits).
 - `tests/test_agent_loop.py`: 16 tests, OK (tool result feeds next step, citation checks, tool failures, budgets, sandbox guards, cancellation, guard).
 - `tests/test_eval.py`: 2 tests, OK (task coverage and honest metrics).
-- Overall: 12 suites, 100 tests passing. Phase 9 details: `searches/phase9_verification.md`.
+- Overall: 12 suites, 104 tests passing. Phase 9 details: `searches/phase9_verification.md`;
+  Phase 10 details: `searches/phase10_verification.md`.
 - 22 questions run; every citation resolved to a real record with matching URL/date;
   no tracebacks. Full output: `searches/test_results.md`.

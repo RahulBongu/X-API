@@ -1,6 +1,6 @@
 # Coverage, gaps, and retrieval limitations
 
-**Retrieval dates:** 2026-12-05 (all records; see each record's `collected_at` and `data/raw/**/*.meta.json` / `data/verify/raw/**/*.meta.json`). **Corpus:** 56 unique records in `data/kb.sqlite3` (A=4, B=18, C=18, D=16). All earlier record IDs are preserved; the evidence-hierarchy migration added fields without deleting rows. Phase 8 added 6 records (R0051–R0056).
+**Retrieval dates:** 2026-12-05 (all records; see each record's `collected_at` and `data/raw/**/*.meta.json` / `data/verify/raw/**/*.meta.json`). **Corpus:** 57 unique records in `data/kb.sqlite3` (A=4, B=18, C=19, D=16). All earlier record IDs are preserved; the evidence-hierarchy migration added fields without deleting rows. Phase 8 added 6 records (R0051–R0056); Phase 10 added one official-documentation extract (R0057).
 
 ## What was actually accessed
 

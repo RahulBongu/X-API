@@ -1,6 +1,6 @@
 # Inventory audit
 
-Generated: 2026-12-05T16:58:22+00:00
+Generated: 2026-12-05T17:04:40+00:00
 Database: `data/kb.sqlite3`. Retrieval dates present: 2026-12-05.
 
 ## 1. Source inventory
@@ -8,7 +8,7 @@ Database: `data/kb.sqlite3`. Retrieval dates present: 2026-12-05.
 | Key | Value |
 |---|---|
 | github_document | 7 |
-| official_doc | 1 |
+| official_doc | 2 |
 | primary_paper_full | 2 |
 | public_paper | 2 |
 | rattibha_mirror | 10 |
@@ -16,11 +16,11 @@ Database: `data/kb.sqlite3`. Retrieval dates present: 2026-12-05.
 | source_code | 10 |
 | thread_mirror | 12 |
 
-- **Total unique records:** 56 (superseded rows: 0).
+- **Total unique records:** 57 (superseded rows: 0).
 - **Unique X status URLs recorded as metadata (not fetched):** 21.
 - **All X-family URLs recorded:** 22 (includes profile URLs and case variants).
 - **Full texts (>5,000 chars, all source types):** 23.
-- **Partial/short texts (<=5,000 chars, non-snippet):** 21.
+- **Partial/short texts (<=5,000 chars, non-snippet):** 22.
 - **Search snippets:** 12.
 - **Papers:** 2 abstract records + 2 full-text records.
 - **Repositories represented:** 3 — glady-dqi/rohonchain-strategy, jackson-video-resources/markov-hedge-fund-method, loadxf/quant.
@@ -32,7 +32,7 @@ Database: `data/kb.sqlite3`. Retrieval dates present: 2026-12-05.
 |---|---|
 | A | 4 |
 | B | 18 |
-| C | 18 |
+| C | 19 |
 | D | 16 |
 
 Tier A = original/primary technical evidence; B = full third-party mirror of author-attributed content (attribution not authenticated); C = independent technical documentation/analysis/code; D = snippets, incomplete extracts, unclassified.
@@ -44,7 +44,7 @@ Recorded separately for every source: `verification_status`, `authenticity`, `co
 | mirror_verbatim | 18 |
 | mirror_verbatim_incomplete | 1 |
 | mirror_verbatim_partial | 3 |
-| official_documentation | 1 |
+| official_documentation | 2 |
 | primary_source | 2 |
 | primary_source_full | 2 |
 | public_document | 7 |
@@ -54,7 +54,7 @@ Recorded separately for every source: `verification_status`, `authenticity`, `co
 | Completeness | Records |
 |---|---|
 | abstract | 2 |
-| documented_extract | 1 |
+| documented_extract | 2 |
 | full | 17 |
 | full_file | 10 |
 | full_prose_images_missing | 4 |
@@ -70,12 +70,12 @@ Recorded separately for every source: `verification_status`, `authenticity`, `co
 | day_conflict | 1 |
 | mirror_day | 20 |
 | publication_day | 4 |
-| unknown | 21 |
+| unknown | 22 |
 
 ## 3. Duplicates
 
-- Distinct content hashes: 56 of 56; duplicate-content groups: 0.
-- Distinct dedup keys: 56 of 56; duplicate-key groups: 0.
+- Distinct content hashes: 57 of 57; duplicate-content groups: 0.
+- Distinct dedup keys: 57 of 57; duplicate-key groups: 0.
 - No content duplication was found in the active corpus.
 
 ## 4. Coverage period (reconciled, exact ISO dates)

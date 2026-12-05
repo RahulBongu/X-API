@@ -34,10 +34,14 @@ class ProviderConfig:
     timeout: float = 60.0
     max_retries: int = 2
     backoff: float = 0.5
-    max_output_tokens: int = 2048
+    max_output_tokens: int | None = None
     supports_tools: bool = True
     supports_structured: bool = True
     supports_vision: bool = False
+    input_cost_per_mtok: float | None = None
+    output_cost_per_mtok: float | None = None
+    cached_cost_per_mtok: float | None = None
+    notes: str = ""
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -46,14 +50,22 @@ class ProviderConfig:
 
 
 def subq_config() -> ProviderConfig:
+    # Documented at docs.subq.ai (retrieved 2026-12-05): Chat Completions
+    # supports function tools, JSON-schema response_format and base64 image
+    # input; temperature is fixed at 1; max_tokens should be omitted or >16k.
     return ProviderConfig(name="subq", base_url="https://api.subq.ai/v1",
-                          api_key_env="SUBQ_API_KEY", model="subq-savant-1.4")
+                          api_key_env="SUBQ_API_KEY", model="subq-savant-1.4",
+                          supports_vision=True,
+                          input_cost_per_mtok=0.10, output_cost_per_mtok=0.50,
+                          cached_cost_per_mtok=0.01,
+                          notes="temperature omitted (fixed at 1); max_tokens omitted by default")
 
 
 def openrouter_config() -> ProviderConfig:
-    # Tinsel Alpha is an optional worker; vision is not assumed.
+    # Tinsel Alpha is an optional worker; modalities are not assumed.
     return ProviderConfig(name="openrouter", base_url="https://openrouter.ai/api/v1",
-                          api_key_env="OPENROUTER_API_KEY", model="stealth/tinsel-alpha")
+                          api_key_env="OPENROUTER_API_KEY", model="stealth/tinsel-alpha",
+                          notes="capabilities not verified; vision disabled until documented")
 
 
 def provider_config(name: str) -> ProviderConfig:
@@ -84,12 +96,16 @@ class Usage:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
+    cached_tokens: int = 0
+    reasoning_tokens: int = 0
     cost_usd: float | None = None
 
     def add(self, other: "Usage") -> None:
         self.prompt_tokens += other.prompt_tokens
         self.completion_tokens += other.completion_tokens
         self.total_tokens += other.total_tokens
+        self.cached_tokens += other.cached_tokens
+        self.reasoning_tokens += other.reasoning_tokens
         if other.cost_usd is not None:
             self.cost_usd = (self.cost_usd or 0.0) + other.cost_usd
 
@@ -174,9 +190,18 @@ class ChatClient:
         return {"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": USER_AGENT}
 
     def _payload(self, messages: list[dict], tools: list[dict] | None,
-                 temperature: float, response_format: dict | None) -> dict:
-        payload: dict[str, Any] = {"model": self.cfg.model, "messages": messages,
-                                  "temperature": temperature, "max_tokens": self.cfg.max_output_tokens}
+                 temperature: float | None, response_format: dict | None,
+                 max_tokens: int | None = None, reasoning_effort: str | None = None) -> dict:
+        payload: dict[str, Any] = {"model": self.cfg.model, "messages": messages}
+        # SubQ documents temperature as fixed at 1 and rejects other values, so
+        # it is only sent when the caller explicitly provides one.
+        if temperature is not None:
+            payload["temperature"] = temperature
+        mt = max_tokens if max_tokens is not None else self.cfg.max_output_tokens
+        if mt is not None:
+            payload["max_tokens"] = mt
+        if reasoning_effort:
+            payload["reasoning_effort"] = reasoning_effort
         if tools and self.cfg.supports_tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
@@ -185,12 +210,13 @@ class ChatClient:
         return payload
 
     def generate(self, messages: list[dict], tools: list[dict] | None = None,
-                 temperature: float = 0.2, response_format: dict | None = None) -> ModelResponse:
+                 temperature: float | None = None, response_format: dict | None = None,
+                 max_tokens: int | None = None, reasoning_effort: str | None = None) -> ModelResponse:
         self.cancel.raise_if_cancelled()
         if self.requests_made >= self.max_requests:
             raise ProviderError(f"request limit reached ({self.max_requests})", retryable=False)
         headers = self._headers()
-        payload = self._payload(messages, tools, temperature, response_format)
+        payload = self._payload(messages, tools, temperature, response_format, max_tokens, reasoning_effort)
         url = self.cfg.base_url.rstrip("/") + "/chat/completions"
         started = time.monotonic()
         last: ProviderError | None = None
@@ -229,8 +255,17 @@ class ChatClient:
                 args = {"_raw": fn.get("arguments")}
             calls.append(ToolCall(id=c.get("id") or f"call_{len(calls)}", name=fn.get("name") or "", arguments=args))
         u = data.get("usage") or {}
+        cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0
+        reasoning = (u.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0
+        cost = None
+        if self.cfg.input_cost_per_mtok is not None and self.cfg.output_cost_per_mtok is not None:
+            cached_rate = self.cfg.cached_cost_per_mtok if self.cfg.cached_cost_per_mtok is not None else self.cfg.input_cost_per_mtok
+            cost = ((u.get("prompt_tokens", 0) - cached) * self.cfg.input_cost_per_mtok
+                    + cached * cached_rate
+                    + u.get("completion_tokens", 0) * self.cfg.output_cost_per_mtok) / 1_000_000
         usage = Usage(prompt_tokens=u.get("prompt_tokens", 0), completion_tokens=u.get("completion_tokens", 0),
-                      total_tokens=u.get("total_tokens", 0), cost_usd=u.get("cost"))
+                      total_tokens=u.get("total_tokens", 0), cached_tokens=cached,
+                      reasoning_tokens=reasoning, cost_usd=cost)
         self.usage.add(usage)
         return ModelResponse(text=msg.get("content") or "", tool_calls=calls, usage=usage,
                              model=data.get("model") or self.cfg.model, provider=self.cfg.name,

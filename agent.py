@@ -74,6 +74,11 @@ def clean_query(query: str) -> str:
     return " ".join(words) or query
 
 
+def _norm_notation(s: str) -> str:
+    """Normalize math notation for relevance scoring only. Stored records are unchanged."""
+    return (s or "").lower().replace("\u221a", " sqrt ").replace("\u00d7", " x ").replace("\u2212", "-")
+
+
 def tool_search_kb(con, query: str, limit: int = 5, record_id: str | None = None) -> dict:
     mq, toks = kb.match_query(clean_query(query))
     where, params = kb.build_where(argparse.Namespace(id=record_id))
@@ -81,21 +86,31 @@ def tool_search_kb(con, query: str, limit: int = 5, record_id: str | None = None
               snippet(records_fts, 3, '[', ']', ' … ', 12) AS snip
               FROM records_fts f JOIN records r ON r.rowid=f.rowid
               WHERE records_fts MATCH ? {where} ORDER BY score LIMIT ?"""
+    # Fetch a wider candidate pool than requested so relevance can be judged
+    # before the final cut (bm25 alone can bury a multi-term match below rank 4).
+    candidate_limit = max(limit * 4, 20)
     try:
-        rows = [dict(r) for r in con.execute(sql, [mq] + params + [limit])]
-        if not rows and " AND " in mq:
-            orq, _ = kb.match_query(query, "OR")
-            rows = [dict(r) for r in con.execute(sql, [orq] + params + [limit])]
+        rows = [dict(r) for r in con.execute(sql, [mq] + params + [candidate_limit])]
+        if " AND " in mq and len(rows) < limit:
+            # Strict matches did not fill the requested context: add OR
+            # candidates (deduplicated) and let coverage ranking decide.
+            orq, _ = kb.match_query(clean_query(query), "OR")
+            seen = {r["id"] for r in rows}
+            rows += [dict(r) for r in con.execute(sql, [orq] + params + [candidate_limit]) if r["id"] not in seen]
     except sqlite3.OperationalError:
         rows = []
-    # Precision filter: an OR fallback can match on a single incidental term.
-    # For multi-term questions require at least two distinct terms in the text.
+    # Rank by how many distinct query terms each candidate actually covers.
+    # An OR fallback can otherwise keep a single incidental-term match. Terms of
+    # length 1 (e.g. the N in √N) are not scored; IR/IC of length 2 are.
     terms = [t.strip('"').lower() for t in toks]
     if len(terms) >= 2:
-        # A term may legitimately appear only in topics/title (e.g. "primary source").
-        hay = lambda r: ((r["text"] or "") + " " + (r["title"] or "") + " " + (r["topics"] or "")).lower()
-        rows = [r for r in rows
-                if sum(1 for t in terms if len(t) > 2 and t in hay(r)) >= 2]
+        def coverage(r: dict) -> int:
+            hay = _norm_notation((r["text"] or "") + " " + (r["title"] or "") + " " + (r["topics"] or ""))
+            return sum(1 for t in terms if len(t) > 1 and t in hay)
+        scored = sorted(((coverage(r), r) for r in rows), key=lambda x: (-x[0], x[1]["score"]))
+        rows = [r for cov, r in scored if cov >= 2][:limit]
+    else:
+        rows = rows[:limit]
     return {"tool": "search_kb", "query": query, "terms": toks, "results": rows}
 
 

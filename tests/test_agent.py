@@ -73,6 +73,20 @@ class TestAgent(unittest.TestCase):
         for banned in ("exec(", "eval(", "subprocess", "os.system", "urllib.request", "requests."):
             self.assertNotIn(banned, src, banned)
 
+    def test_math_notation_normalization(self):
+        # sqrt in the question must score against the article's √N notation (E17).
+        out = agent.run_ask("What does IR = IC sqrt N assume about signals?")
+        self.assertIn("R0035", [s["id"] for s in out["sources"]])
+
+    def test_strict_matches_fill_with_ranked_or_candidates(self):
+        # The strict AND query finds 3 records; R0040 must still fill the context (E18).
+        out = agent.run_ask("Baum-Welch Viterbi hidden Markov")
+        self.assertIn("R0040", [s["id"] for s in out["sources"]])
+
+    def test_incidental_single_term_match_is_rejected(self):
+        out = agent.run_ask("quantum banana teleportation")
+        self.assertEqual(out["evidence_label"], "NO EVIDENCE")
+
     def test_tool_failure_is_reported_not_fatal(self):
         from unittest import mock
         with mock.patch.object(agent, "tool_search_kb", side_effect=RuntimeError("simulated outage")):

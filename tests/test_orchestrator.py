@@ -35,7 +35,9 @@ class TestOrchestrator(unittest.TestCase):
         state = orchestrator.run(self.t)
         self.assertEqual([s["status"] for s in state["steps"]], ["done"] * 7)
         inv = state["steps"][1]["evidence"]
-        self.assertEqual(inv["records"], 56)
+        import sqlite3
+        n = sqlite3.connect(ROOT / "data" / "kb.sqlite3").execute("SELECT COUNT(*) FROM records").fetchone()[0]
+        self.assertEqual(inv["records"], n)
         self.assertEqual(inv["first_date"], "2016-06-09")
         self.assertEqual(state["steps"][3]["evidence"]["media_inspected"], 0)
         self.assertIn("R0039", state["steps"][4]["evidence"]["citations"])

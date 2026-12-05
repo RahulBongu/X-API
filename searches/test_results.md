@@ -1,6 +1,6 @@
 # Search-system test results
 
-Generated: 2026-12-05T16:58:00+00:00
+Generated: 2026-12-05T17:03:58+00:00
 
 Questions: 22. Each block shows the exact command and the unmodified output of
 `research_kb.py ask`, including its `[R####]` citations and the source URL/date/verification
@@ -491,9 +491,9 @@ EVIDENCE-BASED ANSWER (extractive from 4 retrieved records; not an independent f
 
 - 1. https://en.rattibha.com/thread/2117625737792585969 — How to Use Grok Bot to Build a Team of AI Trading Agents 2. https://en.rattibha.com/thread/2097303933081489605 — How to Use GPT-6 Astra to Find Profitable Trading Strategies 24/7 3. https://en.rattibha.com/thread/2090443377556996209 — How to Use Grok Bot to Build an AI Hedge Fund Research Desk 4. https://en.rattibha.com/thread/2069056530960490835 — How To Use Loop Engineering To Build A Self-Improving Quant Trading System 5. https://en.rattibha.com/thread/2054217651015340148 — How To Use Markov Chains To Win Every Single Trade (Quant Framework) 6. https://en.rattibha.com/thread/2052043443766194272 — How to Use Neural Networks to Win Eve  [R0056]
 - Threads listed on https://en.rattibha.com/RohOnChain/recent (10 IDs, in index order):  [R0056]
-- The Exact Blueprint To Make $650,000/Year (Quant Roadmap) I am going to break down the exact blueprint to build a $650,000/yr quant career from zero & land roles at firms like Jane Street & Citadel. Let's get straight to it. > Bookmark This - I'm Roan, a backend developer working on system design, HFT-style execution, and quantitative trading systems. My work focuses on how prediction markets actually behave under load. For any suggestions, thoughtful collaborations, partnerships DMs are open. [COLLECTION NOTE: Documented extract from the full mirror-rendered article retrieved 2026-12-05. The following sections preserve the article's technical roadmap verbatim where possible; promotional and  [R0055]
 - ``` /plugin marketplace add jackson-video-resources/markov-hedge-fund-method /plugin install markov-hedge-fund-method@markov-hedge-fund-method ```  [R0013]
 - [`markov-hedge-fund-method.md`](./markov-hedge-fund-method.md) is the original one-shot onboarding prompt — the version built **live on camera**. Paste it into Claude Code (agent mode) and it builds the whole skill from scratch in front of you: detects your OS, installs `uv`, writes every file, runs the sanity check.  [R0013]
+- The Exact Blueprint To Make $650,000/Year (Quant Roadmap) I am going to break down the exact blueprint to build a $650,000/yr quant career from zero & land roles at firms like Jane Street & Citadel. Let's get straight to it. > Bookmark This - I'm Roan, a backend developer working on system design, HFT-style execution, and quantitative trading systems. My work focuses on how prediction markets actually behave under load. For any suggestions, thoughtful collaborations, partnerships DMs are open. [COLLECTION NOTE: Documented extract from the full mirror-rendered article retrieved 2026-12-05. The following sections preserve the article's technical roadmap verbatim where possible; promotional and  [R0055]
 - Notes - IP solver default: **PuLP** (CBC). Replace with **Gurobi** if available. - LMSR/KL projection is implemented with configurable epsilon contraction. - Execution layer is modeled; no live trading without explicit enablement. - CLOB trades endpoint (`/data/trades`) is **authenticated**; set `CLOB_API_KEY` in `.env`.  [R0017]
 
 SOURCES (original URLs and provenance):
@@ -501,13 +501,13 @@ SOURCES (original URLs and provenance):
       date=unknown (unknown)  evidence=D/index_only  verification=mirror_verbatim_partial
       https://en.rattibha.com/RohOnChain/recent
       original post (metadata only, not fetched): https://x.com/RohOnChain
+  [R0013] Markov Hedge Fund Method
+      date=unknown (unknown)  evidence=C/full_text_of_file  verification=public_document
+      https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/README.md
   [R0055] The Exact Blueprint To Make $650,000/Year (Quant Roadmap) — documented extract
       date=2026-05-26 (mirror_day)  evidence=D/documented_extract  verification=mirror_verbatim_partial
       https://en.rattibha.com/thread/2049153122027900948
       original post (metadata only, not fetched): https://x.com/RohOnChain/status/2049153122027900948
-  [R0013] Markov Hedge Fund Method
-      date=unknown (unknown)  evidence=C/full_text_of_file  verification=public_document
-      https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/README.md
   [R0017] RohOnChain Strategy Implementation (Polymarket Arbitrage Framework)
       date=unknown (unknown)  evidence=C/full_text_of_file  verification=public_document
       https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/README.md
@@ -672,11 +672,11 @@ SOURCES (original URLs and provenance):
 ## Test suite: `tests/test_kb.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpokj8lc_i\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp5jhxylpf\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp94z3bymz\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpuaubacuo\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmppverjtbn\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpx12437wh\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpb5f11ky6\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmplvnhwbp4\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp5yhz1dfb\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmprxuq93u7\test.sqlite3
 test_ask_citations (__main__.TestKB.test_ask_citations) ... ok
 test_changed_text_creates_version (__main__.TestKB.test_changed_text_creates_version) ... ok
 test_dedup_same_text_different_mirror (__main__.TestKB.test_dedup_same_text_different_mirror) ... ok
@@ -686,7 +686,7 @@ test_permitted_host (__main__.TestSafety.test_permitted_host) ... ok
 test_x_hosts_blocked (__main__.TestSafety.test_x_hosts_blocked) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.274s
+Ran 7 tests in 0.265s
 
 OK
 ```
@@ -711,7 +711,7 @@ test_snippet_only_claim (__main__.TestQuestions.test_snippet_only_claim) ... ok
 test_source_url_and_date (__main__.TestQuestions.test_source_url_and_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 14.286s
+Ran 15 tests in 14.884s
 
 OK
 ```
@@ -729,7 +729,7 @@ test_observations_extended (__main__.TestPhase8.test_observations_extended) ... 
 test_recovered_records_preserved (__main__.TestPhase8.test_recovered_records_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.717s
+Ran 8 tests in 0.753s
 
 OK
 ```
@@ -737,7 +737,7 @@ OK
 ## Test suite: `tests/test_targets.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp4rq0epwv\research\T-13ecf0101e56\data\kb.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpjwl6f0tn\research\T-13ecf0101e56\data\kb.sqlite3
 test_isolated_init (__main__.TestNamespaces.test_isolated_init) ... ok
 test_legacy_reuse (__main__.TestNamespaces.test_legacy_reuse) ... ok
 test_placeholder_rejected (__main__.TestNormalize.test_placeholder_rejected) ... ok
@@ -746,7 +746,7 @@ test_stable_ids (__main__.TestNormalize.test_stable_ids) ... ok
 test_username_forms (__main__.TestNormalize.test_username_forms) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.074s
+Ran 6 tests in 0.075s
 
 OK
 ```
@@ -761,7 +761,7 @@ test_required_documents_exist (__main__.TestArchiveArtifacts.test_required_docum
 test_resources_and_search_log (__main__.TestArchiveArtifacts.test_resources_and_search_log) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.009s
+Ran 5 tests in 0.008s
 
 OK
 ```
@@ -771,16 +771,19 @@ OK
 ```text
 test_conflict_and_card_tools (__main__.TestAgent.test_conflict_and_card_tools) ... ok
 test_golden_eval_passes (__main__.TestAgent.test_golden_eval_passes) ... ok
+test_incidental_single_term_match_is_rejected (__main__.TestAgent.test_incidental_single_term_match_is_rejected) ... ok
+test_math_notation_normalization (__main__.TestAgent.test_math_notation_normalization) ... ok
 test_memory_is_idempotent (__main__.TestAgent.test_memory_is_idempotent) ... ok
 test_no_code_execution_or_network (__main__.TestAgent.test_no_code_execution_or_network) ... ok
 test_no_secret_leakage (__main__.TestAgent.test_no_secret_leakage) ... ok
 test_retrieval_and_citations (__main__.TestAgent.test_retrieval_and_citations) ... ok
+test_strict_matches_fill_with_ranked_or_candidates (__main__.TestAgent.test_strict_matches_fill_with_ranked_or_candidates) ... ok
 test_target_scoping (__main__.TestAgent.test_target_scoping) ... ok
 test_tool_failure_is_reported_not_fatal (__main__.TestAgent.test_tool_failure_is_reported_not_fatal) ... ok
 test_uncertainty_labels (__main__.TestAgent.test_uncertainty_labels) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.060s
+Ran 12 tests in 1.234s
 
 OK
 ```
@@ -795,7 +798,7 @@ test_retry_resets_only_one_step (__main__.TestOrchestrator.test_retry_resets_onl
 test_state_is_persisted_json (__main__.TestOrchestrator.test_state_is_persisted_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.380s
+Ran 5 tests in 0.456s
 
 OK
 ```
@@ -806,7 +809,7 @@ OK
 registered M0001: image/png (image), 40 bytes
 ERROR: --findings is required for a full or partial inspection.
 recorded M0001: kind=full inspected=True
-ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpv7o8nxix\nope.png
+ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpcfqrku15\nope.png
 registered M0001: image/png (image), 40 bytes
 ERROR: the local file no longer exists; refusing to record an inspection of inaccessible media.
 registered M0001: image/png (image), 40 bytes
@@ -821,7 +824,7 @@ test_register_is_idempotent (__main__.TestMediaIntake.test_register_is_idempoten
 test_video_metadata_only (__main__.TestMediaIntake.test_video_metadata_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.177s
+Ran 6 tests in 0.174s
 
 OK
 ```
@@ -831,34 +834,34 @@ OK
 ```text
 PLAN demo: 2 requirements (A=2, B=0, C=0)
   REQ1 [A] Build a citation validator that checks [R####] citations against knowledge-base records
-        evidence=R0006, R0010, R0019, R0012, R0039  label=MIXED EVIDENCE (see source labels)
+        evidence=R0006, R0010, R0019, R0038, R0012  label=MIXED EVIDENCE (see source labels)
   REQ2 [A] It must report unknown IDs
-        evidence=R0038, R0039, R0001  label=MIXED EVIDENCE (see source labels)
+        evidence=R0038, R0039, R0040, R0001, R0010  label=MIXED EVIDENCE (see source labels)
 CHECK OK: 2 requirements mapped; every cited record exists.
 Recorded 1 files and 1 decision for demo.
 PLAN demo: 2 requirements (A=2, B=0, C=0)
   REQ1 [A] Build a citation validator that checks [R####] citations against knowledge-base records
-        evidence=R0006, R0010, R0019, R0012, R0039  label=MIXED EVIDENCE (see source labels)
+        evidence=R0006, R0010, R0019, R0038, R0012  label=MIXED EVIDENCE (see source labels)
   REQ2 [A] It must report unknown IDs
-        evidence=R0038, R0039, R0001  label=MIXED EVIDENCE (see source labels)
+        evidence=R0038, R0039, R0040, R0001, R0010  label=MIXED EVIDENCE (see source labels)
 CHECK FAILED:
   - REQ1: unknown record R9999
 PLAN demo: 2 requirements (A=2, B=0, C=0)
   REQ1 [A] Build a citation validator that checks [R####] citations against knowledge-base records
-        evidence=R0006, R0010, R0019, R0012, R0039  label=MIXED EVIDENCE (see source labels)
+        evidence=R0006, R0010, R0019, R0038, R0012  label=MIXED EVIDENCE (see source labels)
   REQ2 [A] It must report unknown IDs
-        evidence=R0038, R0039, R0001  label=MIXED EVIDENCE (see source labels)
+        evidence=R0038, R0039, R0040, R0001, R0010  label=MIXED EVIDENCE (see source labels)
 PLAN demo: 2 requirements (A=2, B=0, C=0)
   REQ1 [A] Build a citation validator that checks [R####] citations against knowledge-base records
-        evidence=R0006, R0010, R0019, R0012, R0039  label=MIXED EVIDENCE (see source labels)
+        evidence=R0006, R0010, R0019, R0038, R0012  label=MIXED EVIDENCE (see source labels)
   REQ2 [A] It must report unknown IDs
-        evidence=R0038, R0039, R0001  label=MIXED EVIDENCE (see source labels)
+        evidence=R0038, R0039, R0040, R0001, R0010  label=MIXED EVIDENCE (see source labels)
 VERIFY demo: PASS (7 tests, rc=0)
 PLAN demo: 2 requirements (A=2, B=0, C=0)
   REQ1 [A] Build a citation validator that checks [R####] citations against knowledge-base records
-        evidence=R0006, R0010, R0019, R0012, R0039  label=MIXED EVIDENCE (see source labels)
+        evidence=R0006, R0010, R0019, R0038, R0012  label=MIXED EVIDENCE (see source labels)
   REQ2 [A] It must report unknown IDs
-        evidence=R0038, R0039, R0001  label=MIXED EVIDENCE (see source labels)
+        evidence=R0038, R0039, R0040, R0001, R0010  label=MIXED EVIDENCE (see source labels)
 VERIFY demo: FAIL (1 tests, rc=1)
 test_x (test_mod.T.test_x) ... FAIL
 
@@ -866,7 +869,7 @@ test_x (test_mod.T.test_x) ... FAIL
 FAIL: test_x (test_mod.T.test_x)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\rahul\AppData\Local\Temp\tmpjrwwmiul\test_mod.py", line 5, in test_x
+  File "C:\Users\rahul\AppData\Local\Temp\tmp7cpplutv\test_mod.py", line 5, in test_x
     self.assertEqual(f(), 2)
     ~~~~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 1 != 2
@@ -883,7 +886,7 @@ test_verify_against_real_sandbox (__main__.TestBuildOrchestrator.test_verify_aga
 test_verify_failing_project (__main__.TestBuildOrchestrator.test_verify_failing_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.175s
+Ran 5 tests in 1.204s
 
 OK
 ```
@@ -900,6 +903,7 @@ test_retries_exhausted_on_500 (__main__.TestChatClient.test_retries_exhausted_on
 test_retry_on_429_then_success (__main__.TestChatClient.test_retry_on_429_then_success) ... ok
 test_structured_output (__main__.TestChatClient.test_structured_output) ... ok
 test_successful_generation_and_usage (__main__.TestChatClient.test_successful_generation_and_usage) ... ok
+test_temperature_and_max_tokens_only_when_requested (__main__.TestChatClient.test_temperature_and_max_tokens_only_when_requested) ... ok
 test_tool_call_parsing (__main__.TestChatClient.test_tool_call_parsing) ... ok
 test_transport_exception_is_retryable (__main__.TestChatClient.test_transport_exception_is_retryable) ... ok
 test_vision_requires_capability (__main__.TestChatClient.test_vision_requires_capability) ... ok
@@ -909,7 +913,7 @@ test_provider_ids (__main__.TestConfig.test_provider_ids) ... ok
 test_redaction (__main__.TestConfig.test_redaction) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.018s
+Ran 17 tests in 0.032s
 
 OK
 ```
@@ -935,7 +939,7 @@ test_unknown_tool_is_error (__main__.TestToolRuntime.test_unknown_tool_is_error)
 test_write_file_restricted_to_project (__main__.TestToolRuntime.test_write_file_restricted_to_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.415s
+Ran 16 tests in 0.446s
 
 OK
 ```
@@ -947,7 +951,7 @@ test_eval_runs_and_reports_metrics (__main__.TestEvalSuite.test_eval_runs_and_re
 test_task_set (__main__.TestEvalSuite.test_task_set) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.584s
+Ran 2 tests in 1.928s
 
 OK
 ```
@@ -968,7 +972,7 @@ RESULTS: 1
 ## Corpus statistics
 
 ```text
-Unique records: 56 (total rows incl. superseded: 56)
+Unique records: 57 (total rows incl. superseded: 57)
 Date range: 2016-06-09 .. 2026-11-30
 
 By source_type:
@@ -977,9 +981,9 @@ By source_type:
   rattibha_mirror: 10
   source_code: 10
   github_document: 7
+  official_doc: 2
   primary_paper_full: 2
   public_paper: 2
-  official_doc: 1
 
 By verification:
   mirror_verbatim: 18
@@ -989,11 +993,11 @@ By verification:
   mirror_verbatim_partial: 3
   primary_source_full: 2
   primary_source: 2
-  official_documentation: 1
+  official_documentation: 2
   mirror_verbatim_incomplete: 1
 
 By evidence_tier:
-  C: 18
+  C: 19
   B: 18
   D: 16
   A: 4
@@ -1004,11 +1008,11 @@ By completeness:
   full_file: 10
   full_text_of_file: 7
   full_prose_images_missing: 4
+  documented_extract: 2
   abstract: 2
   teaser: 1
   profile_header_only: 1
   index_only: 1
-  documented_extract: 1
 
 Topics (top 15):
   verification: 13

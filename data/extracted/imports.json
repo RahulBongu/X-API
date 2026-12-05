@@ -153,6 +153,27 @@
     "evidence_notes": "Attributed mirror; not authenticated original content. No evidence of live profitability provided."
   },
   {
+    "file": "data/imports/subq_api_docs_notes.md",
+    "canonical_url": "https://docs.subq.ai/endpoints/chat-completions-api/",
+    "source_urls": ["https://docs.subq.ai/endpoints/chat-completions-api/", "https://docs.subq.ai/using-the-api/function-calling/", "https://subq.ai/"],
+    "source_type": "official_doc",
+    "title": "SubQ API documentation notes (documented extract)",
+    "author": "SubQ documentation",
+    "handle": "",
+    "date_published": null,
+    "date_precision": "unknown",
+    "retrieval_notes": "Retrieved 2026-12-05 via web fetch from official SubQ pages. Documented extract only; full page text not preserved.",
+    "verification_status": "official_documentation",
+    "topics": ["SubQ API", "Chat Completions", "function calling", "pricing"],
+    "original_post_url": null,
+    "media_urls": [],
+    "evidence_tier": "C",
+    "authenticity": "official_documentation",
+    "completeness": "documented_extract",
+    "date_certainty": "unknown",
+    "evidence_notes": "Extract of documented API constraints; used to correct the adapter (temperature, max_tokens, image parts, usage fields)."
+  },
+  {
     "file": "data/imports/rattibha_recent_index.md",
     "canonical_url": "https://en.rattibha.com/RohOnChain/recent",
     "source_urls": ["https://en.rattibha.com/RohOnChain/recent"],
