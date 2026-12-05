@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2508.03474",
+  "http_status": 200,
+  "bytes": 360238,
+  "raw_file": "data/verify/raw/fd24b46f2a38160bbf16.txt",
+  "raw_sha256": "132d0e15523b4970d1893f2c403624d471f5995b108b406fe212c810521ccd41",
+  "fetched_at": "2026-12-05T15:47:45+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

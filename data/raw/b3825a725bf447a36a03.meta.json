@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22",
+  "http_status": 202,
+  "bytes": 15146,
+  "raw_file": "data/raw/b3825a725bf447a36a03.html",
+  "raw_sha256": "c5b737753da25b15d2313615e94ce03804eb6920300480e8b777c3614dc525bc",
+  "fetched_at": "2026-12-05T15:32:46+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

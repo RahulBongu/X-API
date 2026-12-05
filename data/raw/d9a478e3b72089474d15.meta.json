@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22weather%22%20Hermes",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22weather%22%20Hermes",
+  "http_status": 202,
+  "bytes": 15188,
+  "raw_file": "data/raw/d9a478e3b72089474d15.html",
+  "raw_sha256": "95ca220124b78f1b35d643c12bd5ab02b65aa447bdb575230e56356fd5fd592c",
+  "fetched_at": "2026-12-05T15:32:48+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

@@ -1,0 +1,519 @@
+
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="shortcut icon" type="image/x-icon" href="/static/main/images/favicons/favicon.7d98ea7813bb.ico" /><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfbf9" /><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1729" /><style type="text/css">@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/symbols2/wght/normal.woff2);unicode-range:U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}</style><link href="/static/main/css/tailwind.02551d6d6409.css" rel="stylesheet" /><script src="https://unpkg.com/lucide@latest"></script><link rel="manifest" href="https://threadnavigator.com/site.webmanifest" /><style>
+  /* Theme colors live in tailwind.config.js (daisyui.themes) — single source of
+     truth since Sep 2026. Do NOT re-add inline [data-theme] overrides here; edit
+     the config and run `npm run build:css` instead. */
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.25); /* soft indigo, matches primary */
+    color: inherit;
+  }
+  /* Fade-in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+  }
+</style><script>
+  (function () {
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4832350077542156"
+    crossorigin="anonymous"></script><title>AI/ML thread by @RohOnChain | Thread Navigator</title><meta name="description" content="this is the most DANGEROUS thing on internet today someone built an AI that reads candlestick charts the way GPT reads English &amp; released it for 100% FREE i just connected it to my TradingView setup with opus 5.5 &amp; now my AI trading system reads... — Thread by @RohOnChain"><link rel="canonical" href="https://threadnavigator.com/thread/2112218991414710384/"><meta property="og:url" content="https://threadnavigator.com/thread/2112218991414710384/"><meta property="og:title" content="this is the most DANGEROUS thing on internet today someone built an..."><meta property="og:description" content="this is the most DANGEROUS thing on internet today someone built an AI that reads candlestick charts the way GPT reads English &amp; released it for 100% FREE i just connected it to my TradingView setup with opus 5.5 &amp; now my AI trading system reads... — Thread by @RohOnChain"><meta property="og:type" content="article"><meta property="og:image" content="https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg"><meta name="twitter:image" content="https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="Thread Navigator"><meta name="twitter:title" content="this is the most DANGEROUS thing on internet today someone built an..."><meta name="twitter:description" content="this is the most DANGEROUS thing on internet today someone built an AI that reads candlestick charts the way GPT reads English &amp; released it for 100% FREE i just connected it to my TradingView setup with opus 5.5 &amp; now my AI trading system reads... — Thread by @RohOnChain"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "this is the most DANGEROUS thing on internet today someone built an...",
+  "description": "this is the most DANGEROUS thing on internet today someone built an AI that reads candlestick charts the way GPT reads English \u0026 released it for 100% FREE i just connected it to my TradingView setup with opus 5.5 \u0026 now my AI trading system reads... — Thread by @RohOnChain",
+  "image": "https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg",
+  "url": "https://threadnavigator.com/thread/2112218991414710384/",
+  "datePublished": "2026-10-24T16:54:07.848165+00:00",
+  "author": {
+    "@type": "Person",
+    "name": "@RohOnChain",
+    "url": "https://threadnavigator.com/author/rohonchain/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Thread Navigator",
+    "url": "https://threadnavigator.com/"
+  }
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadnavigator.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Topics",
+      "item": "https://threadnavigator.com/thread/topics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI \u0026 Machine Learning",
+      "item": "https://threadnavigator.com/thread/topics/ai-ml/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "this is the most DANGEROUS thing on internet today someone built an...",
+      "item": "https://threadnavigator.com/thread/2112218991414710384/"
+    }
+    
+  ]
+}
+</script></head><body class="min-h-screen bg-base-100 text-base-content"><header class="sticky top-0 z-50 bg-base-100/80 backdrop-blur-lg border-b border-base-200"><div class="max-w-6xl mx-auto px-4"><div class="navbar p-0 min-h-16"><!-- Logo --><div class="navbar-start"><a href="/" class="flex items-center gap-2 text-xl font-bold tracking-tight text-base-content hover:text-primary transition-colors no-underline"><i data-lucide="compass" class="w-6 h-6 text-primary"></i><span>Thread Navigator</span></a></div><!-- Center nav (desktop) --><div class="navbar-center hidden lg:flex"><ul class="flex items-center gap-1"><li><a href="/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="home" class="w-4 h-4"></i> Home
+            </a></li><li><a href="/thread/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 text-primary bg-primary/10"><i data-lucide="compass" class="w-4 h-4"></i> Explore
+            </a></li><li><div class="dropdown dropdown-hover dropdown-bottom"><label tabindex="0" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="layers" class="w-4 h-4"></i> Topics
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-1 w-64 p-2 z-50"><li><a href="/thread/topics/personal-life/" class="rounded-xl gap-3"><span>💭</span> Personal &amp; Life
+                    <span class="badge badge-ghost badge-xs ml-auto">2710</span></a></li><li><a href="/thread/topics/ai-ml/" class="rounded-xl gap-3"><span>🤖</span> AI &amp; Machine Learning
+                    <span class="badge badge-ghost badge-xs ml-auto">2398</span></a></li><li><a href="/thread/topics/news-politics/" class="rounded-xl gap-3"><span>📰</span> News &amp; Politics
+                    <span class="badge badge-ghost badge-xs ml-auto">2370</span></a></li><li><a href="/thread/topics/entertainment/" class="rounded-xl gap-3"><span>🎬</span> Entertainment
+                    <span class="badge badge-ghost badge-xs ml-auto">1982</span></a></li><li><a href="/thread/topics/finance-crypto/" class="rounded-xl gap-3"><span>💰</span> Finance &amp; Crypto
+                    <span class="badge badge-ghost badge-xs ml-auto">1943</span></a></li><li><a href="/thread/topics/science-research/" class="rounded-xl gap-3"><span>🔬</span> Science &amp; Research
+                    <span class="badge badge-ghost badge-xs ml-auto">1459</span></a></li><li><a href="/thread/topics/marketing-growth/" class="rounded-xl gap-3"><span>📈</span> Marketing &amp; Growth
+                    <span class="badge badge-ghost badge-xs ml-auto">1340</span></a></li><li><a href="/thread/topics/tech-development/" class="rounded-xl gap-3"><span>💻</span> Tech &amp; Development
+                    <span class="badge badge-ghost badge-xs ml-auto">1175</span></a></li><li class="border-t border-base-200 mt-1 pt-1"><a href="/thread/topics/" class="rounded-xl gap-3 text-primary font-semibold"><i data-lucide="compass" class="w-4 h-4"></i> All Topics
+                  </a></li></ul></div></li><li><a href="/videos/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="video" class="w-4 h-4 text-error"></i> Videos
+            </a></li><li><a href="/mcp-server/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="bot" class="w-4 h-4"></i> AI Agents
+            </a></li></ul></div><!-- Right side --><div class="navbar-end gap-2"><!-- Dark mode toggle --><label class="swap swap-rotate btn btn-ghost btn-circle btn-sm" title="Toggle theme"><input type="checkbox" id="toggleDarkMode" /><i data-lucide="sun" class="swap-on w-5 h-5"></i><i data-lucide="moon" class="swap-off w-5 h-5"></i></label><!-- User dropdown --><div class="dropdown dropdown-end"><label tabindex="0" class="btn btn-ghost btn-circle btn-sm" aria-label="Account menu"><i data-lucide="user" class="w-5 h-5"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-3 w-56 p-2 z-50"><li><a href="/login/" class="rounded-xl gap-3"><i data-lucide="log-in" class="w-4 h-4"></i> Log In</a></li><li><a href="/register/" class="rounded-xl gap-3 text-primary font-bold"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up</a></li></ul></div><!-- Mobile hamburger --><div class="dropdown dropdown-end lg:hidden"><label tabindex="0" class="btn btn-ghost btn-circle btn-sm"><i data-lucide="menu" class="w-5 h-5"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-3 w-56 p-2 z-50"><li><a href="/" class="rounded-xl gap-3 "><i data-lucide="home" class="w-4 h-4"></i> Home</a></li><li><a href="/thread/" class="rounded-xl gap-3 text-primary"><i data-lucide="compass" class="w-4 h-4"></i> Explore</a></li><li><a href="/thread/topics/" class="rounded-xl gap-3 "><i data-lucide="layers" class="w-4 h-4"></i> Topics</a></li><li><a href="/videos/" class="rounded-xl gap-3 "><i data-lucide="video" class="w-4 h-4 text-error"></i> Videos</a></li><li><a href="/mcp-server/" class="rounded-xl gap-3 "><i data-lucide="bot" class="w-4 h-4"></i> AI Agents</a></li></ul></div></div></div></div></header><div class="max-w-6xl mx-auto px-4 py-8 min-h-screen"><main><!-- Progress bar (task progress: PDF/unroll generation) --><div id="progressBar" class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-base-200" style="display: none;"><div class="progress-bar h-full bg-primary transition-all duration-300 rounded-r-full" style="width: 0%"></div></div><!-- Reading progress bar (scroll position) --><div id="readingProgressBar" class="fixed top-0 left-0 right-0 h-1 bg-primary/20 z-50 hidden"><div class="h-full bg-primary transition-all duration-150" style="width: 0%;"></div></div><!-- Reading font-size steps: applied via #thread[data-font-size] set by applyReadingFontSize() --><style>
+    #thread[data-font-size="sm"] .reading-text { font-size: 1rem; line-height: 1.5rem; }
+    #thread[data-font-size="lg"] .reading-text { font-size: 1.25rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .reading-chat-bubble { font-size: 0.875rem; line-height: 1.25rem; }
+    #thread[data-font-size="lg"] .reading-chat-bubble { font-size: 1.125rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .prose p,
+    #thread[data-font-size="sm"] .prose blockquote,
+    #thread[data-font-size="sm"] .prose li { font-size: 0.875rem; line-height: 1.5rem; }
+    #thread[data-font-size="lg"] .prose p,
+    #thread[data-font-size="lg"] .prose blockquote,
+    #thread[data-font-size="lg"] .prose li { font-size: 1.25rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .quote-card-text { font-size: 0.875rem; line-height: 1.5rem; }
+    #thread[data-font-size="md"] .quote-card-text { font-size: 1rem; line-height: 1.75rem; }
+    #thread[data-font-size="lg"] .quote-card-text { font-size: 1.125rem; line-height: 1.75rem; }
+
+    /* Reading Mode: distraction-free paper view */
+    body.reading-mode {
+        background-color: #f4ecd8 !important;
+        color: #5f4b32 !important;
+    }
+    body.reading-mode header,
+    body.reading-mode .thread-sidebar,
+    body.reading-mode .adsense-slot,
+    body.reading-mode footer,
+    body.reading-mode .thread-related-content {
+        display: none !important;
+    }
+    body.reading-mode #exitReadingModeBtn,
+    body.reading-mode #readingModeToolbar {
+        display: inline-flex !important;
+    }
+    body.reading-mode .thread-main-column {
+        max-width: 42rem;
+        padding-top: 3rem;
+    }
+    body.reading-mode .text-base-content,
+    body.reading-mode .prose,
+    body.reading-mode .reading-text,
+    body.reading-mode .chat-bubble {
+        color: #5f4b32 !important;
+    }
+    body.reading-mode .bg-base-100 {
+        background-color: #f4ecd8 !important;
+    }
+    body.reading-mode .bg-base-200,
+    body.reading-mode .chat-bubble {
+        background-color: #e9e0c8 !important;
+    }
+    body.reading-mode .text-primary,
+    body.reading-mode .prose a {
+        color: #7c6b45 !important;
+    }
+    body.reading-mode .border-primary {
+        border-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .border-base-200,
+    body.reading-mode .border-base-300 {
+        border-color: rgba(95, 75, 50, 0.1) !important;
+    }
+    body.reading-mode .ring-base-300 {
+        --tw-ring-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .highlight-btn {
+        background-color: rgba(244, 236, 216, 0.9) !important;
+    }
+    body.reading-mode .chat-bubble {
+        border-color: rgba(95, 75, 50, 0.1) !important;
+    }
+    body.reading-mode .chat-bubble[class*="bg-warning/"],
+    body.reading-mode .highlight-content[class*="bg-warning/"] {
+        background-color: rgba(217, 119, 6, 0.15) !important;
+        border-color: rgba(217, 119, 6, 0.2) !important;
+    }
+
+    /* Muted metadata colors */
+    body.reading-mode [class*="text-base-content/30"],
+    body.reading-mode [class*="text-base-content/40"] {
+        color: rgba(95, 75, 50, 0.4) !important;
+    }
+    body.reading-mode [class*="text-base-content/50"],
+    body.reading-mode [class*="text-base-content/60"] {
+        color: rgba(95, 75, 50, 0.5) !important;
+    }
+    body.reading-mode [class*="text-base-content/70"] {
+        color: rgba(95, 75, 50, 0.7) !important;
+    }
+    body.reading-mode [class*="text-base-content/85"] {
+        color: rgba(95, 75, 50, 0.85) !important;
+    }
+    body.reading-mode [class*="text-base-content/90"] {
+        color: rgba(95, 75, 50, 0.9) !important;
+    }
+
+    /* Quote cards */
+    body.reading-mode .quote-card {
+        background-color: rgba(95, 75, 50, 0.06) !important;
+        border-color: rgba(95, 75, 50, 0.15) !important;
+    }
+    body.reading-mode .quote-card [class*="bg-primary/"] {
+        background-color: rgba(95, 75, 50, 0.1) !important;
+    }
+
+    /* Floating buttons in reading mode */
+    body.reading-mode #exitReadingModeBtn,
+    body.reading-mode #exitReadingModeBtn:hover {
+        background-color: #e9e0c8 !important;
+        color: #5f4b32 !important;
+        border-color: rgba(95, 75, 50, 0.2) !important;
+        --tw-shadow-color: rgba(95, 75, 50, 0.1);
+    }
+    body.reading-mode #readingModeToolbar .btn {
+        color: #5f4b32 !important;
+    }
+    body.reading-mode #readingModeToolbar .btn-active {
+        background-color: #e9e0c8 !important;
+        color: #5f4b32 !important;
+        border-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .menu-title {
+        color: rgba(95, 75, 50, 0.5) !important;
+        opacity: 1 !important;
+    }
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):hover,
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):focus,
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):active {
+        background-color: rgba(95, 75, 50, 0.1) !important;
+        color: #5f4b32 !important;
+    }
+
+    /* Line spacing */
+    body.reading-mode.reading-line-spacing-compact .prose p,
+    body.reading-mode.reading-line-spacing-compact .reading-text,
+    body.reading-mode.reading-line-spacing-compact .chat-bubble {
+        line-height: 1.4 !important;
+    }
+    body.reading-mode.reading-line-spacing-normal .prose p,
+    body.reading-mode.reading-line-spacing-normal .reading-text,
+    body.reading-mode.reading-line-spacing-normal .chat-bubble {
+        line-height: 1.75 !important;
+    }
+    body.reading-mode.reading-line-spacing-spacious .prose p,
+    body.reading-mode.reading-line-spacing-spacious .reading-text,
+    body.reading-mode.reading-line-spacing-spacious .chat-bubble {
+        line-height: 2.25 !important;
+    }
+</style><div class="flex flex-col lg:flex-row gap-6"><!-- Main content --><div class="thread-main-column flex-1 lg:max-w-3xl mx-auto w-full"><button id="exitReadingModeBtn" type="button" onclick="toggleReadingMode()" class="fixed top-2 left-2 sm:top-4 sm:left-4 z-50 btn btn-primary btn-xs sm:btn-sm rounded-xl gap-1 sm:gap-2 hidden"><i data-lucide="x" class="w-3 h-3 sm:w-4 sm:h-4"></i><span class="hidden sm:inline">Exit Reading Mode</span><span class="sm:hidden">Exit</span></button><div id="readingModeToolbar" class="fixed top-2 right-2 sm:top-4 sm:right-4 z-50 hidden items-center gap-1 sm:gap-2"><div class="dropdown dropdown-end"><label tabindex="0" class="btn btn-ghost btn-xs sm:btn-sm rounded-full px-2"><i data-lucide="type" class="w-3 h-3 sm:w-4 sm:h-4"></i><i data-lucide="chevron-down" class="w-3 h-3 sm:w-4 sm:h-4"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg w-48 p-2 z-50"><li class="menu-title text-xs uppercase opacity-50">Font size</li><li class="flex"><div class="join w-full justify-between"><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="sm">A⁻</button><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="md">A</button><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="lg">A⁺</button></div></li><li class="menu-title text-xs uppercase opacity-50 mt-2">Line spacing</li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('compact')">Compact</button></li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('normal')">Normal</button></li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('spacious')">Spacious</button></li></ul></div></div><article id="thread"
+                 class="fade-in"
+                 data-thread-slug="2112218991414710384"
+                 data-total-posts="1"><script>
+        (function() {
+            try {
+                window.applyReadingFontSize = function(size, proseEl) {
+                    var thread = document.getElementById('thread');
+                    if (thread) thread.setAttribute('data-font-size', size);
+                    var article = proseEl || document.querySelector('#thread > article.prose');
+                    if (article) {
+                        article.classList.remove('prose-lg', 'prose-xl');
+                        if (size === 'md') article.classList.add('prose-lg');
+                        else if (size === 'lg') article.classList.add('prose-xl');
+                    }
+                };
+                window.applyReadingFontSize(localStorage.getItem('readingFontSize') || 'md');
+            } catch (e) {}
+        })();
+        </script><header class="mb-8"><div class="flex flex-wrap items-center gap-2 mb-3"><a href="/thread/topics/ai-ml/" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-base-200 hover:bg-base-300 transition-colors text-xs font-bold no-underline"><span>🤖</span> AI &amp; Machine Learning
+                        </a></div><h1 class="text-2xl lg:text-4xl font-extrabold tracking-tight mb-4">this is the most DANGEROUS thing on internet today someone built an...</h1><div class="flex justify-between items-center flex-wrap gap-3"><a href="/author/rohonchain/" class="flex items-center gap-2.5 no-underline hover:opacity-80 transition-opacity"><div class="avatar"><div class="w-9 h-9 rounded-full ring-1 ring-base-300"><img src="https://pbs.twimg.com/profile_images/2015696704448704512/IqwOwcRn_x96.jpg" alt="@RohOnChain" class="object-cover" onerror="this.src='/static/main/images/favicons/favicon.7d98ea7813bb.ico'"></div></div><div class="flex flex-col leading-tight"><span class="text-base font-bold">Roan</span><span class="text-xs text-base-content/50">@RohOnChain</span></div></a><div class="w-full sm:w-auto flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-base-content/50"><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="eye" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                503 views
+                            </span><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="calendar" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                Oct 24, 2026
+                            </span><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                ~2 min read
+                            </span></div></div></header><div class="adsense-slot"><div class="my-4 min-h-[250px] w-full"><div class="text-center text-xs text-base-content/30 mb-2">Advertisement</div><!-- threadnavigator-allrounder-1 --><ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4832350077542156"
+             data-ad-slot="1215638659"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins><script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script></div></div><!-- Thread: numbered tweet-style rendering (for regular threads) --><div class="mb-8 relative group scroll-mt-20" id="post-0" data-tweet-index="0"><button onclick="document.getElementById('signupHighlightModal').showModal()"
+                            class="highlight-btn absolute right-0 top-0 sm:-left-10 sm:right-auto sm:top-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 p-1 rounded-full sm:rounded bg-base-100/90 shadow-sm sm:bg-transparent sm:shadow-none hover:bg-base-200"
+                            aria-label="Highlight this post (Premium)"><i data-lucide="highlighter" class="w-4 h-4 text-base-content/40"></i><i data-lucide="lock" class="w-2.5 h-2.5 text-base-content/50 absolute -bottom-0.5 -right-0.5 bg-base-100 rounded-full"></i></button><div class="highlight-content flex flex-col sm:flex-row "><div class="flex-shrink-0 text-base-content/30 text-sm font-bold mb-2 sm:mb-0 sm:pr-4 pt-1" style="min-width: 30px;">
+                            1
+                        </div><div class="flex-grow min-w-0"><div class="reading-text text-lg leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_a]:text-primary hover:[&_a]:text-primary-focus">this is the most DANGEROUS thing on internet today<br><br>someone built an AI that reads candlestick charts the way GPT reads English & released it for 100% FREE<br><br>i just connected it to my TradingView setup with opus 5.5 & now my AI trading system reads every candle & predicts the next market move BEFORE it happens (ACCURATELY)<br><br>first understand how KRONOS works:<br><br>> LLMs like ChatGPT or Claude turn words into tokens & predict the next word<br>> Kronos turns every candle into tokens & predicts the NEXT CANDLE<br>> it is pre-trained on 12 BILLION candles<br><br>here is how to build the full system for FREE:<br><br>1. open Claude Code with Sonnet 5.5 and ask it to clone the Kronos repo and set everything up, it handles the install for you<br><br>2. now switch to opus 5.5 and give prompt to load Kronos-small from Hugging Face, it runs on any normal laptop (i am running on my MAC M5 pro)<br><br>3. it will pull the same candles you see on TradingView from Binance’s free public API, any coin, any timeframe, open, high, low and volume, no account needed<br><br>4. ask Opus 5.5 to feed Kronos the last 512 candles and predict the next 24, exactly like asking an LLM to finish a sentence<br><br>5. set sample_count to 100 so Kronos draws 100 possible futures instead of one guess, the spread between them shows how risky next move really is<br><br>6. let Opus read the market regime from those futures, most paths pointing the same way means TRENDING, paths scattered both ways means CHOPPY<br><br>7. have Opus turn the forecast and the regime into clear entry, exit and stop rules, then backtest them on a year of history with real fees and slippage<br><br>8. then plot Kronos’s predicted path next to real candles using TradingView’s free Lightweight Charts library & watch it for a few days before you trust it <br><br>9. paper trade it first, then let Opus wire up Telegram bot so your phone pings the moment a high confidence trending setup forms<br><br>if you want to build an AI trading system from scratch, start with this article below:<br><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg" data-lightbox-url="https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HVAbP_Ha0AAViSv.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div><div class="quote-card block my-4 rounded-2xl border border-base-300/60 bg-base-200/40 hover:bg-base-200/60 transition-colors overflow-hidden whitespace-normal"><a href="https://x.com/RohOnChain/status/2109650293365305427" target="_blank" rel="noopener noreferrer nofollow" class="flex items-center gap-2.5 px-4 pt-3 pb-2 !no-underline transition-colors"><div class="avatar"><div class="w-7 h-7 rounded-full"><img src="https://pbs.twimg.com/profile_images/2015696704448704512/IqwOwcRn_x96.jpg" alt="@RohOnChain" class="object-cover" onerror="this.src='/static/main/images/favicons/favicon.7d98ea7813bb.ico'"></div></div><div class="flex flex-col leading-tight min-w-0"><span class="text-sm font-bold text-base-content truncate">Roan</span><span class="text-xs text-base-content/50 truncate">@RohOnChain</span></div><svg class="w-4 h-4 ml-auto text-base-content/30 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><div class="px-4 pb-2 text-sm text-base-content/90 leading-relaxed quote-card-text whitespace-normal">if you want to build an AI trading system from scratch, start with this article<br><br>you will end up with real market data, real backtests and a bot that trades for you 24/7 <a target="_blank" rel="nofollow" href="https://x.com/i/article/2108476696093728768" color="blue">x.com/i/article/2108…</a></div></div></div></div></div></div><!-- Sticky bottom signup bar --><div id="stickySignupBar" class="fixed bottom-0 left-0 right-0 shadow-2xl py-3 px-4 hidden z-50" style="background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);"><div class="max-w-6xl mx-auto flex items-center justify-between gap-3"><div class="flex items-center gap-2 text-white"><i data-lucide="bookmark" class="w-4 h-4"></i><span class="text-sm font-semibold hidden sm:inline">Save this thread — create a free account</span><span class="text-sm font-semibold sm:hidden">Save this thread</span></div><div class="flex gap-2 flex-shrink-0"><button type="button" id="signupStickyBtn" data-url="/register/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('signupStickyBtn')" class="btn btn-primary btn-sm rounded-full px-4 gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Sign Up
+                            </button><button type="button" class="btn btn-ghost btn-sm text-white/50" onclick="localStorage.setItem('tn_sticky_signup_hidden', '1'); this.closest('#stickySignupBar').remove();" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button></div></div></div><script>
+                (function() {
+                    var bar = document.getElementById('stickySignupBar');
+                    if (!bar) return;
+                    var STORAGE_KEY = 'tn_sticky_signup_hidden';
+                    if (localStorage.getItem(STORAGE_KEY)) {
+                        bar.remove();
+                        return;
+                    }
+                    var shown = false;
+                    window.addEventListener('scroll', function() {
+                        if (!shown && window.scrollY > 600) {
+                            bar.classList.remove('hidden');
+                            shown = true;
+                            localStorage.setItem(STORAGE_KEY, '1');
+                        }
+                    }, {passive: true});
+                })();
+                </script></article></div><!-- Sidebar --><div class="thread-sidebar lg:w-[300px] flex-shrink-0"><div class="lg:sticky lg:top-24 space-y-4"><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-4"><div class="flex items-center gap-2 mb-3 px-1"><i data-lucide="zap" class="w-4 h-4 text-base-content/50"></i><h6 class="font-bold text-xs text-base-content/50 uppercase tracking-wider">Actions</h6></div><div class="flex flex-col gap-2"><div class="dropdown w-full"><label tabindex="0" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="download" class="w-4 h-4"></i> Save
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-auto"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg w-full p-2 z-50"><li><button id="generatePdfLink" onclick="startPdfGeneration()" data-url="/pdf/generate/2112218991414710384/"><i data-lucide="file-text" class="w-4 h-4"></i> Save as PDF</button></li><li><button id="exportMarkdownBtn" onclick="startMarkdownExport()" data-url="/markdown/2112218991414710384/"><i data-lucide="code" class="w-4 h-4"></i> Save as Markdown</button></li><li><button id="saveNotionBtn" onclick="startNotionSave()" data-url="/notion/save/2112218991414710384/" data-is-premium="false" data-is-authenticated="false"><i data-lucide="book-open" class="w-4 h-4"></i> Save to Notion
+                                
+                                <span class="badge badge-warning badge-xs font-bold ml-auto">PRO</span></button></li></ul></div><button type="button" id="visualEditorBtn" data-url="/visualize/2112218991414710384/" onclick="navigateToDataUrl('visualEditorBtn')" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="camera" class="w-4 h-4"></i> Screenshot
+                        <span class="badge badge-warning badge-xs font-bold ml-auto">NEW</span></button><div class="divider my-0 opacity-30"></div><button type="button" id="readingModeBtn" onclick="toggleReadingMode()" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="book-open-text" class="w-4 h-4"></i> Reading Mode
+                    </button><button type="button" id="updateThreadBtn" onclick="updateThread()" class="btn btn-ghost btn-xs rounded-xl gap-2 justify-start w-full text-base-content/50 " data-url="/thread/2112218991414710384/?refresh=true"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Update Thread
+                    </button></div></div><div class="w-full"><div class="card bg-base-100 border border-base-200 shadow-md rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="grid-2x2" class="w-5 h-5 text-primary"></i><h5 class="font-bold text-base">What You Can Do</h5></div><ul class="space-y-3 mb-5"><li class="flex items-center gap-3"><i data-lucide="file-text" class="w-4 h-4 text-primary"></i><span class="text-sm">Export as PDF or Markdown</span></li><li class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-primary"></i><span class="text-sm">Batch Export to Notion</span></li><li class="flex items-center gap-3"><i data-lucide="pen-tool" class="w-4 h-4 text-primary"></i><span class="text-sm">Bookmark & Highlight</span></li><li class="flex items-center gap-3"><i data-lucide="image" class="w-4 h-4 text-primary"></i><span class="text-sm">Screenshot Tweet</span></li></ul><a rel="nofollow" href="/register/" class="btn btn-primary rounded-full w-full font-bold gap-2 shadow-md">
+        Create Free Account <i data-lucide="arrow-right" class="w-4 h-4"></i></a><p class="text-xs text-base-content/50 text-center mt-3">Includes 7-day Premium trial</p></div></div><div class="mt-4 min-h-[250px]"><div class="text-center text-xs text-base-content/30 mb-2">Advertisement</div><!-- Threadnavigator-Sidebar --><ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4832350077542156"
+             data-ad-slot="8331061638"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins><script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script></div></div></div></div><!-- Related Content Sections (placed after Actions/sidebar so key CTAs stay above the fold on mobile) --><div class="thread-related-content flex flex-col lg:flex-row gap-6 mt-10"><div class="flex-1 lg:max-w-3xl mx-auto w-full space-y-8"><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="compass" class="w-5 h-5 text-primary"></i><h3 class="text-lg font-bold">More in AI &amp; Machine Learning</h3></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/thread/2128283015654912060/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        你的野心，才是 Agent 真正的瓶颈(翻译自Anthropic Claude Code 团队)
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@shadouyoua</span><span>•</span><span>547 views</span></div></a><a href="/thread/2128412907243442672/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        你的野心，才是 Agent 的瓶颈 [译]
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@Yesyflaaami</span><span>•</span><span>138 views</span></div></a><a href="/thread/2128480323692548404/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><div class="relative aspect-video w-full overflow-hidden rounded-xl bg-base-200 mb-3"><img src="https://pbs.twimg.com/amplify_video_thumb/2128479815993028609/img/Rx-PP4Bb3VwI2Oos.jpg" alt="" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div></div><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        【BRUTAL】 Elon Musk: &quot;People who only ask questions to AI are going to get comple...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@BlackwellEdge</span><span>•</span><span>48 views</span></div></a><a href="/thread/2128557678414962989/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Gemini 4 Neon：8 步用 Google 最强模型搭建 AI Agent 团队（完整实战教程）
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@nuddlesW</span><span>•</span><span>96 views</span></div></a><a href="/thread/2125577359269019791/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps ( Full-course ) 
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@0xMovez</span><span>•</span><span>1235 views</span></div></a><a href="/thread/2128049503911498203/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        AGENT HARNESS: Build a Self-Improving Agent Team Around Gemini 4 Neon
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@hurricodes</span><span>•</span><span>66 views</span></div></a></div><div class="mt-4 pt-4 border-t border-base-200"><a href="/thread/topics/ai-ml/" class="btn btn-ghost btn-sm rounded-full gap-2 w-full">
+                View all AI &amp; Machine Learning threads <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="user" class="w-5 h-5 text-primary"></i><h3 class="text-lg font-bold">More from @RohOnChain</h3></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/thread/2117625737792585969/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Use Grok Bot to Build a Team of AI Trading Agents
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>358 views</span><span>•</span><span>5 days, 11 hours ago</span></div></a><a href="/thread/2120523633093386622/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Develop Trading Strategies 24/7 with Fable 5.2 
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>330 views</span><span>•</span><span>3 weeks ago</span></div></a><a href="/thread/2109650293365305427/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Build the Most Powerful AI Trading System (Hedge Fund Infrastructure)
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>406 views</span><span>•</span><span>1 month, 1 week ago</span></div></a><a href="/thread/2109347169316839434/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        this is the most DANGEROUS thing on internet today
+
+REA (Reverse Engineer Anythi...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>570 views</span><span>•</span><span>1 month, 3 weeks ago</span></div></a><a href="/thread/2080296261576687751/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Use Graph Engineering to Build a Multi-Factor Alpha Model
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>556 views</span><span>•</span><span>4 months, 1 week ago</span></div></a><a href="/thread/2074134246784921977/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Build a Swarm of AI Agents That Hunts Alpha 24/7
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>578 views</span><span>•</span><span>4 months, 3 weeks ago</span></div></a></div><div class="mt-4 pt-4 border-t border-base-200"><a href="/author/rohonchain/" class="btn btn-ghost btn-sm rounded-full gap-2 w-full">
+                View all threads from @RohOnChain <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div><div class="hidden lg:block lg:w-[300px] flex-shrink-0"></div></div><!-- Premium Upgrade Modal for Notion --><dialog id="premiumNotionModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="crown" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Save Threads to Notion</h3><p class="text-base-content/60 mb-6">Upgrade to Premium to automatically save unrolled threads directly to your Notion workspace. Includes unlimited saves, visual editor, and ad-free experience.</p><div class="flex flex-col gap-2"><button type="button" id="premiumNotionBtn" data-url="/pricing/" onclick="navigateToDataUrl('premiumNotionBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="zap" class="w-4 h-4"></i> Upgrade — from $48/yr
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Premium Upgrade Modal for Highlights --><dialog id="premiumHighlightModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="highlighter" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Highlight Key Tweets</h3><p class="text-base-content/60 mb-6">Upgrade to Premium to highlight individual tweets in any thread, then export just the highlights to Notion — like Readwise, for threads.</p><div class="flex flex-col gap-2"><button type="button" id="premiumHighlightBtn" data-url="/pricing/" onclick="navigateToDataUrl('premiumHighlightBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="zap" class="w-4 h-4"></i> Upgrade — from $48/yr
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Notion Category Picker Modal --><dialog id="notionCategoryModal" class="modal"><div class="modal-box rounded-3xl p-8"><div class="text-center mb-6"><div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3"><i data-lucide="book-open" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold mb-1">Save to Notion</h3><p class="text-sm text-base-content/60">Pick categories to organize this thread in your Notion database.</p></div><div class="flex flex-wrap gap-2 mb-4 justify-center"><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Tech" class="hidden"> Tech
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="AI" class="hidden"> AI
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Business" class="hidden"> Business
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Science" class="hidden"> Science
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Productivity" class="hidden"> Productivity
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Design" class="hidden"> Design
+            </label></div><div class="mb-6"><input type="text" id="notionCustomCategory" class="input input-bordered rounded-full w-full text-sm" placeholder="Or type a custom category..."></div><div class="flex flex-col gap-2"><button type="button" onclick="confirmNotionSave()" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="save" class="w-4 h-4"></i> Save to Notion
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Cancel</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Highlights (anonymous users) --><dialog id="signupHighlightModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="highlighter" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up to Highlight Tweets</h3><p class="text-base-content/60 mb-6">Create a free account to get a 7-day Premium trial, including the ability to highlight key tweets in any thread.</p><div class="flex flex-col gap-2"><button type="button" id="signupHighlightBtn" data-url="/register/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('signupHighlightBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginHighlightBtn" data-url="/login/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('loginHighlightBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Reading Mode (anonymous users) --><dialog id="signupReadingModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="book-open-text" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up for Reading Mode</h3><p class="text-base-content/60 mb-6">Create a free account for the distraction-free paper view — plus a 7-day Premium trial with full-length exports.</p><div class="flex flex-col gap-2"><button type="button" id="signupReadingBtn" data-url="/register/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('signupReadingBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginReadingBtn" data-url="/login/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('loginReadingBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Notion save (anonymous users) --><dialog id="signupNotionModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="book-open" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up to Save to Notion</h3><p class="text-base-content/60 mb-6">Create a free account to get a 7-day Premium trial, including saving unrolled threads directly to your Notion workspace.</p><div class="flex flex-col gap-2"><button type="button" id="signupNotionBtn" data-url="/register/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('signupNotionBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginNotionBtn" data-url="/login/?next=/thread/2112218991414710384/" onclick="navigateToDataUrl('loginNotionBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- General-purpose action toast (success/error/warning) — see showToast() in main.js --><div id="actionToast" class="toast toast-bottom toast-center z-50 hidden"><div id="actionToastAlert" class="alert shadow-lg rounded-full text-sm font-semibold gap-2 py-2 px-4"><i data-lucide="check-circle" class="w-4 h-4 shrink-0" data-toast-icon="success"></i><i data-lucide="alert-circle" class="w-4 h-4 shrink-0 hidden" data-toast-icon="error"></i><i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 hidden" data-toast-icon="warning"></i><i data-lucide="info" class="w-4 h-4 shrink-0 hidden" data-toast-icon="info"></i><span id="actionToastMessage"></span></div></div><!-- Lightbox Modal --><div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300 opacity-0"><button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Close"><i data-lucide="x" class="w-6 h-6"></i></button><button id="lightboxPrev" type="button" onclick="prevLightbox()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Previous"><i data-lucide="chevron-left" class="w-8 h-8"></i></button><button id="lightboxNext" type="button" onclick="nextLightbox()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Next"><i data-lucide="chevron-right" class="w-8 h-8"></i></button><div class="max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"><img id="lightboxImg" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl hidden" alt="Enlarged view"><video id="lightboxVideo" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl hidden" playsinline></video></div></div><script>
+(function() {
+    let currentIndex = -1;
+    let threadMedia = [];
+    let lightboxInitialized = false;
+
+    function initLightbox() {
+        if (lightboxInitialized) return;
+        threadMedia = [];
+        const items = document.querySelectorAll('[data-lightbox-url]');
+        items.forEach(function(el, i) {
+            el.setAttribute('data-lightbox-index', i);
+            threadMedia.push({
+                url: el.getAttribute('data-lightbox-url'),
+                type: el.getAttribute('data-lightbox-type') || 'photo',
+                poster: el.getAttribute('data-lightbox-poster') || ''
+            });
+        });
+        lightboxInitialized = true;
+    }
+
+    function showLightbox(index) {
+        initLightbox();
+        if (!threadMedia.length) return;
+        if (index < 0) index = 0;
+        if (index >= threadMedia.length) index = threadMedia.length - 1;
+        currentIndex = index;
+
+        const m = threadMedia[currentIndex];
+        const lightbox = document.getElementById('imageLightbox');
+        const img = document.getElementById('lightboxImg');
+        const video = document.getElementById('lightboxVideo');
+
+        if (m.type === 'video' || m.type === 'animated_gif') {
+            img.classList.add('hidden');
+            img.src = '';
+
+            video.src = m.url;
+            if (m.poster) {
+                video.poster = m.poster;
+            } else {
+                video.removeAttribute('poster');
+            }
+
+            if (m.type === 'animated_gif') {
+                video.loop = true;
+                video.muted = true;
+                video.autoplay = true;
+                video.removeAttribute('controls');
+            } else {
+                video.loop = false;
+                video.muted = false;
+                video.autoplay = true;
+                video.setAttribute('controls', 'controls');
+            }
+
+            video.classList.remove('hidden');
+            video.load();
+            video.play().catch(function(err) { console.log('Autoplay blocked:', err); });
+        } else {
+            if (video) {
+                video.classList.add('hidden');
+                video.pause();
+                video.src = '';
+            }
+            img.src = m.url;
+            img.classList.remove('hidden');
+        }
+
+        lightbox.classList.remove('hidden');
+        setTimeout(function() {
+            lightbox.classList.remove('opacity-0');
+        }, 10);
+        updateLightboxNav();
+    }
+
+    function updateLightboxNav() {
+        const prev = document.getElementById('lightboxPrev');
+        const next = document.getElementById('lightboxNext');
+        if (!threadMedia.length || threadMedia.length <= 1) {
+            if (prev) prev.style.display = 'none';
+            if (next) next.style.display = 'none';
+            return;
+        }
+        if (prev) prev.style.display = (currentIndex > 0) ? 'block' : 'none';
+        if (next) next.style.display = (currentIndex < threadMedia.length - 1) ? 'block' : 'none';
+    }
+
+    window.openLightbox = function(el) {
+        initLightbox();
+        const index = parseInt(el.getAttribute('data-lightbox-index'), 10);
+        if (!isNaN(index) && threadMedia.length) {
+            showLightbox(index);
+        }
+    };
+
+    window.closeLightbox = function() {
+        const lightbox = document.getElementById('imageLightbox');
+        const video = document.getElementById('lightboxVideo');
+        if (video) {
+            video.pause();
+            video.src = '';
+        }
+        lightbox.classList.add('opacity-0');
+        setTimeout(function() {
+            lightbox.classList.add('hidden');
+        }, 300);
+    };
+
+    window.prevLightbox = function() {
+        if (currentIndex > 0) showLightbox(currentIndex - 1);
+    };
+
+    window.nextLightbox = function() {
+        if (currentIndex < threadMedia.length - 1) showLightbox(currentIndex + 1);
+    };
+
+    document.addEventListener('keydown', function(e) {
+        const lightbox = document.getElementById('imageLightbox');
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevLightbox();
+        if (e.key === 'ArrowRight') nextLightbox();
+    });
+
+    document.addEventListener('DOMContentLoaded', initLightbox);
+})();
+</script></main></div><footer class="border-t border-base-200 bg-base-100 mt-auto"><div class="max-w-6xl mx-auto px-4 py-8"><div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2 text-sm font-semibold text-base-content"><i data-lucide="compass" class="w-4 h-4 text-primary"></i>
+        Thread Navigator
+      </div><nav class="flex flex-wrap items-center gap-4 text-sm"><a href="/about/" class="link link-hover opacity-70 hover:opacity-100">About</a><a href="/pricing/" class="link link-hover opacity-70 hover:opacity-100">Pricing</a><a href="/privacy/" class="link link-hover opacity-70 hover:opacity-100">Privacy</a><a href="/terms/" class="link link-hover opacity-70 hover:opacity-100">Terms</a><a href="/disclaimer/" class="link link-hover opacity-70 hover:opacity-100">Disclaimer</a></nav></div><nav aria-label="Creation tools" class="flex flex-wrap justify-center items-center gap-4 mt-6 text-sm"><a href="/visualize/screenshot-maker/" class="link link-hover opacity-70 hover:opacity-100">Screenshot Maker</a></nav><div class="text-center mt-6 text-xs opacity-50">
+      Made with ❤️ for the reading community
+      <span class="mx-1">&middot;</span><a href="/changelog/" class="hover:underline font-mono">v2.10.0</a></div></div></footer><script>
+    const THREAD_STATUS = "completed";
+    const THREAD_SLUG = "2112218991414710384";
+    const TOTAL_POSTS = 1;
+    const IS_AUTHENTICATED = false;
+    const IS_PREMIUM = false;
+</script><script defer src="/static/thread/js/thread.5f15930476c6.js"></script><script defer src="/static/main/js/main.f5f4851948a6.js"></script><script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6541a0f0c3d7f6d',t:'MTc5NjQ4NDcyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6541a0f0c3d7f6d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"963972e970fb48c3b4af1cbc18b74d57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

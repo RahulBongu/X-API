@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/execution/vwap.py",
+  "http_status": 200,
+  "bytes": 219,
+  "raw_file": "data/verify/raw/4dddbe739933d15482b4.txt",
+  "raw_sha256": "23d940be6e6cee00783e2f7e11a9af688ef3add6ddf32a8311c9bc5f50301c20",
+  "fetched_at": "2026-12-05T15:47:52+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

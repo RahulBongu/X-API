@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%2250%20weak%20signals%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%2250%20weak%20signals%22",
+  "http_status": 202,
+  "bytes": 15190,
+  "raw_file": "data/raw/25bce950e6873a5e7539.html",
+  "raw_sha256": "00cb7630bbf575fd0eddd5e87b1af4e2844e1513446355483f9a3902bdac9f37",
+  "fetched_at": "2026-12-05T15:32:48+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

@@ -1,0 +1,51 @@
+{
+  "id": "TC07",
+  "name": "11-step alpha combination (Fundamental Law)",
+  "purpose": "Combine many weak signals into one weighted score using residual independent information.",
+  "author_stated": [
+    {
+      "record": "R0035",
+      "date": "2026-04-08",
+      "claim": "IR = IC × √N; 50 signals at IC=0.05 give IR≈0.354 vs one signal at IC=0.10. The 11 steps demean, normalise, cross-sectionally demean, regress expected returns on the stack, weight by residual/volatility, and normalise Σ|w|=1."
+    },
+    {
+      "record": "R0035",
+      "date": "2026-04-08",
+      "claim": "N in the law is effective independent breadth; 50 correlated signals may behave like 10–15."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0019",
+      "what": "Third-party review identifies Grinold–Kahn Fundamental Law (IR ≈ IC√N) as real but idealised; √N assumes independent signals."
+    }
+  ],
+  "math": "IR ≈ IC·√N for independent signals with common IC. Steps: X_i=R_i−mean(R_i); Y_i=X_i/σ_i; Λ_i=Y_i−mean_j(Y_j); ε_i = residual of E_i/σ_i regressed on Λ without intercept; w_i ∝ ε_i/σ_i; scale so Σ|w_i|=1.",
+  "assumptions": [
+    "Signals are approximately independent after cross-sectional demeaning.",
+    "Historical return series are representative.",
+    "No lookahead in the demeaning/regression steps (Steps 5 and 7 attempt this)."
+  ],
+  "implementation": "No code for the 11-step procedure was found in the accessible repositories; only the prose in R0035.",
+  "failure_modes": [
+    "Correlated signals inflate apparent breadth and position size.",
+    "Regression on the contemporaneous stack can leak cross-sectional information if implemented carelessly.",
+    "Estimation error in ε and σ."
+  ],
+  "analyst_derived": [
+    "The algebra 0.05·√50 ≈ 0.354 is correct. The comparison with a single 0.10-IC signal depends entirely on the independence assumption, which the article itself later acknowledges.",
+    "This is a standard factor-combination idea; no repository in the corpus implements it, so reproducibility is low."
+  ],
+  "verification": "Core law mathematically valid; numerical superiority conditional; implementation missing.",
+  "confidence": "High for the identity, medium for the procedure as described, low for profitability.",
+  "missing_evidence": [
+    "Runnable implementation.",
+    "Evidence of independent breadth in practice."
+  ],
+  "related": [
+    "TC08",
+    "R0035",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

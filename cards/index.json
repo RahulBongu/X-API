@@ -1,0 +1,157 @@
+[
+  {
+    "id": "TC01",
+    "name": "Constraint-based combinatorial arbitrage detection",
+    "file": "TC01.json",
+    "records": [
+      "R0012",
+      "R0017",
+      "R0019",
+      "R0038",
+      "R0039",
+      "R0042",
+      "R0048",
+      "R0049"
+    ]
+  },
+  {
+    "id": "TC02",
+    "name": "Bregman projection onto an arbitrage-free set",
+    "file": "TC02.json",
+    "records": [
+      "R0012",
+      "R0019",
+      "R0038",
+      "R0039",
+      "R0043"
+    ]
+  },
+  {
+    "id": "TC03",
+    "name": "Frank–Wolfe with IP oracle and barrier contraction",
+    "file": "TC03.json",
+    "records": [
+      "R0012",
+      "R0039",
+      "R0044"
+    ]
+  },
+  {
+    "id": "TC04",
+    "name": "VWAP and non-atomic execution risk",
+    "file": "TC04.json",
+    "records": [
+      "R0012",
+      "R0038",
+      "R0045",
+      "R0046",
+      "R0049"
+    ]
+  },
+  {
+    "id": "TC05",
+    "name": "Three-state Markov regime detection",
+    "file": "TC05.json",
+    "records": [
+      "R0013",
+      "R0014",
+      "R0015",
+      "R0016",
+      "R0034",
+      "R0040",
+      "R0041"
+    ]
+  },
+  {
+    "id": "TC06",
+    "name": "Hidden Markov Model regime extension",
+    "file": "TC06.json",
+    "records": [
+      "R0019",
+      "R0034",
+      "R0040",
+      "R0041"
+    ]
+  },
+  {
+    "id": "TC07",
+    "name": "11-step alpha combination (Fundamental Law)",
+    "file": "TC07.json",
+    "records": [
+      "R0019",
+      "R0035"
+    ]
+  },
+  {
+    "id": "TC08",
+    "name": "Kelly and empirical position sizing",
+    "file": "TC08.json",
+    "records": [
+      "R0012",
+      "R0019",
+      "R0035",
+      "R0047"
+    ]
+  },
+  {
+    "id": "TC09",
+    "name": "Graph-engineered multi-factor alpha model",
+    "file": "TC09.json",
+    "records": [
+      "R0006"
+    ]
+  },
+  {
+    "id": "TC10",
+    "name": "Agentic quant research loops and swarms",
+    "file": "TC10.json",
+    "records": [
+      "R0001",
+      "R0010",
+      "R0011",
+      "R0014",
+      "R0019",
+      "R0041"
+    ]
+  },
+  {
+    "id": "TC11",
+    "name": "Neural-network signal framework (stationary features + LSTM)",
+    "file": "TC11.json",
+    "records": [
+      "R0012",
+      "R0034",
+      "R0047",
+      "R0051"
+    ]
+  },
+  {
+    "id": "TC12",
+    "name": "Black-Scholes-Merton mispricing and Greeks",
+    "file": "TC12.json",
+    "records": [
+      "R0035",
+      "R0052",
+      "R0054"
+    ]
+  },
+  {
+    "id": "TC13",
+    "name": "Continuous strategy discovery pipeline",
+    "file": "TC13.json",
+    "records": [
+      "R0019",
+      "R0053",
+      "R0054"
+    ]
+  },
+  {
+    "id": "TC14",
+    "name": "Six-bot hedge-fund research desk",
+    "file": "TC14.json",
+    "records": [
+      "R0001",
+      "R0053"
+    ]
+  }
+]

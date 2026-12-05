@@ -1,0 +1,195 @@
+# No-X-API research system: public @RohOnChain material
+
+A local, searchable knowledge base built **only** from permitted public sources:
+third-party thread mirrors, public search-result snippets, public GitHub documents,
+and public arXiv papers. It uses Python 3 standard library only (sqlite3 + FTS5).
+
+## Guarantees
+
+- No X API key, no paid service, no X scraping, no automated X website interaction,
+  no login bypass, no circumvention of platform controls.
+- `collect.py` refuses any request to `x.com`, `twitter.com`, `t.co`, `twimg.com`.
+  X URLs are recorded as metadata from third-party pages and are never fetched.
+- Raw fetched bytes are preserved in `data/raw/` with per-URL `.meta.json` files.
+- Source records and analytical summaries are stored separately:
+  - Sources: `data/extracted/*.json`, `data/imports/*.md`, `data/kb.sqlite3`
+  - Summaries/opinions: `data/summaries.jsonl`, `data/analysis.md`
+- Every answer cites record IDs with original URLs and verification status.
+- Dedup is by canonical URL and SHA-256 of normalized text; re-import is safe.
+- Nothing is invented. Unavailable material is documented in `data/limitations.md`.
+
+## Layout
+
+```
+targets.py                 normalize any username/post ID, isolate namespaces (no X access)
+build_archive_artifacts.py derives media/resources/search-log/gap JSONL and coverage docs
+agent.py                   AI research agent: plan → tools → answer with citations → memory → eval
+orchestrator.py            persistent research orchestrator: plan, run, retries, coverage
+media_intake.py            media register/classify/record; never marks unviewed media inspected
+build_orchestrator.py      request → evidence-mapped requirements → verify the built feature
+AGENT_INSTRUCTIONS.md      reusable research/build invariants (model-agnostic)
+sandbox/                   designated test projects built through the orchestrator
+build/                     build plans, decisions and verification records
+collect.py                 fetch permitted sources, parse, save raw + normalized records
+research_kb.py             KB CLI: init/ingest/import-file/search/ask/stats/limitations/export
+verify_sources.py          fetch primary papers/docs and public code for static review
+migrate.py                 documented evidence-hierarchy migration (preserves IDs)
+audit.py                   exact inventory/coverage audit -> data/inventory.md
+make_cards.py / cards.py   generate and query 10 technical knowledge cards
+run_tests.py               runs 22 questions + both suites -> searches/test_results.md
+tests/test_kb.py           7 self-tests (dedup, filters, FTS, blocklist, citations)
+tests/test_retrieval.py    15 retrieval/citation/uncertainty/import tests
+data/raw/                  original HTTP responses + retrieval metadata
+data/verify/raw/           primary-text and code raw bytes + metadata; commit_dates.json
+data/extracted/            normalized records, search snippets, imports, verification records
+data/imports/              verbatim text preserved from web-fetch-only mirrors
+data/kb.sqlite3            FTS5 index (generated; safe to rebuild)
+data/summaries.jsonl       machine-readable analysis, separate from source records
+data/analysis.md           organized findings, verification, contradictions
+data/limitations.md        coverage gaps and inaccessible sources
+data/inventory.md          exact inventory + reconciled coverage
+data/observations.jsonl    conflicting observations preserved separately (9)
+data/gap_dispositions.jsonl status of all 14 original gaps
+data/verification/         mutual-exclusion validation note
+data/verify/repo_trees.json preserved GitHub tree listings
+data/cards_extra.json      Phase 8 card definitions
+data/next_round.md         ranked missing material and import guidance
+data/migrations/           migration note
+cards/                     14 separate technical knowledge cards + index.json
+searches/questions.txt     22 challenging questions
+searches/test_results.md   generated answers with verified citations
+```
+
+## Usage (Windows PowerShell)
+
+```powershell
+cd C:\xapi
+
+# Rebuild the corpus from preserved raw sources and manifests
+py collect.py                       # optional: re-fetch permitted URLs into data/raw/
+py verify_sources.py --reuse         # re-extract verification sources from preserved raw bytes
+py research_kb.py init --reset
+py research_kb.py ingest
+py migrate.py                       # assigns evidence tiers; preserves record IDs
+py audit.py                         # refresh data/inventory.md
+
+# Search
+py research_kb.py search "Bregman projection" --limit 5
+py research_kb.py search "Markov" --type rattibha_mirror --from-date 2026-05-01
+py research_kb.py search "Kelly" --verification mirror_verbatim --topic "prediction markets"
+py research_kb.py search "Bregman" --tier A --id R0039
+py research_kb.py ask "exact 12 steps" --id R0037   # prints INSUFFICIENT EVIDENCE
+
+# Source-linked answers (extractive; citations printed at the end)
+py research_kb.py ask "What does the 2026-07-19 review say about profit claims?" --limit 5
+
+# Import additional material incrementally (no duplicates)
+py research_kb.py import-file my_export.md --url <source-url> --date 2026-08-01 `
+  --type user_import --author "Roan" --note "user-provided copy" --topics "trading,AI"
+py research_kb.py import-file dumps\ --note "exported research files"
+
+# Inspect
+py research_kb.py stats
+py research_kb.py limitations
+py research_kb.py export --output data/records_export.jsonl
+py cards.py list
+py cards.py show TC03
+
+# Test
+py tests\test_kb.py
+py tests\test_retrieval.py
+py run_tests.py
+```
+
+### Research agent
+
+```powershell
+py agent.py ask "What is the mutual exclusion constraint defect?"
+py agent.py ask "exact 12 steps" --target 2042285940572635265   # scoped to one post
+py agent.py eval        # 15 golden cases
+py agent.py memory      # past questions (deduplicated)
+py agent.py tools       # available tools
+```
+
+The agent routes each question to tools (`search_kb`, `get_record`, `show_card`,
+`conflicts`, `coverage`, `media`), answers extractively with `[R####]` citations and an
+evidence label (`VERIFIED PRIMARY EVIDENCE`, `MIRROR-ATTRIBUTED`, `MIXED EVIDENCE`,
+`INSUFFICIENT EVIDENCE`, `NO EVIDENCE`), and records interactions in
+`agent/memory.jsonl`. It never fetches X, executes repository code, or invents sources.
+
+### New targets
+
+```powershell
+py targets.py normalize '@some_user'      # or a post URL / numeric post ID
+py targets.py init '@some_user'            # isolated research/<id>/ namespace
+py research_kb.py --db research\<id>\data\kb.sqlite3 ingest
+py targets.py check '@some_user'           # record count + identity guard
+```
+
+`@RohOnChain` normalizes to the existing archive at `C:\xapi`; every other
+target gets an isolated namespace. The `--db` option must appear before the
+subcommand. No X host is contacted by any of these commands.
+
+### Import formats
+
+- `.txt` / `.md` / `.html`: one record per file.
+- `.jsonl`: one JSON object per line with `text` plus optional metadata keys.
+- `.json`: a list of such objects, or a single object.
+- Metadata flags on `import-file` override per-item values.
+- Re-running the same import reports `unchanged` / `merged-duplicate`; it never
+  creates a duplicate record. Changed text at the same URL becomes a new version
+  and the old record is marked superseded.
+
+### Metadata filters
+
+`--type`, `--verification`, `--from-date`, `--to-date`, `--topic`, `--author`,
+`--tier`, `--completeness`, `--id` work on both `search` and `ask`.
+
+### Evidence hierarchy
+
+| Tier | Meaning |
+|---|---|
+| A | Original content or primary technical evidence (papers, primary full text) |
+| B | Full third-party mirror of content attributed to the author — attribution not authenticated |
+| C | Independent technical documentation, analysis, or public source code |
+| D | Search snippets, incomplete extracts, partial profile metadata |
+
+Stored separately per record: `evidence_tier`, `authenticity`, `completeness`,
+`date_certainty`, `verification_status`. See `data/inventory.md`. `ask` prints
+`NO EVIDENCE` for absent thread IDs/periods and `INSUFFICIENT EVIDENCE` when
+only D-tier snippets/teasers are retrieved.
+
+## Verification labels
+
+| Label | Meaning |
+|---|---|
+| `mirror_verbatim` | Text preserved from a third-party mirror; claims not independently verified |
+| `mirror_verbatim_incomplete` | Only a teaser/partial text was accessible |
+| `public_document` | Public GitHub file; authorship claimed by the repository |
+| `primary_source` | Public arXiv document used to check cited claims |
+| `search_snippet_unverified` | Search-engine indexed snippet; discovery clue only |
+| `user_provided_unverified` | Material imported by the user; not independently verified |
+
+## Current corpus (2026-12-05)
+
+56 unique records: 12 full ThreadNavigator threads, 10 Rattibha records (7 full-prose
+articles/extracts, 1 teaser, 2 partial profile/index records), 7 GitHub documents,
+2 arXiv abstracts, 2 full arXiv texts, 1 official documentation page, 10 statically
+reviewed source files, 12 search snippets. 21 distinct X status URLs are recorded as
+metadata only. Evidence tiers: A=4, B=18, C=18, D=16.
+This is a **partial sample**, not the entire account — see `data/limitations.md` and
+the ranked intake manifest in `data/next_round.md`.
+
+## Test results (2026-12-05)
+
+- `tests/test_kb.py`: 7 tests, OK.
+- `tests/test_retrieval.py`: 15 tests, OK.
+- `tests/test_phase8.py`: 8 tests, OK.
+- `tests/test_targets.py`: 6 tests, OK.
+- `tests/test_archive.py`: 5 tests, OK (media references are never marked inspected; coverage honesty).
+- `tests/test_agent.py`: 9 tests, OK (citations, uncertainty labels, target scoping, idempotent memory, no code execution, tool-failure handling, no secret leakage, golden eval).
+- `tests/test_orchestrator.py`: 5 tests, OK (persistent state, retries, coverage).
+- `tests/test_media_intake.py`: 6 tests, OK (idempotent registration; inspection refused for missing files).
+- `tests/test_build.py`: 5 tests, OK (evidence mapping, check, verify pass/fail).
+- 22 questions run; every citation resolved to a real record with matching URL/date;
+  no tracebacks. Full output: `searches/test_results.md`.

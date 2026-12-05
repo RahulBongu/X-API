@@ -1,0 +1,10 @@
+{
+  "url": "https://ar5iv.labs.arxiv.org/html/1606.02825",
+  "http_status": 200,
+  "bytes": 508596,
+  "raw_file": "data/verify/raw/1ef024990522145ecbbc.txt",
+  "raw_sha256": "6c106bfa7ed6393f72e344874f1aae1feb64ca43a69e6e9db4f150526d00a863",
+  "fetched_at": "2026-12-05T15:47:46+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

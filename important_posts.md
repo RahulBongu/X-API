@@ -1,0 +1,24 @@
+# Important posts
+
+- [R0001] How to Use Grok Bot to Build a Team of AI Trading Agents (2026-11-30, tier B) — https://threadnavigator.com/thread/2117625737792585969
+- [R0002] How to Develop Trading Strategies 24/7 with Fable 5.2 (2026-11-14, tier B) — https://threadnavigator.com/thread/2120523633093386622
+- [R0003] this is the most DANGEROUS thing on internet today someone built an... (2026-10-24, tier B) — https://threadnavigator.com/thread/2112218991414710384
+- [R0004] How to Build the Most Powerful AI Trading System (Hedge Fund Infrastructure) (2026-10-24, tier B) — https://threadnavigator.com/thread/2109650293365305427
+- [R0005] this is the most DANGEROUS thing on internet today REA (Reverse... (2026-10-11, tier B) — https://threadnavigator.com/thread/2109347169316839434
+- [R0006] How to Use Graph Engineering to Build a Multi-Factor Alpha Model (2026-07-24, tier B) — https://threadnavigator.com/thread/2080296261576687751
+- [R0007] How To Master The One Concept That Rules Quant Trading (2026-07-19, tier B) — https://threadnavigator.com/thread/2066178991892119820
+- [R0008] My friend applied to 200 tech jobs in two years. No MIT. No... (2026-07-15, tier B) — https://threadnavigator.com/thread/2077090166184002016
+- [R0009] My friend makes $850,000/year as an Anthropic AI engineer. No MIT.... (2026-07-11, tier B) — https://threadnavigator.com/thread/2075576499223380432
+- [R0010] How to Build a Swarm of AI Agents That Hunts Alpha 24/7 (2026-07-11, tier B) — https://threadnavigator.com/thread/2074134246784921977
+- [R0011] How To Use Loop Engineering To Build A Self-Improving Quant Trading System (2026-06-22, tier B) — https://threadnavigator.com/thread/2069056530960490835
+- [R0012] The Math Needed for Trading on Polymarket (Complete Roadmap) (2026-02-09, tier B) — https://threadnavigator.com/thread/2017314080395296995
+- [R0034] How To Use Markov Chains To Win Every Single Trade (Quant Framework) (2026-05-13, tier B) — https://en.rattibha.com/thread/2054217651015340148
+- [R0035] The Math Behind Combining 50 Weak Signals Into One Winning Trade (2026-04-08, tier B) — https://en.rattibha.com/thread/2041180375838498950
+- [R0036] Rattibha profile header for @RohOnChain (partial metadata) (undated, tier D) — https://en.rattibha.com/RohOnChain#profile-header-2026-12-05
+- [R0037] 12-step methodology teaser (article body not accessible) (2026-04-10, tier D) — https://en.rattibha.com/thread/2042285940572635265
+- [R0051] How to Use Neural Networks to Win Every Trade Before It Even Starts (2026-05-11, tier B) — https://en.rattibha.com/thread/2052043443766194272
+- [R0052] The Trillion Dollar Equation Behind Every Winning Trade (2026-07-22, tier B) — https://en.rattibha.com/thread/2043705219566162052
+- [R0053] How to Use Grok Bot to Build an AI Hedge Fund Research Desk (2026-08-21, tier B) — https://en.rattibha.com/thread/2090443377556996209
+- [R0054] How to Use GPT-6 Astra to Find Profitable Trading Strategies 24/7 (2026-09-08, tier B) — https://en.rattibha.com/thread/2097303933081489605
+- [R0055] The Exact Blueprint To Make $650,000/Year (Quant Roadmap) — documented extract (2026-05-26, tier D) — https://en.rattibha.com/thread/2049153122027900948
+- [R0056] Rattibha /recent thread index (10 visible IDs, counter says 26) (undated, tier D) — https://en.rattibha.com/RohOnChain/recent

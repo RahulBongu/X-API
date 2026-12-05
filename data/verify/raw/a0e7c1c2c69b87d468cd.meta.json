@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/pipeline/backtest.py",
+  "http_status": 200,
+  "bytes": 377,
+  "raw_file": "data/verify/raw/a0e7c1c2c69b87d468cd.txt",
+  "raw_sha256": "a27a376bef61490d9a11a9ee1f30b67012db3a7bb3605278ab861a02ff5f61c1",
+  "fetched_at": "2026-12-05T15:47:55+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

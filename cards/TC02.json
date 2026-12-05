@@ -1,0 +1,56 @@
+{
+  "id": "TC02",
+  "name": "Bregman projection onto an arbitrage-free set",
+  "purpose": "Move a market state to the nearest arbitrage-free price vector under a divergence aligned with the market maker cost function.",
+  "author_stated": [
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "For LMSR the convex conjugate is negative entropy, making D(μ‖θ) a KL divergence; the maximum guaranteed profit is D(μ̂‖θ) − g(μ̂), where μ̂ is the Bregman projection of θ onto M."
+    },
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "The projection supposedly tells position vector, size and expected profit."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0039",
+      "what": "Proposition 4.1: a purchase moving θ to θ̂ = ∇R̄(μ̂) guarantees profit at least D(μ̂‖θ) − g(μ̂). Defines D(μ‖θ) = R(μ) + C(θ) − θ·μ ≥ 0."
+    }
+  ],
+  "math": "D(μ‖θ) = R(μ) + C(θ) − θ·μ, with R the convex conjugate of cost function C. Projection: μ* = argmin_{μ∈M} D(μ‖θ). Convex conjugacy gives non-negativity; equality iff μ=θ.",
+  "assumptions": [
+    "Cost-function (LMSR-style) market maker with convex conjugate R.",
+    "Finite, representable polytope M or an IP oracle for linear minimisation.",
+    "The theorem's bound applies to purchases against the market maker, not to a CLOB."
+  ],
+  "implementation": "R0043 (bregman.py) implements only KL divergence with 1e-12 clipping; there is no projection routine, no polytope constraint, and no cost-function interface.",
+  "failure_modes": [
+    "Applying the LMSR theorem to Polymarket's CLOB.",
+    "Gradient explosion at the simplex boundary (addressed in R0039 by barrier FW).",
+    "Numerical clipping changes the objective near zero."
+  ],
+  "analyst_derived": [
+    "The identity in R0012 matches Proposition 4.1 of R0039, so the algebra is genuine.",
+    "R0039 explicitly studies an arbitrage-free *market maker*; Polymarket is a hybrid-decentralised CLOB per R0038. The review R0019 calls the causal claim about bot P&L a marketing overstatement.",
+    "R0043 is a divergence helper, not a projection implementation."
+  ],
+  "verification": "Mathematical identity confirmed against primary source; transfer to Polymarket contradicted; implementation absent.",
+  "confidence": "High (math), low (profit interpretation and code completeness).",
+  "missing_evidence": [
+    "Full working projection code.",
+    "Evidence that Polymarket arbitrageurs used this algorithm."
+  ],
+  "related": [
+    "TC01",
+    "TC03",
+    "TC04",
+    "R0012",
+    "R0039",
+    "R0043",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

@@ -1,0 +1,10 @@
+{"id": "Q001", "date": "2026-12-05", "tool": "DuckDuckGo HTML via webfetch", "query": "\"RohOnChain\"", "result": "profile, mirrors, repos, 24vids, twstalker snippets", "status": "ok"}
+{"id": "Q002", "date": "2026-12-05", "tool": "DuckDuckGo HTML via webfetch", "query": "site:github.com \"RohOnChain\"", "result": "3 repos / docs", "status": "ok"}
+{"id": "Q003", "date": "2026-12-05", "tool": "collect.py direct DDG", "query": "13 configured queries", "result": "0 snippets (202 challenge page)", "status": "blocked_challenge"}
+{"id": "Q004", "date": "2026-12-05", "tool": "webfetch", "query": "threadnavigator author pages 1-2 + page 3", "result": "12 thread IDs; page 3 HTTP 404", "status": "partial"}
+{"id": "Q005", "date": "2026-12-05", "tool": "webfetch", "query": "rattibha /recent, /reads, /likes", "result": "same 10 IDs on all three; counter 26", "status": "ok"}
+{"id": "Q006", "date": "2026-12-05", "tool": "webfetch", "query": "rattibha thread IDs 2052043443766194272, 2043705219566162052, 2090443377556996209, 2097303933081489605, 2049153122027900948", "result": "5 full articles recovered", "status": "ok"}
+{"id": "Q007", "date": "2026-12-05", "tool": "webfetch", "query": "rattibha IDs 2021050990942711849, 2046219882547777545, 2018041418573623617, 2019493446889927065", "result": "HTTP 404 for all four", "status": "not_found"}
+{"id": "Q008", "date": "2026-12-05", "tool": "DuckDuckGo HTML via webfetch", "query": "Kelly / Hermes / 12-step follow-up searches", "result": "CAPTCHA challenge; not bypassed", "status": "blocked_captcha"}
+{"id": "Q009", "date": "2026-12-05", "tool": "Mojeek via webfetch", "query": "\"RohOnChain\" \"12-step\" and post ID", "result": "JS challenge / HTTP 403; not bypassed", "status": "blocked"}
+{"id": "Q010", "date": "2026-12-05", "tool": "GitHub API + raw.githubusercontent", "query": "repo trees, commit dates, 10 source files, arXiv HTML full texts, hmmlearn docs", "result": "13 verification records", "status": "ok"}

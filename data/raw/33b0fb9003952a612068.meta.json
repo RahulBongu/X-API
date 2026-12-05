@@ -1,0 +1,11 @@
+{
+  "url": "https://arxiv.org/abs/2508.03474",
+  "final_url": "https://arxiv.org/abs/2508.03474",
+  "http_status": 200,
+  "bytes": 44120,
+  "raw_file": "data/raw/33b0fb9003952a612068.txt",
+  "raw_sha256": "45cad2973eaab4ad53819839422e358268781fed0cd15bb5998ab95e189322aa",
+  "fetched_at": "2026-12-05T15:32:45+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

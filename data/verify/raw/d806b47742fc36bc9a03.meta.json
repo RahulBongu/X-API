@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/execution/sizing.py",
+  "http_status": 200,
+  "bytes": 177,
+  "raw_file": "data/verify/raw/d806b47742fc36bc9a03.txt",
+  "raw_sha256": "3ec463c4973a88df7c87c73594344d53f6006726eef41e2617a7a5694bc239f2",
+  "fetched_at": "2026-12-05T15:47:54+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

@@ -1,0 +1,50 @@
+{
+  "jackson-video-resources/markov-hedge-fund-method": {
+    "fetched_at": "2026-12-05",
+    "truncated": false,
+    "files": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      "LICENSE",
+      "README.md",
+      "markov-hedge-fund-method.md",
+      "pine-script/markov-hedge-fund-method.pine",
+      "scripts/markov_regime.py",
+      "skills/regime/SKILL.md"
+    ]
+  },
+  "glady-dqi/rohonchain-strategy": {
+    "fetched_at": "2026-12-05",
+    "truncated": false,
+    "files": [
+      ".env.example",
+      "README.md",
+      "ROADMAP.md",
+      "db/schema.sql",
+      "pyproject.toml",
+      "requirements.txt",
+      "src/arbitrage/constraints.py",
+      "src/arbitrage/detect.py",
+      "src/data/clob_api.py",
+      "src/data/clob_trades.py",
+      "src/data/clob_ws.py",
+      "src/data/db.py",
+      "src/data/gamma_api.py",
+      "src/data/subgraph.py",
+      "src/execution/non_atomic.py",
+      "src/execution/sizing.py",
+      "src/execution/vwap.py",
+      "src/pipeline/backtest.py",
+      "src/pipeline/backtest_proxy.py",
+      "src/pipeline/catalog.py",
+      "src/pipeline/ingest_catalog.py",
+      "src/pipeline/ingest_trades.py",
+      "src/pipeline/ingest_trades_clob.py",
+      "src/pipeline/realtime.py",
+      "src/pipeline/snapshot_books.py",
+      "src/projection/bregman.py",
+      "src/projection/frank_wolfe.py",
+      "tests/test_constraints.py"
+    ]
+  }
+}

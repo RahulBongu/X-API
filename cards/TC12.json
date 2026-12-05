@@ -1,0 +1,43 @@
+{
+  "id": "TC12",
+  "name": "Black-Scholes-Merton mispricing and Greeks",
+  "purpose": "Price European options from five inputs and trade the gap between theoretical value and market price.",
+  "author_stated": [
+    {
+      "record": "R0052",
+      "date": "2026-07-22",
+      "claim": "C = S·N(d1) − K·e^(−rT)·N(d2), d1=[ln(S/K)+(r+σ²/2)T]/(σ√T), d2=d1−σ√T; Delta=N(d1); Gamma=N'(d1)/(Sσ√T); Vega=S√T·N'(d1); Theta=−[S N'(d1) σ/(2√T)] − rK e^(−rT) N(d2)."
+    },
+    {
+      "record": "R0052",
+      "date": "2026-07-22",
+      "claim": "With S=100, K=100, σ=30%, r=5%, T=1 the model gives 14.23 vs a 14.10 quote; the 0.13 gap is an expected-value edge only if repeated many times. LTCM illustrates model misuse, not model failure."
+    }
+  ],
+  "primary_sources": [],
+  "math": "Standard Black-Scholes-Merton closed form and Greeks as stated; no primary paper text was retrieved for this card in the current round.",
+  "assumptions": [
+    "European exercise, constant volatility, continuous paths, frictionless markets, no dividends in the stated formula."
+  ],
+  "implementation": "No code; numeric example in prose only.",
+  "failure_modes": [
+    "Volatility clustering, jumps, fat tails, transaction costs; volatility skew invalidates constant-σ pricing.",
+    "Single-trade outcome can lose even with positive expected value."
+  ],
+  "analyst_derived": [
+    "The formula and Greeks match textbook Black-Scholes; the article's own limitations section is candid and partly offsets its 'win every trade' title.",
+    "The numeric illustration was not recomputed against a primary source in this round; treat 14.23 as a claim in the mirror, not independently verified here."
+  ],
+  "verification": "Formula is standard; numeric example unverified; no evidence of live profitability.",
+  "confidence": "High for standard formula, medium for the numeric illustration, low for edge claims.",
+  "missing_evidence": [
+    "Primary option-pricing text.",
+    "Backtest or live results for the mispricing rule."
+  ],
+  "related": [
+    "R0052",
+    "R0054",
+    "R0035"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "TC11",
+  "name": "Neural-network signal framework (stationary features + LSTM)",
+  "purpose": "Learn conditional expectation E[Y|X] from stationary features with an LSTM and deploy a sized signal.",
+  "author_stated": [
+    {
+      "record": "R0051",
+      "date": "2026-05-11",
+      "claim": "A network trained with squared error learns E[Y|X], not the next realization; predicting raw prices fails because financial series are non-stationary. Use log returns, volatility ratios, volatility-normalized momentum, volume z-scores, spread signals and regime indicators; test each with ADF."
+    },
+    {
+      "record": "R0051",
+      "date": "2026-05-11",
+      "claim": "LSTM gated architecture (forget/input/output gates, cell state update c_t = f_t ⊙ c_{t-1} + i_t ⊙ g_t); sequential train/validation/test split with early stopping and walk-forward validation; expected directional accuracy 52-57%; half Kelly with 2% per-signal cap."
+    }
+  ],
+  "primary_sources": [],
+  "math": "argmin_f E[(Y−f(X))²] = E[Y|X] (conditional mean); SGD θ ← θ − α∇θL; ADF stationarity test; LSTM gates as stated in the author text. Equations and code were images in the mirror and are not preserved.",
+  "assumptions": [
+    "Features and targets are approximately stationary.",
+    "Sequential splits prevent lookahead.",
+    "Validation/test discipline is actually followed."
+  ],
+  "implementation": "No runnable code preserved: the mirror rendered equations, PyTorch LSTM, training loop and walk-forward code as images. Marked [NOT PRESERVED BY MIRROR] in R0051.",
+  "failure_modes": [
+    "Non-stationarity / regime drift.",
+    "Overfitting; using the test set for design decisions.",
+    "KS>0.1 retraining trigger is a heuristic, not a validated threshold."
+  ],
+  "analyst_derived": [
+    "The identity argmin E[(Y−f(X))²]=E[Y|X] is a standard result and correctly stated.",
+    "The 52-57% directional accuracy figure is an author claim with no data in the record; it is not verified.",
+    "The half-Kelly + 2% cap in R0051 is more conservative than the sqrt(p) variant in R0012/R0047 — an internal inconsistency across posts, not a resolved correct answer."
+  ],
+  "verification": "Mathematical identity valid; architecture standard; performance and code not recoverable.",
+  "confidence": "High for identity, medium for architecture prose, low for profitability and reproducibility.",
+  "missing_evidence": [
+    "Image-only equations/code.",
+    "Out-of-sample results and live data."
+  ],
+  "related": [
+    "TC05",
+    "TC08",
+    "R0051",
+    "R0034"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

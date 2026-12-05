@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22Fable%205.2%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22Fable%205.2%22",
+  "http_status": 202,
+  "bytes": 15172,
+  "raw_file": "data/raw/88b5de33411b69dc4fa1.html",
+  "raw_sha256": "9ab3fb4dc0b2137ef759d99459c2f6b62ab7f7e75af0606a952373a943ccb545",
+  "fetched_at": "2026-12-05T15:32:53+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

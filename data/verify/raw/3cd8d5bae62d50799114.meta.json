@@ -1,0 +1,10 @@
+{
+  "url": "https://api.github.com/repos/glady-dqi/rohonchain-strategy/commits/main",
+  "http_status": 200,
+  "bytes": 4218,
+  "raw_file": "data/verify/raw/3cd8d5bae62d50799114.txt",
+  "raw_sha256": "54c25ba23a63780d911e10665f03357929d4ced5268beb5381cbe14bacf35b92",
+  "fetched_at": "2026-12-05T15:49:02+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

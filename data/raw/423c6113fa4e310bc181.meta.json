@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/markov-hedge-fund-method.md",
+  "final_url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/markov-hedge-fund-method.md",
+  "http_status": 200,
+  "bytes": 25721,
+  "raw_file": "data/raw/423c6113fa4e310bc181.txt",
+  "raw_sha256": "1025f1eda06ea0188517d9ca76b5e66369a6d94e4f431b7abee205037fe48fef",
+  "fetched_at": "2026-12-05T15:32:41+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

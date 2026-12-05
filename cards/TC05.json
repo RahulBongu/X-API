@@ -1,0 +1,63 @@
+{
+  "id": "TC05",
+  "name": "Three-state Markov regime detection",
+  "purpose": "Model Bull/Bear/Sideways regimes with a transition matrix and derive directional signals.",
+  "author_stated": [
+    {
+      "record": "R0034",
+      "date": "2026-05-13",
+      "claim": "Label Bull when 20-day return > +threshold, Bear when < −threshold, Sideways otherwise; estimate P̂(i,j)=Count(i→j)/Count(i→any); forecast with Pⁿ (Chapman–Kolmogorov); signal = bull probability − bear probability; walk-forward re-estimation avoids lookahead."
+    },
+    {
+      "record": "R0034",
+      "date": "2026-05-13",
+      "claim": "Article states State 0=Bull, 1=Bear, 2=Sideways and requires ≥20–30 observations per transition cell."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0041",
+      "what": "scripts/markov_regime.py implements label_regimes (pct_change(20), default ±5%), MLE matrix, np.linalg.matrix_power, left-eigenvector stationary distribution, signal P[-,2]−P[-,0], and incremental walk-forward backtest."
+    },
+    {
+      "record": "R0040",
+      "what": "hmmlearn official docs document GaussianHMM / Baum-Welch / Viterbi for the HMM extension."
+    }
+  ],
+  "math": "P̂(i,j)=N_ij/Σ_j N_ij, rows sum to 1; P^(n)=P^n; π=πP (left eigenvector of P with eigenvalue 1); signal s_t = P(next=Bull|state_t) − P(next=Bear|state_t) ∈ [−1,1].",
+  "assumptions": [
+    "Markov property (next state depends only on current state).",
+    "Time-homogeneous transition probabilities.",
+    "Labels are mutually exclusive and exhaustive."
+  ],
+  "implementation": "R0041 is a substantial, readable implementation (≈21k chars) with CLI, CSV/ticker input and JSON output. It maps index 0=Bear, 1=Sideways, 2=Bull and its latest commit is titled 'Fix transition-matrix label↔data mismatch' (2026-05-20).",
+  "failure_modes": [
+    "Overlapping 20-day returns make consecutive labels autocorrelated, weakening the Markov assumption.",
+    "Time homogeneity is violated in real markets.",
+    "Sparse transition cells give noisy estimates.",
+    "Article and code use different state-index conventions."
+  ],
+  "analyst_derived": [
+    "The MLE, Chapman–Kolmogorov and stationary-distribution formulas are standard and correctly implemented in R0041.",
+    "Using overlapping rolling returns to create daily labels is a subtle specification issue: the same price observation enters 20 consecutive labels, so the counting estimator is not sampling independent transitions.",
+    "The article's index mapping contradicts R0041/R0015 (preserved as OBS007).",
+    "Historical Sharpe/maxDD in R0041 are explicitly labelled historical, not forward-looking."
+  ],
+  "verification": "Mathematics and code verified statically; no evidence of live profitability.",
+  "confidence": "High for math and code structure; low for predictive edge.",
+  "missing_evidence": [
+    "Author-run results on current data.",
+    "Resolution of the state-index conflict."
+  ],
+  "related": [
+    "TC06",
+    "R0034",
+    "R0013",
+    "R0014",
+    "R0015",
+    "R0016",
+    "R0041",
+    "OBS007"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

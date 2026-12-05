@@ -1,0 +1,37 @@
+{
+  "id": "TC09",
+  "name": "Graph-engineered multi-factor alpha model",
+  "purpose": "Represent relationships among assets/signals as a graph to build multi-factor alpha models.",
+  "author_stated": [
+    {
+      "record": "R0006",
+      "date": "2026-07-24",
+      "claim": "Build a hedge-fund-grade multi-factor alpha model using graph engineering; includes agent skill files with rules such as Sharpe >1.5 in 3 of last 5 backtests, 2% position cap per signal, FOMC/earnings exclusions, and lessons-learned memory."
+    }
+  ],
+  "primary_sources": [],
+  "math": "No formal specification is present in the accessible text; the record contains narrative and configuration-like rules rather than equations or a graph construction algorithm.",
+  "assumptions": [
+    "Graph edges encode economically meaningful relations.",
+    "Backtest rules prevent overfitting."
+  ],
+  "implementation": "No repository implementing the graph-engineered alpha model was found. R0006 contains illustrative agent-rule text, not runnable code.",
+  "failure_modes": [
+    "Unspecified graph construction makes the method irreproducible.",
+    "Rule sets can overfit historical episodes."
+  ],
+  "analyst_derived": [
+    "This card deliberately records absence of detail. No equations, node/edge definitions, estimation procedure, or results were recovered; the method cannot be independently verified from available sources."
+  ],
+  "verification": "Not verifiable; source is a single attributed mirror (tier B).",
+  "confidence": "Low.",
+  "missing_evidence": [
+    "Full article code blocks (often rendered as images).",
+    "Any implementation or backtest output."
+  ],
+  "related": [
+    "TC10",
+    "R0006"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

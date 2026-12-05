@@ -1,0 +1,17 @@
+{
+  "https://api.github.com/repos/jackson-video-resources/markov-hedge-fund-method/commits/main": {
+    "sha": "fe24cf9426874eeabdb1bcaca2fe9d7666fb0d7c",
+    "committer_date": "2026-05-20T11:21:26Z",
+    "message": "Fix transition-matrix label↔data mismatch (credit: Yaniv Haver)"
+  },
+  "https://api.github.com/repos/glady-dqi/rohonchain-strategy/commits/main": {
+    "sha": "52ab7f062b785476f6bd7eb6f229a9dd4a595ed8",
+    "committer_date": "2026-02-05T04:15:27Z",
+    "message": "Add proxy backtest on orderbook snapshots"
+  },
+  "https://api.github.com/repos/loadxf/quant/commits/main": {
+    "sha": "d1e41b1521e1a6db6c43ae59b24fdb65a96d1c06",
+    "committer_date": "2026-09-23T23:49:25Z",
+    "message": "Merge branch 'claude/ai-video-pricing-comparison-07xrz6'"
+  }
+}

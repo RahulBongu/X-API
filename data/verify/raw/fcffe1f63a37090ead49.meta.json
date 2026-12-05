@@ -1,0 +1,10 @@
+{
+  "url": "https://api.github.com/repos/jackson-video-resources/markov-hedge-fund-method/commits/main",
+  "http_status": 200,
+  "bytes": 39042,
+  "raw_file": "data/verify/raw/fcffe1f63a37090ead49.txt",
+  "raw_sha256": "cead5d7ab64c8edfe4cbc354c7bd4b2d0abaa0905dd7280f1098c9a803a8fd49",
+  "fetched_at": "2026-12-05T15:49:02+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

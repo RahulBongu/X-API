@@ -1,0 +1,45 @@
+{
+  "id": "TC14",
+  "name": "Six-bot hedge-fund research desk",
+  "purpose": "Replace manual filings/transcript/sector/sentiment/insider research with a scheduled, shared-filesystem agent swarm.",
+  "author_stated": [
+    {
+      "record": "R0053",
+      "date": "2026-08-21",
+      "claim": "Six bots: Filings Analyst, Earnings Analyst, Sector Research, Sentiment Analyst, Insider Tracker, Coordinator. Coordinator synthesises at 05:30 and delivers one brief by 06:00; maker/checker separation is the claimed edge."
+    },
+    {
+      "record": "R0053",
+      "date": "2026-08-21",
+      "claim": "One warning: a swarm without checkable stopping conditions fails quietly; checks must be external facts (EDGAR URL exists, mention count above 50, transcript size above 20KB), not the bot's own claim."
+    }
+  ],
+  "primary_sources": [],
+  "math": "Not applicable; architecture description with externally checkable stop conditions.",
+  "assumptions": [
+    "Bots share a persistent filesystem and can be scheduled.",
+    "External stop conditions are actually enforced."
+  ],
+  "implementation": "System prompts, watchlist format and morning-brief example were image-only in the mirror and are marked [NOT PRESERVED].",
+  "failure_modes": [
+    "Over-flagging in early weeks (author acknowledges).",
+    "Bots self-reporting success without external checks.",
+    "Research layer explicitly does not replace market data, execution or private expert insight."
+  ],
+  "analyst_derived": [
+    "The 'research layer, not a trading system' scope statement is a meaningful limitation and reduces the strength of broader autonomous-trading claims.",
+    "No evidence of actual brief quality or performance is provided beyond an inaccessible image example."
+  ],
+  "verification": "Architecture documented; performance unverified.",
+  "confidence": "Medium for architecture as described, low for outcomes.",
+  "missing_evidence": [
+    "Bot prompts, example brief, measurable output comparison."
+  ],
+  "related": [
+    "TC10",
+    "TC13",
+    "R0053",
+    "R0001"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

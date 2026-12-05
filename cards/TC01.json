@@ -1,0 +1,59 @@
+{
+  "id": "TC01",
+  "name": "Constraint-based combinatorial arbitrage detection",
+  "purpose": "Detect arbitrage across logically dependent prediction markets without enumerating every outcome.",
+  "author_stated": [
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Valid payoffs are Z = {z ∈ {0,1}^I : Aᵀz ≥ b}; the marginal polytope M = conv(Z) contains all arbitrage-free prices. Three linear constraints replace 2^14 = 16,384 brute-force checks in the Duke/Cornell example."
+    },
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Reported study figures: 17.2K conditions, 7,051 with at least one arbitrage opportunity, 1,576 dependent pairs, 13 manually verified exploitable pairs."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0038",
+      "what": "AFT 2025 full text: 17.2K conditions (8.56K NegRisk, 8.66K Single), 7,051 with opportunities; heuristic-driven pair reduction, not exhaustive verification."
+    },
+    {
+      "record": "R0039",
+      "what": "Kroer et al. full text: IP constraints define valid payoff vectors; FWMM projects onto the marginal polytope."
+    }
+  ],
+  "math": "A market state θ is arbitrage-free iff θ ∈ M = conv(Z). A validator tests feasibility of Aᵀz ≥ b instead of enumerating all 2^n outcomes. Detection reduces to a linear/integer feasibility question.",
+  "assumptions": [
+    "Logic between markets can be encoded as linear constraints over binary variables.",
+    "The constraint set is complete; missing dependencies create false negatives.",
+    "Prices/order books are observable at the decision instant."
+  ],
+  "implementation": "R0042 (constraints.py) builds one-hot constraints as ≥1 and ≤1 correctly. It also contains `mutual_exclusion` returning positive coefficients with rhs=1.0 while commenting 'sum <= 1 -> encoded later'; R0048 (detect.py) only evaluates lhs >= rhs, so no later encoding exists. R0049 (backtest.py) is a TODO skeleton.",
+  "failure_modes": [
+    "Incomplete dependency encoding.",
+    "Sign error in mutual-exclusion constraint (see analyst finding).",
+    "No order-book or latency model in the repository scaffold."
+  ],
+  "analyst_derived": [
+    "Confirmed semantic error (see data/verification/mutual_exclusion.md): R0042's `mutual_exclusion` enforces sum >= 1 rather than sum <= 1; R0048 evaluates every constraint as lhs >= rhs, and no later sign-encoding exists in the preserved GitHub tree. The helper's own comment, R0012 post 49 and R0039 all require the opposite inequality.",
+    "This defect is confined to a third-party scaffold and says nothing about any system the author actually operates.",
+    "R0038 confirms the article's headline counts but describes the dependent-pair search as heuristic plus expert validation; the article's 'exact algorithm' framing is stronger than the paper supports."
+  ],
+  "verification": "Mathematics valid in principle (R0039); author's performance framing partly unsupported (R0019); repository implementation incomplete and partly incorrect (R0042/R0048).",
+  "confidence": "High for math and counts; low for profitability and for the repository implementation.",
+  "missing_evidence": [
+    "No complete working arbitrage detector in the corpus.",
+    "No author-owned repository or audited P&L."
+  ],
+  "related": [
+    "TC02",
+    "TC03",
+    "TC04",
+    "R0012",
+    "R0017",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

@@ -1,0 +1,24 @@
+# Timeline (mirror-provided dates, ISO)
+
+- undated — [R0036] Rattibha profile header for @RohOnChain (partial metadata) — https://en.rattibha.com/RohOnChain#profile-header-2026-12-05
+- undated — [R0056] Rattibha /recent thread index (10 visible IDs, counter says 26) — https://en.rattibha.com/RohOnChain/recent
+- 2026-02-09 — [R0012] The Math Needed for Trading on Polymarket (Complete Roadmap) — https://threadnavigator.com/thread/2017314080395296995
+- 2026-04-08 — [R0035] The Math Behind Combining 50 Weak Signals Into One Winning Trade — https://en.rattibha.com/thread/2041180375838498950
+- 2026-04-10 — [R0037] 12-step methodology teaser (article body not accessible) — https://en.rattibha.com/thread/2042285940572635265
+- 2026-05-11 — [R0051] How to Use Neural Networks to Win Every Trade Before It Even Starts — https://en.rattibha.com/thread/2052043443766194272
+- 2026-05-13 — [R0034] How To Use Markov Chains To Win Every Single Trade (Quant Framework) — https://en.rattibha.com/thread/2054217651015340148
+- 2026-05-26 — [R0055] The Exact Blueprint To Make $650,000/Year (Quant Roadmap) — documented extract — https://en.rattibha.com/thread/2049153122027900948
+- 2026-06-22 — [R0011] How To Use Loop Engineering To Build A Self-Improving Quant Trading System — https://threadnavigator.com/thread/2069056530960490835
+- 2026-07-11 — [R0009] My friend makes $850,000/year as an Anthropic AI engineer. No MIT.... — https://threadnavigator.com/thread/2075576499223380432
+- 2026-07-11 — [R0010] How to Build a Swarm of AI Agents That Hunts Alpha 24/7 — https://threadnavigator.com/thread/2074134246784921977
+- 2026-07-15 — [R0008] My friend applied to 200 tech jobs in two years. No MIT. No... — https://threadnavigator.com/thread/2077090166184002016
+- 2026-07-19 — [R0007] How To Master The One Concept That Rules Quant Trading — https://threadnavigator.com/thread/2066178991892119820
+- 2026-07-22 — [R0052] The Trillion Dollar Equation Behind Every Winning Trade — https://en.rattibha.com/thread/2043705219566162052
+- 2026-07-24 — [R0006] How to Use Graph Engineering to Build a Multi-Factor Alpha Model — https://threadnavigator.com/thread/2080296261576687751
+- 2026-08-21 — [R0053] How to Use Grok Bot to Build an AI Hedge Fund Research Desk — https://en.rattibha.com/thread/2090443377556996209
+- 2026-09-08 — [R0054] How to Use GPT-6 Astra to Find Profitable Trading Strategies 24/7 — https://en.rattibha.com/thread/2097303933081489605
+- 2026-10-11 — [R0005] this is the most DANGEROUS thing on internet today REA (Reverse... — https://threadnavigator.com/thread/2109347169316839434
+- 2026-10-24 — [R0003] this is the most DANGEROUS thing on internet today someone built an... — https://threadnavigator.com/thread/2112218991414710384
+- 2026-10-24 — [R0004] How to Build the Most Powerful AI Trading System (Hedge Fund Infrastructure) — https://threadnavigator.com/thread/2109650293365305427
+- 2026-11-14 — [R0002] How to Develop Trading Strategies 24/7 with Fable 5.2 — https://threadnavigator.com/thread/2120523633093386622
+- 2026-11-30 — [R0001] How to Use Grok Bot to Build a Team of AI Trading Agents — https://threadnavigator.com/thread/2117625737792585969

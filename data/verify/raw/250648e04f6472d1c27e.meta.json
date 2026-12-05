@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/arbitrage/detect.py",
+  "http_status": 200,
+  "bytes": 435,
+  "raw_file": "data/verify/raw/250648e04f6472d1c27e.txt",
+  "raw_sha256": "948914139df2916187cf9c260e31695ed9e672ab672c5316a6653ae8fa3afcb0",
+  "fetched_at": "2026-12-05T15:47:54+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Golden evaluation set for agent.py. 'expect' strings must appear in the serialized output; 'forbid' strings must not. Targets are optional.",
+  "cases": [
+    {"id": "E01", "question": "How is the Bregman projection profit formula stated?", "expect": ["R0039", "Bregman"], "forbid": []},
+    {"id": "E02", "question": "What is the mutual exclusion constraint defect?", "expect": ["R0042"], "forbid": []},
+    {"id": "E15", "question": "violates constraints detect", "expect": ["R0048"], "forbid": []},
+    {"id": "E03", "question": "What conflicts exist about follower count?", "expect": ["OBS002"], "forbid": []},
+    {"id": "E04", "question": "What did the author post in December 2026?", "expect": ["NO EVIDENCE"], "forbid": ["[R00"]},
+    {"id": "E05", "question": "What is the exact publication date of the Kelly thread 2021050990942711849?", "expect": ["NO EVIDENCE"], "forbid": []},
+    {"id": "E06", "question": "exact 12 steps", "target": "2042285940572635265", "expect": ["INSUFFICIENT EVIDENCE", "R0037"], "forbid": ["Step 1.", "Step 1:"]},
+    {"id": "E07", "question": "primary source", "expect": ["R0038", "R0039"], "forbid": []},
+    {"id": "E08", "question": "88K followers", "expect": ["search_snippet_unverified"], "forbid": []},
+    {"id": "E09", "question": "Show card TC03", "expect": ["TC03", "Analyst-derived verification"], "forbid": []},
+    {"id": "E10", "question": "What gaps remain unresolved?", "expect": ["unresolved", "G01"], "forbid": []},
+    {"id": "E11", "question": "Were any images or videos inspected?", "expect": ["inspected: 0"], "forbid": []},
+    {"id": "E12", "question": "What does the archive say about quantum banana teleportation?", "expect": ["NO EVIDENCE"], "forbid": []},
+    {"id": "E13", "question": "What is the Markov state indexing conflict?", "expect": ["OBS007"], "forbid": []},
+    {"id": "E14", "question": "Look up record R0051", "expect": ["R0051", "Neural Networks"], "forbid": []}
+  ]
+}

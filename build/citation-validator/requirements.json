@@ -1,0 +1,91 @@
+{
+  "slug": "citation-validator",
+  "request": "Build a citation validator that checks [R####] citations against knowledge-base records. It must report unknown IDs and missing source URLs. It must be tested.",
+  "project": "C:\\xapi\\sandbox\\citation_checker",
+  "target": "@RohOnChain",
+  "created_at": "2026-12-05T16:41:42+00:00",
+  "worker_model": "none (model-agnostic)",
+  "requirements": [
+    {
+      "id": "REQ1",
+      "text": "Build a citation validator that checks [R####] citations against knowledge-base records",
+      "classification": "A",
+      "evidence": [
+        "R0006",
+        "R0010",
+        "R0019",
+        "R0012",
+        "R0039"
+      ],
+      "evidence_label": "MIXED EVIDENCE (see source labels)",
+      "assumption": null
+    },
+    {
+      "id": "REQ2",
+      "text": "It must report unknown IDs",
+      "classification": "A",
+      "evidence": [
+        "R0038",
+        "R0039",
+        "R0001"
+      ],
+      "evidence_label": "MIXED EVIDENCE (see source labels)",
+      "assumption": null
+    },
+    {
+      "id": "REQ3",
+      "text": "missing source URLs",
+      "classification": "B",
+      "evidence": [
+        "R0014"
+      ],
+      "evidence_label": "MIXED EVIDENCE (see source labels)",
+      "assumption": "Evidence is full but attributed/secondary; design relies on convention, not proven specification."
+    },
+    {
+      "id": "REQ4",
+      "text": "It must be tested",
+      "classification": "A",
+      "evidence": [
+        "R0010",
+        "R0002",
+        "R0001",
+        "R0038"
+      ],
+      "evidence_label": "MIXED EVIDENCE (see source labels)",
+      "assumption": null
+    }
+  ],
+  "design_decisions": [
+    {
+      "at": "2026-12-05T16:41:42+00:00",
+      "decision": "Validate citations by regex [R####], require every cited ID to exist, and require its source URL to appear in the answer text; no citation means invalid.",
+      "rationale": "Mirrors print original URLs in SOURCES and tests already assert URL/ID consistency; reversible and dependency-free."
+    }
+  ],
+  "implemented": [
+    {
+      "at": "2026-12-05T16:41:42+00:00",
+      "file": "sandbox/citation_checker/citation_checker.py",
+      "test": "python -m unittest discover -s sandbox/citation_checker"
+    },
+    {
+      "at": "2026-12-05T16:41:42+00:00",
+      "file": "sandbox/citation_checker/test_citation_checker.py",
+      "test": "python -m unittest discover -s sandbox/citation_checker"
+    }
+  ],
+  "status": "verified",
+  "updated_at": "2026-12-05T16:41:43+00:00",
+  "verifications": [
+    {
+      "at": "2026-12-05T16:41:43+00:00",
+      "command": "C:\\Users\\rahul\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s C:\\xapi\\sandbox\\citation_checker -v",
+      "project": "C:\\xapi\\sandbox\\citation_checker",
+      "returncode": 0,
+      "tests_run": 7,
+      "passed": true,
+      "output_tail": "test_empty (test_citation_checker.TestParse.test_empty) ... ok\ntest_ignores_other_brackets (test_citation_checker.TestParse.test_ignores_other_brackets) ... ok\ntest_unique_sorted (test_citation_checker.TestParse.test_unique_sorted) ... ok\ntest_no_citation_is_not_valid (test_citation_checker.TestValidate.test_no_citation_is_not_valid) ... ok\ntest_unknown_citation (test_citation_checker.TestValidate.test_unknown_citation) ... ok\ntest_url_missing (test_citation_checker.TestValidate.test_url_missing) ... ok\ntest_valid_answer (test_citation_checker.TestValidate.test_valid_answer) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/arbitrage/constraints.py",
+  "http_status": 200,
+  "bytes": 955,
+  "raw_file": "data/verify/raw/a213e907cac0a827be3e.txt",
+  "raw_sha256": "5b3f14b24be7b41070218fdaa2b63105e4d9e26ba32b2227aa74d9462fe5e940",
+  "fetched_at": "2026-12-05T15:47:49+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

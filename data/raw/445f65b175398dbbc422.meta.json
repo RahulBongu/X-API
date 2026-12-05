@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22candlestick%22%20AI",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22candlestick%22%20AI",
+  "http_status": 202,
+  "bytes": 15188,
+  "raw_file": "data/raw/445f65b175398dbbc422.html",
+  "raw_sha256": "9f5f139cefdc8b9c391ea6808f390bd4ae184917cc84bf70a68e495b46f8f4c6",
+  "fetched_at": "2026-12-05T15:32:51+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

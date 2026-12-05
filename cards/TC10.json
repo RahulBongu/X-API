@@ -1,0 +1,50 @@
+{
+  "id": "TC10",
+  "name": "Agentic quant research loops and swarms",
+  "purpose": "Automate signal research, verification, execution and memory updates with loops of AI agents.",
+  "author_stated": [
+    {
+      "record": "R0011",
+      "date": "2026-06-22",
+      "claim": "Loops prompt the model, verify output and iterate; data→signals→verification→execution→risk→lessons written back to memory."
+    },
+    {
+      "record": "R0010",
+      "date": "2026-07-11",
+      "claim": "A swarm of AI agents replaces an entire quant research team."
+    },
+    {
+      "record": "R0001",
+      "date": "2026-11-30",
+      "claim": "A 24/7 Grok Bot trading team researches, backtests and trades autonomously."
+    }
+  ],
+  "primary_sources": [],
+  "math": "Not specified; architectural description only (feedback loop with memory write-back).",
+  "assumptions": [
+    "Agent verification is reliable.",
+    "Automated execution is authorised and risk-limited."
+  ],
+  "implementation": "No runnable loop/swarm repository was found. R0011 contains illustrative skill-file rules; R0014/R0041 are unrelated to loops.",
+  "failure_modes": [
+    "Error amplification across unsupervised loops.",
+    "Prompt-injection or tool misuse.",
+    "Unbounded live trading without human risk controls."
+  ],
+  "analyst_derived": [
+    "No independent evidence of autonomous profitability exists in the corpus. R0019 flags monetisation and unsupervised live-wallet risk elsewhere in the same material."
+  ],
+  "verification": "Concept recorded; no technical verification possible.",
+  "confidence": "Low.",
+  "missing_evidence": [
+    "Runnable agent code, logs, risk controls and audited results."
+  ],
+  "related": [
+    "TC09",
+    "R0011",
+    "R0010",
+    "R0001",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

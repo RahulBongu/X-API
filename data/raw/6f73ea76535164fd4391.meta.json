@@ -1,0 +1,11 @@
+{
+  "url": "https://threadnavigator.com/thread/2077090166184002016/",
+  "final_url": "https://threadnavigator.com/thread/2077090166184002016/",
+  "http_status": 200,
+  "bytes": 69311,
+  "raw_file": "data/raw/6f73ea76535164fd4391.html",
+  "raw_sha256": "32e2bc1f55eb497966de19f14f6c031d26ffe48b1ed8555983ac30e72fa2a3fa",
+  "fetched_at": "2026-12-05T15:32:34+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

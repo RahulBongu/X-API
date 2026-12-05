@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/execution/non_atomic.py",
+  "http_status": 200,
+  "bytes": 114,
+  "raw_file": "data/verify/raw/edc6b4d7f49b492cafd2.txt",
+  "raw_sha256": "f1518ad6872f495e190ee3a7506a0aa0eafc22192135b93338d503a2541a3ffe",
+  "fetched_at": "2026-12-05T15:47:53+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

@@ -1,0 +1,48 @@
+{
+  "id": "TC06",
+  "name": "Hidden Markov Model regime extension",
+  "purpose": "Infer latent market regimes from returns rather than threshold-labeled observable states.",
+  "author_stated": [
+    {
+      "record": "R0034",
+      "date": "2026-05-13",
+      "claim": "Baum–Welch learns transition matrix and emission distributions without labels; Viterbi decodes the most likely hidden path; bull probability minus bear probability gives position; use multiple random starts and richer emission variables (volatility, credit spreads, VIX term structure)."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0040",
+      "what": "Official hmmlearn API: GaussianHMM, fit (Baum-Welch), predict (Viterbi), covariance_type, random_state, n_iter."
+    }
+  ],
+  "math": "Hidden state s_t generates returns r_t ~ D_{s_t}; Baum–Welch maximises likelihood of the observed sequence; Viterbi finds argmax_s P(s|r). Signal formed from P(s_t=Bull)−P(s_t=Bear).",
+  "assumptions": [
+    "Emission distributions are correctly specified (Gaussian in the implementation).",
+    "Number of hidden states fixed (3 in the example).",
+    "Local maxima handled by multiple restarts."
+  ],
+  "implementation": "R0041 fit_hmm uses hmmlearn.GaussianHMM(n_components=3, covariance_type='diag', n_iter=200, random_state=42) with a lazy import and graceful degradation; it uses returns only as emissions, not the richer set the article recommends.",
+  "failure_modes": [
+    "Baum–Welch local optima.",
+    "Returns-only emissions omit the article's recommended regime information.",
+    "Gaussian assumptions fail during fat tails."
+  ],
+  "analyst_derived": [
+    "R0040 confirms the algorithm names and API, not any trading edge.",
+    "The article's own caveats are unusually candid and match the implementation's docstring; this is a teaching implementation, not 'the hedge fund method' (see R0019)."
+  ],
+  "verification": "Method and API confirmed; performance claim unsupported.",
+  "confidence": "High for method, low for profitability.",
+  "missing_evidence": [
+    "Backtest with richer emissions.",
+    "Independent out-of-sample study."
+  ],
+  "related": [
+    "TC05",
+    "R0034",
+    "R0040",
+    "R0041",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

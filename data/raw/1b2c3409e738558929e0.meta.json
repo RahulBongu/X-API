@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20graph%20engineering%20alpha%20model",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20graph%20engineering%20alpha%20model",
+  "http_status": 202,
+  "bytes": 15224,
+  "raw_file": "data/raw/1b2c3409e738558929e0.html",
+  "raw_sha256": "988a68a4916c9b07c3db23f2c90db73ad0ba6964296e39ca377c40bdcdabdff3",
+  "fetched_at": "2026-12-05T15:32:50+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

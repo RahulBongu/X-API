@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22Zero%20One%20Systems%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22Zero%20One%20Systems%22",
+  "http_status": 403,
+  "bytes": 236,
+  "raw_file": "data/raw/22d475488cbcc5bd4e39.html",
+  "raw_sha256": "16304faa413ba1f2edd2f6a7d23f0b1a77674aaf1bcd58f48249a3e4d500d15d",
+  "fetched_at": "2026-12-05T15:32:55+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": false
+}

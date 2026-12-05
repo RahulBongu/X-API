@@ -1,0 +1,54 @@
+{
+  "id": "TC04",
+  "name": "VWAP and non-atomic execution risk",
+  "purpose": "Estimate achievable execution prices and cap profit by available liquidity when multiple legs fill sequentially.",
+  "author_stated": [
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Per-block VWAP on ~2 s Polygon blocks; flag |1 − VWAP sum| > 0.02; profit = price deviation × min(volume across required positions); 950-block (~1 h) grouping window; minimum $0.05 edge."
+    },
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Failure split for single-condition opportunities: liquidity 48%, price movement 31%, competition 21%."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0038",
+      "what": "AFT 2025 confirms |1−VWAP sum|>0.02, 950-block window with 75% of bids falling inside it, 86M bids, $0.05 minimum profit filter, and explicit discussion of non-atomic order-book risk."
+    }
+  ],
+  "math": "VWAP = Σ(p_i·v_i)/Σv_i. Profit ≈ |1 − ΣVWAP_legs| × min_l liquidity_l. Sequential fills can turn a nominally risk-free basket into a loss if the second leg reprices.",
+  "assumptions": [
+    "Block-level VWAP approximates obtainable prices.",
+    "Sufficient depth on all legs.",
+    "Latency and fees are modelled or small relative to edge."
+  ],
+  "implementation": "R0045 (vwap.py) implements the VWAP ratio and a zero-volume guard. R0046 (non_atomic.py) only returns min(volumes). R0049 (backtest.py) has no event-driven simulator.",
+  "failure_modes": [
+    "VWAP of historical trades is not a guarantee of future fills.",
+    "No queue position, slippage, fee or partial-fill model in the stub.",
+    "Copying fast wallets after confirmation is late."
+  ],
+  "analyst_derived": [
+    "The VWAP threshold and window are supported by R0038. The article's very specific latency table (50 ms API, <5 ms WebSocket, 15 ms RPC, 2,650 ms vs 2,040 ms totals) was not located in the retrieved primary paper text and is unverified.",
+    "R0045/R0046 are correct but far too small to support the article's execution claims."
+  ],
+  "verification": "Core method confirmed; latency specifics unverified; implementation is a stub.",
+  "confidence": "Medium-high for method, low for numeric latency claims and code completeness.",
+  "missing_evidence": [
+    "Primary source for latency numbers.",
+    "Complete execution simulator."
+  ],
+  "related": [
+    "TC01",
+    "TC02",
+    "R0012",
+    "R0038",
+    "R0045",
+    "R0046"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

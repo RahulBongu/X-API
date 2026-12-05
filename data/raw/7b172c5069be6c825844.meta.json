@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/pine-script/markov-hedge-fund-method.pine",
+  "final_url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/pine-script/markov-hedge-fund-method.pine",
+  "http_status": 200,
+  "bytes": 28962,
+  "raw_file": "data/raw/7b172c5069be6c825844.txt",
+  "raw_sha256": "428212aafd842bc1dce63d569e4b98f1f137766549c0e1030558bc1be319ef75",
+  "fetched_at": "2026-12-05T15:32:42+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

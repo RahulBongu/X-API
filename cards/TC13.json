@@ -1,0 +1,47 @@
+{
+  "id": "TC13",
+  "name": "Continuous strategy discovery pipeline",
+  "purpose": "Generate, backtest, validate and redeploy strategies continuously as older edges decay.",
+  "author_stated": [
+    {
+      "record": "R0054",
+      "date": "2026-09-08",
+      "claim": "Four mispricing families: statistical arbitrage (Ornstein-Uhlenbeck / Engle-Granger), volatility surface (Heston), five-factor decomposition, and insider cluster buying (Cohen-Malloy-Pomorski 5.3% annual alpha)."
+    },
+    {
+      "record": "R0054",
+      "date": "2026-09-08",
+      "claim": "Two-layer stack: Kimi K3 Swarm Max scans ~300 markets with parallel sub-agents; GPT-6 Astra handles Hypothesis, Backtest and Validation bots; an 8-bot architecture with Risk Bot kill switches and Telegram alerts."
+    }
+  ],
+  "primary_sources": [],
+  "math": "OU: dX=θ(μ−X)dt+σdW; Heston variance process dv=κ(θ−v)dt+ξ√v dW; Fama-French five-factor decomposition; Cluster Score formula as printed in R0054. All formula images were not preserved.",
+  "assumptions": [
+    "Model capabilities and pricing claims are as described by the author.",
+    "Validation thresholds actually prevent false discoveries.",
+    "Execution venues are accessible from a laptop."
+  ],
+  "implementation": "No runnable code preserved; prompts, Python scripts and formula images are absent from the mirror text.",
+  "failure_modes": [
+    "Alpha decay; multiple-testing/overfitting in continuous hypothesis generation.",
+    "Agent errors amplified across automated deployment.",
+    "Author's own honest scope excludes HFT colocation, licensed feeds and insider information."
+  ],
+  "analyst_derived": [
+    "The cited papers/models are real research topics, but no primary text for them was retrieved in this round; the 5.3% figure is second-hand.",
+    "No audited results, backtest outputs or live logs accompany the pipeline description; 'first alert within 6 hours' is a claim, not evidence."
+  ],
+  "verification": "Architecture documented; component math not verified against primary sources; profitability unverified.",
+  "confidence": "Low overall; high only that the author made these statements.",
+  "missing_evidence": [
+    "Primary papers for the four families.",
+    "Code, validation thresholds, logs and results."
+  ],
+  "related": [
+    "TC10",
+    "R0054",
+    "R0053",
+    "R0019"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

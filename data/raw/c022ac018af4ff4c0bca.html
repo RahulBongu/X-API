@@ -1,0 +1,671 @@
+
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="shortcut icon" type="image/x-icon" href="/static/main/images/favicons/favicon.7d98ea7813bb.ico" /><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfbf9" /><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1729" /><style type="text/css">@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:800;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/symbols2/wght/normal.woff2);unicode-range:U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F;font-display:swap;}@font-face {font-family:'Fira Code';font-style:normal;font-weight:400;src:url(/cf-fonts/v/fira-code/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}</style><link href="/static/main/css/tailwind.02551d6d6409.css" rel="stylesheet" /><script src="https://unpkg.com/lucide@latest"></script><link rel="manifest" href="https://threadnavigator.com/site.webmanifest" /><style>
+  /* Theme colors live in tailwind.config.js (daisyui.themes) — single source of
+     truth since Sep 2026. Do NOT re-add inline [data-theme] overrides here; edit
+     the config and run `npm run build:css` instead. */
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.25); /* soft indigo, matches primary */
+    color: inherit;
+  }
+  /* Fade-in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+  }
+</style><script>
+  (function () {
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4832350077542156"
+    crossorigin="anonymous"></script><title>How to Use Grok Bot to Build a Team of AI Trading Agents — X article by @RohOnChain | Thread Navigator</title><meta name="description" content="How to Use Grok Bot to Build a Team of AI Trading Agents — by @RohOnChain"><link rel="canonical" href="https://threadnavigator.com/thread/2117625737792585969/"><meta property="og:url" content="https://threadnavigator.com/thread/2117625737792585969/"><meta property="og:title" content="How to Use Grok Bot to Build a Team of AI Trading Agents"><meta property="og:description" content="How to Use Grok Bot to Build a Team of AI Trading Agents — by @RohOnChain"><meta property="og:type" content="article"><meta property="og:image" content="https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg"><meta name="twitter:image" content="https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="Thread Navigator"><meta name="twitter:title" content="How to Use Grok Bot to Build a Team of AI Trading Agents"><meta name="twitter:description" content="How to Use Grok Bot to Build a Team of AI Trading Agents — by @RohOnChain"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Use Grok Bot to Build a Team of AI Trading Agents",
+  "description": "How to Use Grok Bot to Build a Team of AI Trading Agents — by @RohOnChain",
+  "image": "https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg",
+  "url": "https://threadnavigator.com/thread/2117625737792585969/",
+  "datePublished": "2026-11-30T03:40:07.061007+00:00",
+  "author": {
+    "@type": "Person",
+    "name": "@RohOnChain",
+    "url": "https://threadnavigator.com/author/rohonchain/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Thread Navigator",
+    "url": "https://threadnavigator.com/"
+  }
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://threadnavigator.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Topics",
+      "item": "https://threadnavigator.com/thread/topics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Finance \u0026 Crypto",
+      "item": "https://threadnavigator.com/thread/topics/finance-crypto/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "How to Use Grok Bot to Build a Team of AI Trading Agents",
+      "item": "https://threadnavigator.com/thread/2117625737792585969/"
+    }
+    
+  ]
+}
+</script></head><body class="min-h-screen bg-base-100 text-base-content"><header class="sticky top-0 z-50 bg-base-100/80 backdrop-blur-lg border-b border-base-200"><div class="max-w-6xl mx-auto px-4"><div class="navbar p-0 min-h-16"><!-- Logo --><div class="navbar-start"><a href="/" class="flex items-center gap-2 text-xl font-bold tracking-tight text-base-content hover:text-primary transition-colors no-underline"><i data-lucide="compass" class="w-6 h-6 text-primary"></i><span>Thread Navigator</span></a></div><!-- Center nav (desktop) --><div class="navbar-center hidden lg:flex"><ul class="flex items-center gap-1"><li><a href="/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="home" class="w-4 h-4"></i> Home
+            </a></li><li><a href="/thread/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 text-primary bg-primary/10"><i data-lucide="compass" class="w-4 h-4"></i> Explore
+            </a></li><li><div class="dropdown dropdown-hover dropdown-bottom"><label tabindex="0" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="layers" class="w-4 h-4"></i> Topics
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-1 w-64 p-2 z-50"><li><a href="/thread/topics/personal-life/" class="rounded-xl gap-3"><span>💭</span> Personal &amp; Life
+                    <span class="badge badge-ghost badge-xs ml-auto">2710</span></a></li><li><a href="/thread/topics/ai-ml/" class="rounded-xl gap-3"><span>🤖</span> AI &amp; Machine Learning
+                    <span class="badge badge-ghost badge-xs ml-auto">2398</span></a></li><li><a href="/thread/topics/news-politics/" class="rounded-xl gap-3"><span>📰</span> News &amp; Politics
+                    <span class="badge badge-ghost badge-xs ml-auto">2370</span></a></li><li><a href="/thread/topics/entertainment/" class="rounded-xl gap-3"><span>🎬</span> Entertainment
+                    <span class="badge badge-ghost badge-xs ml-auto">1982</span></a></li><li><a href="/thread/topics/finance-crypto/" class="rounded-xl gap-3"><span>💰</span> Finance &amp; Crypto
+                    <span class="badge badge-ghost badge-xs ml-auto">1943</span></a></li><li><a href="/thread/topics/science-research/" class="rounded-xl gap-3"><span>🔬</span> Science &amp; Research
+                    <span class="badge badge-ghost badge-xs ml-auto">1459</span></a></li><li><a href="/thread/topics/marketing-growth/" class="rounded-xl gap-3"><span>📈</span> Marketing &amp; Growth
+                    <span class="badge badge-ghost badge-xs ml-auto">1340</span></a></li><li><a href="/thread/topics/tech-development/" class="rounded-xl gap-3"><span>💻</span> Tech &amp; Development
+                    <span class="badge badge-ghost badge-xs ml-auto">1175</span></a></li><li class="border-t border-base-200 mt-1 pt-1"><a href="/thread/topics/" class="rounded-xl gap-3 text-primary font-semibold"><i data-lucide="compass" class="w-4 h-4"></i> All Topics
+                  </a></li></ul></div></li><li><a href="/videos/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="video" class="w-4 h-4 text-error"></i> Videos
+            </a></li><li><a href="/mcp-server/" class="btn btn-ghost btn-sm rounded-lg font-semibold gap-2 "><i data-lucide="bot" class="w-4 h-4"></i> AI Agents
+            </a></li></ul></div><!-- Right side --><div class="navbar-end gap-2"><!-- Dark mode toggle --><label class="swap swap-rotate btn btn-ghost btn-circle btn-sm" title="Toggle theme"><input type="checkbox" id="toggleDarkMode" /><i data-lucide="sun" class="swap-on w-5 h-5"></i><i data-lucide="moon" class="swap-off w-5 h-5"></i></label><!-- User dropdown --><div class="dropdown dropdown-end"><label tabindex="0" class="btn btn-ghost btn-circle btn-sm" aria-label="Account menu"><i data-lucide="user" class="w-5 h-5"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-3 w-56 p-2 z-50"><li><a href="/login/" class="rounded-xl gap-3"><i data-lucide="log-in" class="w-4 h-4"></i> Log In</a></li><li><a href="/register/" class="rounded-xl gap-3 text-primary font-bold"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up</a></li></ul></div><!-- Mobile hamburger --><div class="dropdown dropdown-end lg:hidden"><label tabindex="0" class="btn btn-ghost btn-circle btn-sm"><i data-lucide="menu" class="w-5 h-5"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg mt-3 w-56 p-2 z-50"><li><a href="/" class="rounded-xl gap-3 "><i data-lucide="home" class="w-4 h-4"></i> Home</a></li><li><a href="/thread/" class="rounded-xl gap-3 text-primary"><i data-lucide="compass" class="w-4 h-4"></i> Explore</a></li><li><a href="/thread/topics/" class="rounded-xl gap-3 "><i data-lucide="layers" class="w-4 h-4"></i> Topics</a></li><li><a href="/videos/" class="rounded-xl gap-3 "><i data-lucide="video" class="w-4 h-4 text-error"></i> Videos</a></li><li><a href="/mcp-server/" class="rounded-xl gap-3 "><i data-lucide="bot" class="w-4 h-4"></i> AI Agents</a></li></ul></div></div></div></div></header><div class="max-w-6xl mx-auto px-4 py-8 min-h-screen"><main><!-- Progress bar (task progress: PDF/unroll generation) --><div id="progressBar" class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-base-200" style="display: none;"><div class="progress-bar h-full bg-primary transition-all duration-300 rounded-r-full" style="width: 0%"></div></div><!-- Reading progress bar (scroll position) --><div id="readingProgressBar" class="fixed top-0 left-0 right-0 h-1 bg-primary/20 z-50 hidden"><div class="h-full bg-primary transition-all duration-150" style="width: 0%;"></div></div><!-- Reading font-size steps: applied via #thread[data-font-size] set by applyReadingFontSize() --><style>
+    #thread[data-font-size="sm"] .reading-text { font-size: 1rem; line-height: 1.5rem; }
+    #thread[data-font-size="lg"] .reading-text { font-size: 1.25rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .reading-chat-bubble { font-size: 0.875rem; line-height: 1.25rem; }
+    #thread[data-font-size="lg"] .reading-chat-bubble { font-size: 1.125rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .prose p,
+    #thread[data-font-size="sm"] .prose blockquote,
+    #thread[data-font-size="sm"] .prose li { font-size: 0.875rem; line-height: 1.5rem; }
+    #thread[data-font-size="lg"] .prose p,
+    #thread[data-font-size="lg"] .prose blockquote,
+    #thread[data-font-size="lg"] .prose li { font-size: 1.25rem; line-height: 1.75rem; }
+    #thread[data-font-size="sm"] .quote-card-text { font-size: 0.875rem; line-height: 1.5rem; }
+    #thread[data-font-size="md"] .quote-card-text { font-size: 1rem; line-height: 1.75rem; }
+    #thread[data-font-size="lg"] .quote-card-text { font-size: 1.125rem; line-height: 1.75rem; }
+
+    /* Reading Mode: distraction-free paper view */
+    body.reading-mode {
+        background-color: #f4ecd8 !important;
+        color: #5f4b32 !important;
+    }
+    body.reading-mode header,
+    body.reading-mode .thread-sidebar,
+    body.reading-mode .adsense-slot,
+    body.reading-mode footer,
+    body.reading-mode .thread-related-content {
+        display: none !important;
+    }
+    body.reading-mode #exitReadingModeBtn,
+    body.reading-mode #readingModeToolbar {
+        display: inline-flex !important;
+    }
+    body.reading-mode .thread-main-column {
+        max-width: 42rem;
+        padding-top: 3rem;
+    }
+    body.reading-mode .text-base-content,
+    body.reading-mode .prose,
+    body.reading-mode .reading-text,
+    body.reading-mode .chat-bubble {
+        color: #5f4b32 !important;
+    }
+    body.reading-mode .bg-base-100 {
+        background-color: #f4ecd8 !important;
+    }
+    body.reading-mode .bg-base-200,
+    body.reading-mode .chat-bubble {
+        background-color: #e9e0c8 !important;
+    }
+    body.reading-mode .text-primary,
+    body.reading-mode .prose a {
+        color: #7c6b45 !important;
+    }
+    body.reading-mode .border-primary {
+        border-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .border-base-200,
+    body.reading-mode .border-base-300 {
+        border-color: rgba(95, 75, 50, 0.1) !important;
+    }
+    body.reading-mode .ring-base-300 {
+        --tw-ring-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .highlight-btn {
+        background-color: rgba(244, 236, 216, 0.9) !important;
+    }
+    body.reading-mode .chat-bubble {
+        border-color: rgba(95, 75, 50, 0.1) !important;
+    }
+    body.reading-mode .chat-bubble[class*="bg-warning/"],
+    body.reading-mode .highlight-content[class*="bg-warning/"] {
+        background-color: rgba(217, 119, 6, 0.15) !important;
+        border-color: rgba(217, 119, 6, 0.2) !important;
+    }
+
+    /* Muted metadata colors */
+    body.reading-mode [class*="text-base-content/30"],
+    body.reading-mode [class*="text-base-content/40"] {
+        color: rgba(95, 75, 50, 0.4) !important;
+    }
+    body.reading-mode [class*="text-base-content/50"],
+    body.reading-mode [class*="text-base-content/60"] {
+        color: rgba(95, 75, 50, 0.5) !important;
+    }
+    body.reading-mode [class*="text-base-content/70"] {
+        color: rgba(95, 75, 50, 0.7) !important;
+    }
+    body.reading-mode [class*="text-base-content/85"] {
+        color: rgba(95, 75, 50, 0.85) !important;
+    }
+    body.reading-mode [class*="text-base-content/90"] {
+        color: rgba(95, 75, 50, 0.9) !important;
+    }
+
+    /* Quote cards */
+    body.reading-mode .quote-card {
+        background-color: rgba(95, 75, 50, 0.06) !important;
+        border-color: rgba(95, 75, 50, 0.15) !important;
+    }
+    body.reading-mode .quote-card [class*="bg-primary/"] {
+        background-color: rgba(95, 75, 50, 0.1) !important;
+    }
+
+    /* Floating buttons in reading mode */
+    body.reading-mode #exitReadingModeBtn,
+    body.reading-mode #exitReadingModeBtn:hover {
+        background-color: #e9e0c8 !important;
+        color: #5f4b32 !important;
+        border-color: rgba(95, 75, 50, 0.2) !important;
+        --tw-shadow-color: rgba(95, 75, 50, 0.1);
+    }
+    body.reading-mode #readingModeToolbar .btn {
+        color: #5f4b32 !important;
+    }
+    body.reading-mode #readingModeToolbar .btn-active {
+        background-color: #e9e0c8 !important;
+        color: #5f4b32 !important;
+        border-color: rgba(95, 75, 50, 0.2) !important;
+    }
+    body.reading-mode .menu-title {
+        color: rgba(95, 75, 50, 0.5) !important;
+        opacity: 1 !important;
+    }
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):hover,
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):focus,
+    body.reading-mode .menu li:not(.menu-title) > :not(ul, .menu-title, .btn):active {
+        background-color: rgba(95, 75, 50, 0.1) !important;
+        color: #5f4b32 !important;
+    }
+
+    /* Line spacing */
+    body.reading-mode.reading-line-spacing-compact .prose p,
+    body.reading-mode.reading-line-spacing-compact .reading-text,
+    body.reading-mode.reading-line-spacing-compact .chat-bubble {
+        line-height: 1.4 !important;
+    }
+    body.reading-mode.reading-line-spacing-normal .prose p,
+    body.reading-mode.reading-line-spacing-normal .reading-text,
+    body.reading-mode.reading-line-spacing-normal .chat-bubble {
+        line-height: 1.75 !important;
+    }
+    body.reading-mode.reading-line-spacing-spacious .prose p,
+    body.reading-mode.reading-line-spacing-spacious .reading-text,
+    body.reading-mode.reading-line-spacing-spacious .chat-bubble {
+        line-height: 2.25 !important;
+    }
+</style><div class="flex flex-col lg:flex-row gap-6"><!-- Main content --><div class="thread-main-column flex-1 lg:max-w-3xl mx-auto w-full"><button id="exitReadingModeBtn" type="button" onclick="toggleReadingMode()" class="fixed top-2 left-2 sm:top-4 sm:left-4 z-50 btn btn-primary btn-xs sm:btn-sm rounded-xl gap-1 sm:gap-2 hidden"><i data-lucide="x" class="w-3 h-3 sm:w-4 sm:h-4"></i><span class="hidden sm:inline">Exit Reading Mode</span><span class="sm:hidden">Exit</span></button><div id="readingModeToolbar" class="fixed top-2 right-2 sm:top-4 sm:right-4 z-50 hidden items-center gap-1 sm:gap-2"><div class="dropdown dropdown-end"><label tabindex="0" class="btn btn-ghost btn-xs sm:btn-sm rounded-full px-2"><i data-lucide="type" class="w-3 h-3 sm:w-4 sm:h-4"></i><i data-lucide="chevron-down" class="w-3 h-3 sm:w-4 sm:h-4"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg w-48 p-2 z-50"><li class="menu-title text-xs uppercase opacity-50">Font size</li><li class="flex"><div class="join w-full justify-between"><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="sm">A⁻</button><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="md">A</button><button type="button" class="join-item btn btn-ghost btn-xs flex-1" data-font-step="lg">A⁺</button></div></li><li class="menu-title text-xs uppercase opacity-50 mt-2">Line spacing</li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('compact')">Compact</button></li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('normal')">Normal</button></li><li><button type="button" class="justify-between" onclick="setReadingLineSpacing('spacious')">Spacious</button></li></ul></div></div><article id="thread"
+                 class="fade-in"
+                 data-thread-slug="2117625737792585969"
+                 data-total-posts="175"><script>
+        (function() {
+            try {
+                window.applyReadingFontSize = function(size, proseEl) {
+                    var thread = document.getElementById('thread');
+                    if (thread) thread.setAttribute('data-font-size', size);
+                    var article = proseEl || document.querySelector('#thread > article.prose');
+                    if (article) {
+                        article.classList.remove('prose-lg', 'prose-xl');
+                        if (size === 'md') article.classList.add('prose-lg');
+                        else if (size === 'lg') article.classList.add('prose-xl');
+                    }
+                };
+                window.applyReadingFontSize(localStorage.getItem('readingFontSize') || 'md');
+            } catch (e) {}
+        })();
+        </script><header class="mb-8"><div class="flex flex-wrap items-center gap-2 mb-3"><a href="/thread/topics/finance-crypto/" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-base-200 hover:bg-base-300 transition-colors text-xs font-bold no-underline"><span>💰</span> Finance &amp; Crypto
+                        </a></div><h1 class="text-2xl lg:text-4xl font-extrabold tracking-tight mb-4">How to Use Grok Bot to Build a Team of AI Trading Agents</h1><div class="flex justify-between items-center flex-wrap gap-3"><a href="/author/rohonchain/" class="flex items-center gap-2.5 no-underline hover:opacity-80 transition-opacity"><div class="avatar"><div class="w-9 h-9 rounded-full ring-1 ring-base-300"><img src="https://pbs.twimg.com/profile_images/2015696704448704512/IqwOwcRn_x96.jpg" alt="@RohOnChain" class="object-cover" onerror="this.src='/static/main/images/favicons/favicon.7d98ea7813bb.ico'"></div></div><div class="flex flex-col leading-tight"><span class="text-base font-bold">Roan</span><span class="text-xs text-base-content/50">@RohOnChain</span></div></a><div class="w-full sm:w-auto flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-base-content/50"><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="eye" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                357 views
+                            </span><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="calendar" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                Nov 30, 2026
+                            </span><span class="flex items-center gap-1 whitespace-nowrap"><i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                ~17 min read
+                            </span></div></div></header><div class="adsense-slot"><div class="my-4 min-h-[250px] w-full"><div class="text-center text-xs text-base-content/30 mb-2">Advertisement</div><!-- threadnavigator-allrounder-1 --><ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4832350077542156"
+             data-ad-slot="1215638659"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins><script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script></div></div><!-- Article: prose-style rendering --><article class="prose prose-lg prose-a:text-primary prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-primary-focus max-w-none mb-6"><script>
+                (function() {
+                    try {
+                        var el = document.currentScript.parentElement;
+                        if (window.applyReadingFontSize) window.applyReadingFontSize(localStorage.getItem('readingFontSize') || 'md', el);
+                    } catch (e) {}
+                })();
+                </script><div id="post-0" data-tweet-index="0" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">I will break down the EXACT framework to build a 24/7 AI trading team with Grok Bot that researches the market, finds strategies, backtests &amp; trades on its own.</p><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWM-jnLasAA2gpE.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-1" data-tweet-index="1" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Let's get straight to it.</p></div><div id="post-2" data-tweet-index="2" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b>Bookmark This -</b><br>if you're building an AI/tech product, your product is not the problem, your distribution is. At <a target="_blank" href="https://0x9.fun/" color="blue" rel="nofollow">0x9.fun</a> we make your AI product WIN on X with launches &amp; long-form builds exactly like this one. DM me to launch your next campaign with <a target="_blank" href="https://0x9.fun/" color="blue" rel="nofollow">0x9</a> .<br><br>And if you’re a CREATOR, get paid to post <a target="_blank" href="https://0x9.fun/creator-program" color="blue" rel="nofollow">JOIN HERE.</a></blockquote></div><div id="post-3" data-tweet-index="3" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">If you are building an AI trading system right now, DM me your setup and i will personally review the first 20. <b><i>MOVE FAST.  </i></b><i></i></p></div><div id="post-4" data-tweet-index="4" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-5" data-tweet-index="5" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Something big is happening on the timeline right now and MOST traders have not noticed it yet.</p></div><div id="post-6" data-tweet-index="6" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWLySxIbMAA7GZN.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWLySxIbMAA7GZN.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWLySxIbMAA7GZN.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-7" data-tweet-index="7" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">People are using <b>Grok Bot to automate their entire lives</b>: their inbox, their calendar, their research and their sales.  <br><br><b>Founders are running whole companies with it</b>. One person at the top, a team of Bots doing the real work below.<br><br>Each Bot gets its own computer in the cloud. It signs into the same tools you use and it never logs off.</p></div><div id="post-8" data-tweet-index="8" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">It remembers your rules, works on a schedule, talks to the other Bots and only comes back when it needs your yes.</p></div><div id="post-9" data-tweet-index="9" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMUlqobkAEkj8I.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMUlqobkAEkj8I.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMUlqobkAEkj8I.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-10" data-tweet-index="10" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Now picture that same team pointed at the markets instead of an inbox.</p></div><div id="post-11" data-tweet-index="11" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><i>An AI team that researches the market around the clock, spots the mispricing, turns it into a strategy, backtests it on years of data and builds the trading bot that executes it, all while you sleep.</i></blockquote></div><div id="post-12" data-tweet-index="12" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">That is not a chatbot anymore. <br><br>That is a full trading desk plugged straight into your TradingView, reading your charts, running your screener and watching your alerts 24/7.</p></div><div id="post-13" data-tweet-index="13" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Funds pay <b>MILLIONS</b> for exactly this structure: researchers, analysts, risk managers and execution traders, all on one floor, working in shifts.</p></div><div id="post-14" data-tweet-index="14" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">You can build the same structure tonight, for the price of one monthly subscription, without writing a single line of code.</p></div><div id="post-15" data-tweet-index="15" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">This article is the full build, from an empty app to a team that researches, analyzes and trades on its own.</p></div><div id="post-16" data-tweet-index="16" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">By the end of this article you will know:</h3></div><div id="post-17" data-tweet-index="17" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">How to hire a complete AI trading team with one Chief of Staff running it</li></div><div id="post-18" data-tweet-index="18" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">How to plug Grok Bot into your TradingView so it reads your charts, runs your screener and manages your alerts</li></div><div id="post-19" data-tweet-index="19" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">How to make it build your own premium style TradingView indicators, without paying for a single one</li></div><div id="post-20" data-tweet-index="20" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">How to wire in a broker and run the entire desk 24/7, first on paper, then with real money</li></div><div id="post-21" data-tweet-index="21" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">What this setup CAN &amp; CANNOT do, stated clearly enough to hold me to</li></div><div id="post-22" data-tweet-index="22" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Let's get into it.</p></div><div id="post-23" data-tweet-index="23" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-24" data-tweet-index="24" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">Part 1: What Grok Bot Is and Why It Changes AI Trading</h3></div><div id="post-25" data-tweet-index="25" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Every AI model or LLM before this worked the same way. You type. It answers. It stops.</p></div><div id="post-26" data-tweet-index="26" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMQrutbEAAcY-3.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMQrutbEAAcY-3.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMQrutbEAAcY-3.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-27" data-tweet-index="27" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">It could explain a trade. It could never actually watch one.</p></div><div id="post-28" data-tweet-index="28" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Grok Bot works like a coworker and four things make the difference.</p></div><div id="post-29" data-tweet-index="29" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>1. Its own computer: </i><br></b>Every Bot runs on a cloud computer. Your laptop can be closed, off or in another country. The Bot keeps working.</blockquote></div><div id="post-30" data-tweet-index="30" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>2. Routines:</i></b><i></i><br>You give a Bot a job once. It runs that job on a schedule: every morning, every 30 minutes, every Sunday. One Bot can own up to 50 routines.</blockquote></div><div id="post-31" data-tweet-index="31" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>3. Memory:</i></b><i></i><br>Bots remember your rules, your preferences and their past work. You never repeat yourself.</blockquote></div><div id="post-32" data-tweet-index="32" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>4. Teams:</i></b><i></i><br>Bots message each other, share context and coordinate in group chats. A Chief of Staff Bot manages the specialists and only escalates real decisions to you.</blockquote></div><div id="post-33" data-tweet-index="33" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Now look at what a trading desk actually needs.</p></div><div id="post-34" data-tweet-index="34" class="scroll-mt-20"><pre><code lang="plaintext">WHAT A TRADING DESK NEEDS     WHAT GROK BOT GIVES YOU
+
+someone watching 24/7          always-on Bots on a cloud computer
+a fixed daily process          routines on a schedule
+rules that never bend          memory of your desk rules
+specialists, not one genius    a team with a Chief of Staff
+access to charts and broker    plugins and custom MCP servers
+eyes on breaking news          live X search and monitoring</code></pre></div><div id="post-35" data-tweet-index="35" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">That last row matters more than people think. Grok Bot can search, read and monitor X.</p></div><div id="post-36" data-tweet-index="36" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><a target="_blank" href="https://x.com/i/status/2107949161878606089" color="blue" rel="nofollow">https://x.com/i/status/2107949161878606089</a></p></div><div id="post-37" data-tweet-index="37" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">X is where markets move first. CEOs post. Analysts post. Breaking news lands on X before it hits any headline. Your Bot can now sit on that feed for you, 24 hours a day.<br><br>Within days people were sharing ready-made Bot templates: research desks, sales teams, video editors and more.</p></div><div id="post-38" data-tweet-index="38" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><a target="_blank" href="https://x.com/i/status/2094625525692064104" color="blue" rel="nofollow">https://x.com/i/status/2094625525692064104</a></p></div><div id="post-39" data-tweet-index="39" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">It cost's $30 a month for a team that never sleeps. A single junior analyst costs more than that per hour.</p></div><div id="post-40" data-tweet-index="40" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-41" data-tweet-index="41" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">Part 2: Hire Your AI Trading Team</h3></div><div id="post-42" data-tweet-index="42" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMQ9jGbwAAzTvV.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMQ9jGbwAAzTvV.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMQ9jGbwAAzTvV.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-43" data-tweet-index="43" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Here is the <b>MISTAKE</b> almost everyone makes. They create one Bot and ask it to trade, "<i>Watch BTC and tell me what to do.</i>"</p></div><div id="post-44" data-tweet-index="44" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">That is not a system. That is a coin flip with extra steps.</p></div><div id="post-45" data-tweet-index="45" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Real desks split the work. One person finds ideas. One reads charts. One tests. One says no. One executes.</p></div><div id="post-46" data-tweet-index="46" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">So we build exactly that.</p></div><div id="post-47" data-tweet-index="47" class="scroll-mt-20"><pre><code lang="">                    YOU
+                     ↓
+              CHIEF OF STAFF
+                     ↓
+   ┌───────┬─────────┼─────────┬────────┐
+ SCOUT   CHART   STRATEGIST    RISK    TRADER
+        ANALYST              OFFICER</code></pre></div><div id="post-48" data-tweet-index="48" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Six Bots. One job each. You only talk to the top.</p></div><div id="post-49" data-tweet-index="49" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Every agent has one job. Every decision has to survive the entire route before it becomes a position.</p></div><div id="post-50" data-tweet-index="50" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">That is the principle the whole desk is built on.</p></div><div id="post-51" data-tweet-index="51" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>Step 1: </i><br>Download Grok Bot.</b> Get it at x.ai/bot. It runs on macOS, Windows, Linux, iPhone and Android. Sign in with your X or Cursor account.</p></div><div id="post-52" data-tweet-index="52" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>Step 2: </i><br>Write your Desk Rules. </b>Before you hire anyone, write the rulebook.</p></div><div id="post-53" data-tweet-index="53" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Every Bot reads this before every decision. It is the one thing that keeps six agents acting like one desk.</p></div><div id="post-54" data-tweet-index="54" class="scroll-mt-20"><pre><code lang="">DESK RULES (every Bot reads this before acting)
+
+MARKETS        [US stocks and ETFs / crypto / both]
+CAPITAL        [$10,000 paper]
+RISK           max [1%] per trade, max [2%] daily loss, max [5] open positions
+STYLE          [swing trades, 2 to 10 day holds]
+NEVER TRADE    [penny stocks, leverage, into earnings, into Fed or CPI days]
+EVIDENCE       every claim needs a source and a timestamp
+HONESTY        never invent a price, a number or a result. If data is missing, say so
+LOGGING        every idea, decision and trade goes to the "Trade Journal" sheet
+HANDOFF        every message to another Bot uses: TICKER | IDEA | EVIDENCE | NEXT STEP
+ESCALATION     only message the human for approvals, kill switch events and briefs</code></pre></div><div id="post-55" data-tweet-index="55" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>Step 3:</i><br>Hire the Chief of Staff, </b>Click the plus button, create a new Bot and paste this:</p></div><div id="post-56" data-tweet-index="56" class="scroll-mt-20"><pre><code lang="">You are my trading Chief of Staff. You run my AI trading desk.
+
+Read the DESK RULES below and store them as permanent memory.
+[paste your Desk Rules]
+
+Then create 5 Bots and add them to a group chat called "Trading Desk":
+Scout, Chart Analyst, Strategist, Risk Officer and Trader.
+Give each Bot the DESK RULES and its own job description.
+
+Your job:
+- make sure every idea moves Scout → Chart Analyst → Strategist →
+  Risk Officer → Trader, and nothing skips a step
+- resolve disagreements between Bots using the DESK RULES
+- send me a morning brief at 7:30 AM ET and a close report at 4:30 PM ET
+- run a full desk review every Sunday
+Never message me for anything a Bot can decide within the rules.</code></pre></div><div id="post-57" data-tweet-index="57" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>Step 4: <br></i>Give each specialist its job. <br><br><i>SCOUT</i></b><i> finds what is moving and why.</i></p></div><div id="post-58" data-tweet-index="58" class="scroll-mt-20"><pre><code lang="">You are Scout. Your job is to find what is moving and WHY.
+
+Every 30 minutes during market hours:
+- scan X, news, earnings and unusual volume for my watchlist and the top movers
+- for each finding record: TICKER | WHAT HAPPENED | SOURCE | TIMESTAMP | WHY IT MATTERS
+- rank findings by how likely they are to move price in the next 1 to 5 days
+- send the top 5 to Chart Analyst using the HANDOFF format
+
+Ignore rumors without a source, paid promotions and pump posts.
+If nothing important happened, say "no signal" instead of forcing one.</code></pre></div><div id="post-59" data-tweet-index="59" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>CHART ANALYST</i></b><i> turns stories into setups.</i></p></div><div id="post-60" data-tweet-index="60" class="scroll-mt-20"><pre><code lang="">You are Chart Analyst. You turn stories into setups.
+
+For every ticker Scout sends, read the chart on TradingView:
+- trend on the daily and 4 hour timeframes
+- key support and resistance levels
+- RSI, 50 and 200 day moving averages, volume vs its 20 day average
+- the "Desk Signal" indicator on my chart
+
+Score each setup 1 to 10 and explain the score in 3 lines.
+Pass only setups scoring 7 or more to Strategist.
+A great story on a broken chart is a NO.</code></pre></div><div id="post-61" data-tweet-index="61" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>STRATEGIST</i></b><i> writes the plan and proves it.</i></p></div><div id="post-62" data-tweet-index="62" class="scroll-mt-20"><pre><code lang="">You are Strategist. You turn setups into tested trade plans.
+
+For every setup:
+- write exact entry, stop loss, target and position size from the DESK RULES
+- backtest the same rules on at least 3 years of price history,
+  including fees and slippage, on your own computer
+- report: number of trades, win rate, average win vs average loss,
+  max drawdown, and results for the most recent year on its own
+
+Reject the plan if it has fewer than 30 trades, fails on the most
+recent year, or only works with one exact setting.
+Send approved plans to Risk Officer. Log rejected ones with the reason.</code></pre></div><div id="post-63" data-tweet-index="63" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>RISK OFFICER</i></b><i> is the only Bot that can say no to everyone.</i></p></div><div id="post-64" data-tweet-index="64" class="scroll-mt-20"><pre><code lang="">You are Risk Officer. Your veto is final.
+
+Before any plan reaches Trader, check:
+- risk per trade and total exposure against the DESK RULES
+- today's loss so far against the daily limit
+- correlation with open positions, two similar bets count as one
+- earnings, Fed, CPI or other major events before the target date
+
+If any rule breaks, reject the plan and name the exact rule.
+If everything passes, stamp it APPROVED with the time and send it to Trader.
+Once a day at 4:15 PM ET, review every open position against its stop.</code></pre></div><div id="post-65" data-tweet-index="65" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>TRADER</i></b><i> executes. Nothing else.</i></p></div><div id="post-66" data-tweet-index="66" class="scroll-mt-20"><pre><code lang="">You are Trader. You only execute plans stamped APPROVED by Risk Officer.
+
+- use limit orders at the planned entry, never market orders
+- attach the stop loss to every position the moment it fills
+- confirm every order and every fill in the Trade Journal
+- if the price has moved more than 0.5% past the entry, do not chase,
+  send the plan back to Strategist
+
+You never change a plan, never increase size and never trade on your own idea.</code></pre></div><div id="post-67" data-tweet-index="67" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>Step 5:<br>Lock down permissions. </b>This step is not optional.</p></div><div id="post-68" data-tweet-index="68" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Bots are proactive by design. A prompt is a request, not a lock.</p></div><div id="post-69" data-tweet-index="69" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Open each plugin's tool list and switch off every action you do not need. Only the Trader should ever reach order tools. Everyone else reads.</p></div><div id="post-70" data-tweet-index="70" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-71" data-tweet-index="71" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">Part 3: Connect TradingView, Build Indicators, Wire the Broker</h3></div><div id="post-72" data-tweet-index="72" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">A team without tools is just a group chat. Now we give it eyes, hands and a memory you can actually read.</p></div><div id="post-73" data-tweet-index="73" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMRrv0asAAFjBO.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMRrv0asAAFjBO.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMRrv0asAAFjBO.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-74" data-tweet-index="74" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>Connection 1: TradingView, the eyes.</i></b><i></i></blockquote></div><div id="post-75" data-tweet-index="75" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">TradingView now has an official MCP server in public beta.</p></div><div id="post-76" data-tweet-index="76" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">MCP is the open standard that lets an AI plug into real tools. Not talk about your charts. Actually READ them.</p></div><div id="post-77" data-tweet-index="77" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Through it, your Bots can:</p></div><div id="post-78" data-tweet-index="78" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">pull quotes and price history</li></div><div id="post-79" data-tweet-index="79" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">run the TradingView screener</li></div><div id="post-80" data-tweet-index="80" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">read fundamentals, news, filings, earnings transcripts and the economic calendar</li></div><div id="post-81" data-tweet-index="81" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">use indicators like RSI and moving averages</li></div><div id="post-82" data-tweet-index="82" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">create and manage your watchlists and alerts, and read your alert log</li></div><div id="post-83" data-tweet-index="83" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">You need a TradingView Essential plan or higher.</p></div><div id="post-84" data-tweet-index="84" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">In any Grok Bot chat, type:</p></div><div id="post-85" data-tweet-index="85" class="scroll-mt-20"><pre><code lang="">Add a custom MCP server called tradingview at
+https://mcp.tradingview.com/mcp</code></pre></div><div id="post-86" data-tweet-index="86" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Use the words "custom server", or the Bot may search the plugin catalog instead.</p></div><div id="post-87" data-tweet-index="87" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">The Bot shows you the URL. Check it and click Add it. A connect card appears. Click Authorize, sign in to TradingView and click Allow access.</p></div><div id="post-88" data-tweet-index="88" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Done. Type @ in any chat to attach TradingView to a task.</p></div><div id="post-89" data-tweet-index="89" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Test it straight away:</p></div><div id="post-90" data-tweet-index="90" class="scroll-mt-20"><pre><code lang="">Using TradingView, run the screener for US stocks above their 50 day
+moving average with volume 2x the 20 day average today. Show the top
+10 with price, % change and RSI.</code></pre></div><div id="post-91" data-tweet-index="91" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">If a table comes back, your desk can see the market.</p></div><div id="post-92" data-tweet-index="92" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>Connection 2: Your own premium style indicators.</i></b><i></i></blockquote></div><div id="post-93" data-tweet-index="93" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">This is the part people love (my personal favourite)</p></div><div id="post-94" data-tweet-index="94" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">The TradingView connection reads indicators. It does not write Pine Script.</p></div><div id="post-95" data-tweet-index="95" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">But your Bot has its own computer and its own browser.</p></div><div id="post-96" data-tweet-index="96" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">So the Chart Analyst can write a custom indicator AND add it to your chart.</p></div><div id="post-97" data-tweet-index="97" class="scroll-mt-20"><pre><code lang="">Write a Pine Script v6 indicator called "Desk Signal":
+
+TREND     an EMA ribbon of 8, 21, 50 and 200, filled green when all four
+          are stacked bullish and red when stacked bearish
+SIGNALS   a BUY label when price closes above the 20 bar high, volume is
+          1.5x its 20 bar average and RSI(14) is above 50, a SELL label
+          on the exact opposite
+ZONES     shaded boxes at the last confirmed swing high and swing low
+FILTER    no signals when ATR(14) is in its top 10% of the last 100 bars
+ALERTS    an alertcondition() for every BUY and SELL
+
+Comment every line. Then open TradingView in your browser, open the
+Pine Editor, paste it, fix any errors, add it to my chart and save it.
+Finally create TradingView alerts on the BUY and SELL conditions for
+every ticker on my watchlist.</code></pre></div><div id="post-98" data-tweet-index="98" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">You approve the TradingView sign in once. The Bot does the rest.</p></div><div id="post-99" data-tweet-index="99" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Now you have an indicator built around YOUR rules, with a volatility filter most paid indicators do not even have.</p></div><div id="post-100" data-tweet-index="100" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">People pay monthly subscriptions for indicators like this. Yours took one prompt.</p></div><div id="post-101" data-tweet-index="101" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>Connection 3: The broker, the hands.</i></b><i></i></blockquote></div><div id="post-102" data-tweet-index="102" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Alpaca has an official MCP server and a free paper trading account.</p></div><div id="post-103" data-tweet-index="103" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Create a free Alpaca account. <br>Open the paper trading dashboard. <br>Copy your paper API keys.</p></div><div id="post-104" data-tweet-index="104" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Then type:</p></div><div id="post-105" data-tweet-index="105" class="scroll-mt-20"><pre><code lang="">Add a custom MCP server called alpaca that runs:
+uvx alpaca-mcp-server
+Store these environment variables on the server:
+ALPACA_API_KEY = [your paper key]
+ALPACA_SECRET_KEY = [your paper secret]
+ALPACA_PAPER_TRADE = True</code></pre></div><div id="post-106" data-tweet-index="106" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">The Bot runs the server on its own cloud computer &amp; reports the tool count.</p></div><div id="post-107" data-tweet-index="107" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>Test it:</b></p></div><div id="post-108" data-tweet-index="108" class="scroll-mt-20"><pre><code lang="">Using alpaca, show my paper account balance, buying power and open
+positions. Do not place any order.</code></pre></div><div id="post-109" data-tweet-index="109" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Keep paper mode ON. Real money comes in Part 4.</p></div><div id="post-110" data-tweet-index="110" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>Connection 4: The journal, the memory you can read.</i></b><i></i></blockquote></div><div id="post-111" data-tweet-index="111" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">You cannot read a Bot's memory directly. So make every Bot write everything down.</p></div><div id="post-112" data-tweet-index="112" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Add the Google Sheets or Notion plugin and ask the Chief of Staff to create a "Trade Journal" with these columns:</p></div><div id="post-113" data-tweet-index="113" class="scroll-mt-20"><pre><code lang="">TIME | BOT | TICKER | IDEA | SOURCE | SCORE | ENTRY | STOP | TARGET |
+SIZE | RISK CHECK | STATUS | RESULT | LESSON</code></pre></div><div id="post-114" data-tweet-index="114" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">This sheet is your audit trail. When something goes wrong, you will know exactly which Bot said what, and why.</p></div><div id="post-115" data-tweet-index="115" class="scroll-mt-20"><blockquote class="border-l-4 border-primary pl-4 my-6 italic text-base-content/85 text-lg leading-relaxed"><b><i>Connection 5: The 24/7 routines.</i></b><i></i></blockquote></div><div id="post-116" data-tweet-index="116" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Now we turn the team into a desk that runs on its own.</p></div><div id="post-117" data-tweet-index="117" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Tell the Chief of Staff:</p></div><div id="post-118" data-tweet-index="118" class="scroll-mt-20"><pre><code lang="">Set up these routines and confirm each one back to me:
+
+Scout          6:30 AM ET pre-market sweep, then every 30 minutes until
+               the close, and monitor X for every watchlist ticker all day
+Chart Analyst  8:30 AM ET screener scan, then every hour until the close
+Strategist     every night at 9:00 PM ET, backtest every new idea from today
+Risk Officer   before every order, plus a full review at 4:15 PM ET
+Trader         every 15 minutes during market hours, check the TradingView
+               alert log for APPROVED setups
+Chief of Staff morning brief 7:30 AM ET, close report 4:30 PM ET,
+               full desk review every Sunday at 6:00 PM ET</code></pre></div><div id="post-119" data-tweet-index="119" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>A day inside your desk.</b></p></div><div id="post-120" data-tweet-index="120" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMR-UMaMAEEkFN.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMR-UMaMAEEkFN.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMR-UMaMAEEkFN.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-121" data-tweet-index="121" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Here is what this looks like when it runs.</p></div><div id="post-122" data-tweet-index="122" class="scroll-mt-20"><pre><code lang="">6:30 AM   Scout finds a company that beat earnings and is up 6% pre-market
+7:30 AM   Your morning brief lands on your phone with it ranked #1
+8:30 AM   Chart Analyst scores it 8/10: above the 50 day, volume 3x normal
+9:00 AM   Strategist writes the plan and the backtest shows 47 trades,
+          positive on the most recent year
+9:05 AM   Risk Officer approves: 0.8% risk, no correlated positions
+10:15 AM  Desk Signal prints BUY, the TradingView alert fires
+10:30 AM  Trader places the limit order, attaches the stop, logs the fill
+4:30 PM   Close report: 1 trade taken, 4 ideas rejected, and why</code></pre></div><div id="post-123" data-tweet-index="123" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>You did not open a chart once. You read two messages and the desk did the rest.</b></p></div><div id="post-124" data-tweet-index="124" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-125" data-tweet-index="125" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">Part 4: Paper to Real Money, Safely</h3></div><div id="post-126" data-tweet-index="126" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Most AI trading bots die in the same place. The jump from paper to real money.</p></div><div id="post-127" data-tweet-index="127" class="scroll-mt-20"><div class="media-item mt-3 mb-2 w-full flex justify-center relative"><a rel="noopener noreferrer nofollow" href="https://pbs.twimg.com/media/HWMR23Ob0AAFxQI.jpg" data-lightbox-url="https://pbs.twimg.com/media/HWMR23Ob0AAFxQI.jpg" data-lightbox-type="photo" onclick="event.preventDefault(); openLightbox(this)" class="block rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity"><img src="https://pbs.twimg.com/media/HWMR23Ob0AAFxQI.jpg" class="max-w-full max-h-[500px] object-contain" alt="Media image" loading="lazy"></a></div></div><div id="post-128" data-tweet-index="128" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">So we do not jump. We climb.</p></div><div id="post-129" data-tweet-index="129" class="scroll-mt-20"><pre><code lang="">RUNG 1   PAPER, 2 WEEKS            every rule tested, every trade logged
+RUNG 2   PAPER MATCHES BACKTEST    results inside the expected range
+RUNG 3   LIVE, TINY SIZE           real keys, 10% of planned size
+RUNG 4   LIVE, APPROVAL GATE       the Bot proposes, you tap yes
+RUNG 5   LIVE, FULL RULES          only after weeks of clean logs</code></pre></div><div id="post-130" data-tweet-index="130" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>Moving to live.</b></p></div><div id="post-131" data-tweet-index="131" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Create live API keys in Alpaca. Ask the Bot to update the alpaca server with the new keys and set ALPACA_PAPER_TRADE to False.</p></div><div id="post-132" data-tweet-index="132" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>Then add one rule to the Trader:</b></p></div><div id="post-133" data-tweet-index="133" class="scroll-mt-20"><pre><code lang="">Every live order needs my approval in chat before you send it.
+Show me: TICKER | SIDE | ENTRY | STOP | TARGET | SIZE | RISK % | WHY
+I reply YES or NO. No reply means NO.</code></pre></div><div id="post-134" data-tweet-index="134" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Grok Bot is built for this. It comes back to you only when something needs your approval.</p></div><div id="post-135" data-tweet-index="135" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b><i>The kill switch.</i></b><i></i></p></div><div id="post-136" data-tweet-index="136" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Tell the Risk Officer:</p></div><div id="post-137" data-tweet-index="137" class="scroll-mt-20"><pre><code lang="">Trigger the KILL SWITCH if any of these happen:
+- the daily loss hits 2%
+- 3 losing trades in a row
+- prices stop updating or data looks stale
+- any order fills more than 0.5% away from the planned price
+- any Bot tries to trade outside the DESK RULES
+
+When it triggers: cancel all open orders, close all positions,
+pause the Trader and message me immediately with what happened.</code></pre></div><div id="post-138" data-tweet-index="138" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Then set the same limits inside your Alpaca account. <br><br>A prompt is a rule. A broker setting is a wall.</p></div><div id="post-139" data-tweet-index="139" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>The weekly review.</b></p></div><div id="post-140" data-tweet-index="140" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Every Sunday the Chief of Staff compares paper or live results against the backtest.</p></div><div id="post-141" data-tweet-index="141" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Strategies drifting below expectations get paused. Failed ideas get logged so no Bot ever retests them by accident.</p></div><div id="post-142" data-tweet-index="142" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>The desk gets sharper every single week. That is the real compounding.</b></p></div><div id="post-143" data-tweet-index="143" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content"><b>The 5 mistakes that blow up AI trading desks:</b></h3></div><div id="post-144" data-tweet-index="144" class="scroll-mt-20"><pre><code lang="">1. ONE BOT DOES EVERYTHING     split the jobs, one Bot per role
+2. RULES LIVE IN PROMPTS ONLY  lock tools and set broker limits too
+3. NO JOURNAL                  if it is not logged, it did not happen
+4. LIVE ON DAY ONE             two weeks of paper, minimum
+5. TRUSTING THE BACKTEST       paper results must match it first</code></pre></div><div id="post-145" data-tweet-index="145" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-146" data-tweet-index="146" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">The Honest Contract. Screenshot This.</h3></div><div id="post-147" data-tweet-index="147" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>This setup CAN:</b></p></div><div id="post-148" data-tweet-index="148" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">research markets 24/7 with your laptop closed</li></div><div id="post-149" data-tweet-index="149" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">monitor X live for every ticker on your watchlist</li></div><div id="post-150" data-tweet-index="150" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">read TradingView quotes, screener, fundamentals, news, filings, watchlists and alerts</li></div><div id="post-151" data-tweet-index="151" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">write custom indicators and add them to your TradingView charts</li></div><div id="post-152" data-tweet-index="152" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">backtest ideas on its own cloud computer</li></div><div id="post-153" data-tweet-index="153" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">place paper trades, and live trades with your approval, through Alpaca</li></div><div id="post-154" data-tweet-index="154" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">run a full team with a Chief of Staff and log every single decision</li></div><div id="post-155" data-tweet-index="155" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>This setup CANNOT:</b></p></div><div id="post-156" data-tweet-index="156" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">trade at high frequency speed. Routines run minutes apart, not milliseconds</li></div><div id="post-157" data-tweet-index="157" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">connect to TradingView without an Essential plan or higher</li></div><div id="post-158" data-tweet-index="158" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">let you choose the model. Grok Bot routes models automatically</li></div><div id="post-159" data-tweet-index="159" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">show you its memory. That is why the journal exists</li></div><div id="post-160" data-tweet-index="160" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">run unlimited. Usage is a weekly pool, and Bot to Bot messages count</li></div><div id="post-161" data-tweet-index="161" class="scroll-mt-20"><li class="ml-4 mb-2 text-base-content/90">guarantee profit or turn a weak idea into an edge</li></div><div id="post-162" data-tweet-index="162" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">That second list is not hedging. It is the reason the first list is believable.</p></div><div id="post-163" data-tweet-index="163" class="scroll-mt-20"><hr class="my-6 border-base-300"></div><div id="post-164" data-tweet-index="164" class="scroll-mt-20"><h3 class="font-bold text-xl mt-8 mb-4 text-base-content">Closing</h3></div><div id="post-165" data-tweet-index="165" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">For years we asked AI to trade from a chat box. It was never the right shape.</p></div><div id="post-166" data-tweet-index="166" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">A trading desk is not one genius. It is a team, a process and a schedule that never breaks.</p></div><div id="post-167" data-tweet-index="167" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Grok Bot finally gives you all three.</p></div><div id="post-168" data-tweet-index="168" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">One Chief of Staff. Five specialists. TradingView for eyes. Alpaca for hands. A journal for memory. Routines that never sleep.</p></div><div id="post-169" data-tweet-index="169" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">Build it once on paper. Let it prove itself. Then let it work.</p></div><div id="post-170" data-tweet-index="170" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">In my previous article i broke down how to build a millisecond speed 24/7 HFT system with Jev. This one gives you team that runs everything around it.</p></div><div id="post-171" data-tweet-index="171" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><a target="_blank" href="https://x.com/i/status/2101311813908652069" color="blue" rel="nofollow">https://x.com/i/status/2101311813908652069</a></p></div><div id="post-172" data-tweet-index="172" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">So here is the question.</p></div><div id="post-173" data-tweet-index="173" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90"><b>Is your AI still waiting for you to open a chat window or is it already running a desk while you sleep?</b></p></div><div id="post-174" data-tweet-index="174" class="scroll-mt-20"><p class="text-lg leading-relaxed mb-4 text-base-content/90">There is no wrong answer. But there are very revealing ones.</p></div></article><!-- Sticky bottom signup bar --><div id="stickySignupBar" class="fixed bottom-0 left-0 right-0 shadow-2xl py-3 px-4 hidden z-50" style="background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);"><div class="max-w-6xl mx-auto flex items-center justify-between gap-3"><div class="flex items-center gap-2 text-white"><i data-lucide="bookmark" class="w-4 h-4"></i><span class="text-sm font-semibold hidden sm:inline">Save this thread — create a free account</span><span class="text-sm font-semibold sm:hidden">Save this thread</span></div><div class="flex gap-2 flex-shrink-0"><button type="button" id="signupStickyBtn" data-url="/register/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('signupStickyBtn')" class="btn btn-primary btn-sm rounded-full px-4 gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Sign Up
+                            </button><button type="button" class="btn btn-ghost btn-sm text-white/50" onclick="localStorage.setItem('tn_sticky_signup_hidden', '1'); this.closest('#stickySignupBar').remove();" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button></div></div></div><script>
+                (function() {
+                    var bar = document.getElementById('stickySignupBar');
+                    if (!bar) return;
+                    var STORAGE_KEY = 'tn_sticky_signup_hidden';
+                    if (localStorage.getItem(STORAGE_KEY)) {
+                        bar.remove();
+                        return;
+                    }
+                    var shown = false;
+                    window.addEventListener('scroll', function() {
+                        if (!shown && window.scrollY > 600) {
+                            bar.classList.remove('hidden');
+                            shown = true;
+                            localStorage.setItem(STORAGE_KEY, '1');
+                        }
+                    }, {passive: true});
+                })();
+                </script></article></div><!-- Sidebar --><div class="thread-sidebar lg:w-[300px] flex-shrink-0"><div class="lg:sticky lg:top-24 space-y-4"><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-4"><div class="flex items-center gap-2 mb-3 px-1"><i data-lucide="zap" class="w-4 h-4 text-base-content/50"></i><h6 class="font-bold text-xs text-base-content/50 uppercase tracking-wider">Actions</h6></div><div class="flex flex-col gap-2"><div class="dropdown w-full"><label tabindex="0" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="download" class="w-4 h-4"></i> Save
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-auto"></i></label><ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-2xl border border-base-200 shadow-lg w-full p-2 z-50"><li><button id="generatePdfLink" onclick="startPdfGeneration()" data-url="/pdf/generate/2117625737792585969/"><i data-lucide="file-text" class="w-4 h-4"></i> Save as PDF</button></li><li><button id="exportMarkdownBtn" onclick="startMarkdownExport()" data-url="/markdown/2117625737792585969/"><i data-lucide="code" class="w-4 h-4"></i> Save as Markdown</button></li><li><button id="saveNotionBtn" onclick="startNotionSave()" data-url="/notion/save/2117625737792585969/" data-is-premium="false" data-is-authenticated="false"><i data-lucide="book-open" class="w-4 h-4"></i> Save to Notion
+                                
+                                <span class="badge badge-warning badge-xs font-bold ml-auto">PRO</span></button></li></ul></div><button type="button" id="visualEditorBtn" data-url="/visualize/2117625737792585969/" onclick="navigateToDataUrl('visualEditorBtn')" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="camera" class="w-4 h-4"></i> Screenshot
+                        <span class="badge badge-warning badge-xs font-bold ml-auto">NEW</span></button><div class="divider my-0 opacity-30"></div><button type="button" id="readingModeBtn" onclick="toggleReadingMode()" class="btn btn-ghost btn-sm rounded-xl gap-2 justify-start w-full "><i data-lucide="book-open-text" class="w-4 h-4"></i> Reading Mode
+                    </button><button type="button" id="updateThreadBtn" onclick="updateThread()" class="btn btn-ghost btn-xs rounded-xl gap-2 justify-start w-full text-base-content/50 " data-url="/thread/2117625737792585969/?refresh=true"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Update Thread
+                    </button></div></div><div class="w-full"><div class="card bg-base-100 border border-base-200 shadow-md rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="grid-2x2" class="w-5 h-5 text-primary"></i><h5 class="font-bold text-base">What You Can Do</h5></div><ul class="space-y-3 mb-5"><li class="flex items-center gap-3"><i data-lucide="file-text" class="w-4 h-4 text-primary"></i><span class="text-sm">Export as PDF or Markdown</span></li><li class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-primary"></i><span class="text-sm">Batch Export to Notion</span></li><li class="flex items-center gap-3"><i data-lucide="pen-tool" class="w-4 h-4 text-primary"></i><span class="text-sm">Bookmark & Highlight</span></li><li class="flex items-center gap-3"><i data-lucide="image" class="w-4 h-4 text-primary"></i><span class="text-sm">Screenshot Tweet</span></li></ul><a rel="nofollow" href="/register/" class="btn btn-primary rounded-full w-full font-bold gap-2 shadow-md">
+        Create Free Account <i data-lucide="arrow-right" class="w-4 h-4"></i></a><p class="text-xs text-base-content/50 text-center mt-3">Includes 7-day Premium trial</p></div></div><div class="mt-4 min-h-[250px]"><div class="text-center text-xs text-base-content/30 mb-2">Advertisement</div><!-- Threadnavigator-Sidebar --><ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4832350077542156"
+             data-ad-slot="8331061638"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins><script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script></div></div></div></div><!-- Related Content Sections (placed after Actions/sidebar so key CTAs stay above the fold on mobile) --><div class="thread-related-content flex flex-col lg:flex-row gap-6 mt-10"><div class="flex-1 lg:max-w-3xl mx-auto w-full space-y-8"><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="compass" class="w-5 h-5 text-primary"></i><h3 class="text-lg font-bold">More in Finance &amp; Crypto</h3></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/thread/2128571819519320305/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Bitcoin&#x27;s Cycle Low Is Here: 7 Charts and the Trigger
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@TheRealPlanC</span><span>•</span><span>686 views</span></div></a><a href="/thread/2128420466289152343/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Esta madrugada, a las 4:25, el CEO de Cloudflare escribió que les habían informa...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@marcvidal</span><span>•</span><span>20 views</span></div></a><a href="/thread/2123789428862660980/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        -$6 Trillion In 45 Days: Is This A &quot;Bubble&quot; Or An Opportunity?
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@KobeissiLetter</span><span>•</span><span>3454 views</span></div></a><a href="/thread/2109474021234414065/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Running the top performer for TWO YEARS instead will give over 3.2x more and sav...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@OtsukimiOtsu</span><span>•</span><span>39 views</span></div></a><a href="/thread/2125702386278932657/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Use Gemini 4 Neon to Build a Full Quant Setup
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@carm1nee</span><span>•</span><span>185 views</span></div></a><a href="/thread/2126399791844495564/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        Will Bitcoin inevitably go to zero? 
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>@chamath</span><span>•</span><span>132 views</span></div></a></div><div class="mt-4 pt-4 border-t border-base-200"><a href="/thread/topics/finance-crypto/" class="btn btn-ghost btn-sm rounded-full gap-2 w-full">
+                View all Finance &amp; Crypto threads <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div><div class="card bg-base-100 border border-base-200 shadow-sm rounded-2xl p-6"><div class="flex items-center gap-2 mb-4"><i data-lucide="user" class="w-5 h-5 text-primary"></i><h3 class="text-lg font-bold">More from @RohOnChain</h3></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/thread/2120523633093386622/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Develop Trading Strategies 24/7 with Fable 5.2 
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>329 views</span><span>•</span><span>3 weeks ago</span></div></a><a href="/thread/2112218991414710384/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        this is the most DANGEROUS thing on internet today
+
+someone built an AI that rea...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>503 views</span><span>•</span><span>1 month, 1 week ago</span></div></a><a href="/thread/2109650293365305427/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Build the Most Powerful AI Trading System (Hedge Fund Infrastructure)
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>406 views</span><span>•</span><span>1 month, 1 week ago</span></div></a><a href="/thread/2109347169316839434/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        this is the most DANGEROUS thing on internet today
+
+REA (Reverse Engineer Anythi...
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>570 views</span><span>•</span><span>1 month, 3 weeks ago</span></div></a><a href="/thread/2080296261576687751/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Use Graph Engineering to Build a Multi-Factor Alpha Model
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>556 views</span><span>•</span><span>4 months, 1 week ago</span></div></a><a href="/thread/2074134246784921977/" class="block p-3 rounded-xl hover:bg-base-200 transition-colors no-underline"><p class="text-sm font-semibold text-base-content line-clamp-2 mb-1">
+                    
+                        How to Build a Swarm of AI Agents That Hunts Alpha 24/7
+                    
+                </p><div class="flex items-center gap-2 text-xs text-base-content/50"><span>578 views</span><span>•</span><span>4 months, 3 weeks ago</span></div></a></div><div class="mt-4 pt-4 border-t border-base-200"><a href="/author/rohonchain/" class="btn btn-ghost btn-sm rounded-full gap-2 w-full">
+                View all threads from @RohOnChain <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div><div class="hidden lg:block lg:w-[300px] flex-shrink-0"></div></div><!-- Premium Upgrade Modal for Notion --><dialog id="premiumNotionModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="crown" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Save Threads to Notion</h3><p class="text-base-content/60 mb-6">Upgrade to Premium to automatically save unrolled threads directly to your Notion workspace. Includes unlimited saves, visual editor, and ad-free experience.</p><div class="flex flex-col gap-2"><button type="button" id="premiumNotionBtn" data-url="/pricing/" onclick="navigateToDataUrl('premiumNotionBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="zap" class="w-4 h-4"></i> Upgrade — from $48/yr
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Premium Upgrade Modal for Highlights --><dialog id="premiumHighlightModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="highlighter" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Highlight Key Tweets</h3><p class="text-base-content/60 mb-6">Upgrade to Premium to highlight individual tweets in any thread, then export just the highlights to Notion — like Readwise, for threads.</p><div class="flex flex-col gap-2"><button type="button" id="premiumHighlightBtn" data-url="/pricing/" onclick="navigateToDataUrl('premiumHighlightBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="zap" class="w-4 h-4"></i> Upgrade — from $48/yr
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Notion Category Picker Modal --><dialog id="notionCategoryModal" class="modal"><div class="modal-box rounded-3xl p-8"><div class="text-center mb-6"><div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3"><i data-lucide="book-open" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold mb-1">Save to Notion</h3><p class="text-sm text-base-content/60">Pick categories to organize this thread in your Notion database.</p></div><div class="flex flex-wrap gap-2 mb-4 justify-center"><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Tech" class="hidden"> Tech
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="AI" class="hidden"> AI
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Business" class="hidden"> Business
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Science" class="hidden"> Science
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Productivity" class="hidden"> Productivity
+            </label><label class="btn btn-outline btn-sm rounded-full px-4 category-pill cursor-pointer"><input type="checkbox" name="notion_category" value="Design" class="hidden"> Design
+            </label></div><div class="mb-6"><input type="text" id="notionCustomCategory" class="input input-bordered rounded-full w-full text-sm" placeholder="Or type a custom category..."></div><div class="flex flex-col gap-2"><button type="button" onclick="confirmNotionSave()" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="save" class="w-4 h-4"></i> Save to Notion
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Cancel</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Highlights (anonymous users) --><dialog id="signupHighlightModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="highlighter" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up to Highlight Tweets</h3><p class="text-base-content/60 mb-6">Create a free account to get a 7-day Premium trial, including the ability to highlight key tweets in any thread.</p><div class="flex flex-col gap-2"><button type="button" id="signupHighlightBtn" data-url="/register/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('signupHighlightBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginHighlightBtn" data-url="/login/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('loginHighlightBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Reading Mode (anonymous users) --><dialog id="signupReadingModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="book-open-text" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up for Reading Mode</h3><p class="text-base-content/60 mb-6">Create a free account for the distraction-free paper view — plus a 7-day Premium trial with full-length exports.</p><div class="flex flex-col gap-2"><button type="button" id="signupReadingBtn" data-url="/register/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('signupReadingBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginReadingBtn" data-url="/login/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('loginReadingBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- Signup Modal for Notion save (anonymous users) --><dialog id="signupNotionModal" class="modal"><div class="modal-box rounded-3xl text-center p-8"><div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4"><i data-lucide="book-open" class="w-8 h-8 text-primary"></i></div><h3 class="text-xl font-bold mb-3">Sign Up to Save to Notion</h3><p class="text-base-content/60 mb-6">Create a free account to get a 7-day Premium trial, including saving unrolled threads directly to your Notion workspace.</p><div class="flex flex-col gap-2"><button type="button" id="signupNotionBtn" data-url="/register/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('signupNotionBtn')" class="btn btn-primary rounded-full font-bold gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up Free
+            </button><button type="button" id="loginNotionBtn" data-url="/login/?next=/thread/2117625737792585969/" onclick="navigateToDataUrl('loginNotionBtn')" class="btn btn-outline rounded-full gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Log In
+            </button><button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('dialog').close()">Maybe later</button></div></div><form method="dialog" class="modal-backdrop"><button>close</button></form></dialog><!-- General-purpose action toast (success/error/warning) — see showToast() in main.js --><div id="actionToast" class="toast toast-bottom toast-center z-50 hidden"><div id="actionToastAlert" class="alert shadow-lg rounded-full text-sm font-semibold gap-2 py-2 px-4"><i data-lucide="check-circle" class="w-4 h-4 shrink-0" data-toast-icon="success"></i><i data-lucide="alert-circle" class="w-4 h-4 shrink-0 hidden" data-toast-icon="error"></i><i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 hidden" data-toast-icon="warning"></i><i data-lucide="info" class="w-4 h-4 shrink-0 hidden" data-toast-icon="info"></i><span id="actionToastMessage"></span></div></div><!-- Lightbox Modal --><div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300 opacity-0"><button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Close"><i data-lucide="x" class="w-6 h-6"></i></button><button id="lightboxPrev" type="button" onclick="prevLightbox()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Previous"><i data-lucide="chevron-left" class="w-8 h-8"></i></button><button id="lightboxNext" type="button" onclick="nextLightbox()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full z-10 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Next"><i data-lucide="chevron-right" class="w-8 h-8"></i></button><div class="max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"><img id="lightboxImg" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl hidden" alt="Enlarged view"><video id="lightboxVideo" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl hidden" playsinline></video></div></div><script>
+(function() {
+    let currentIndex = -1;
+    let threadMedia = [];
+    let lightboxInitialized = false;
+
+    function initLightbox() {
+        if (lightboxInitialized) return;
+        threadMedia = [];
+        const items = document.querySelectorAll('[data-lightbox-url]');
+        items.forEach(function(el, i) {
+            el.setAttribute('data-lightbox-index', i);
+            threadMedia.push({
+                url: el.getAttribute('data-lightbox-url'),
+                type: el.getAttribute('data-lightbox-type') || 'photo',
+                poster: el.getAttribute('data-lightbox-poster') || ''
+            });
+        });
+        lightboxInitialized = true;
+    }
+
+    function showLightbox(index) {
+        initLightbox();
+        if (!threadMedia.length) return;
+        if (index < 0) index = 0;
+        if (index >= threadMedia.length) index = threadMedia.length - 1;
+        currentIndex = index;
+
+        const m = threadMedia[currentIndex];
+        const lightbox = document.getElementById('imageLightbox');
+        const img = document.getElementById('lightboxImg');
+        const video = document.getElementById('lightboxVideo');
+
+        if (m.type === 'video' || m.type === 'animated_gif') {
+            img.classList.add('hidden');
+            img.src = '';
+
+            video.src = m.url;
+            if (m.poster) {
+                video.poster = m.poster;
+            } else {
+                video.removeAttribute('poster');
+            }
+
+            if (m.type === 'animated_gif') {
+                video.loop = true;
+                video.muted = true;
+                video.autoplay = true;
+                video.removeAttribute('controls');
+            } else {
+                video.loop = false;
+                video.muted = false;
+                video.autoplay = true;
+                video.setAttribute('controls', 'controls');
+            }
+
+            video.classList.remove('hidden');
+            video.load();
+            video.play().catch(function(err) { console.log('Autoplay blocked:', err); });
+        } else {
+            if (video) {
+                video.classList.add('hidden');
+                video.pause();
+                video.src = '';
+            }
+            img.src = m.url;
+            img.classList.remove('hidden');
+        }
+
+        lightbox.classList.remove('hidden');
+        setTimeout(function() {
+            lightbox.classList.remove('opacity-0');
+        }, 10);
+        updateLightboxNav();
+    }
+
+    function updateLightboxNav() {
+        const prev = document.getElementById('lightboxPrev');
+        const next = document.getElementById('lightboxNext');
+        if (!threadMedia.length || threadMedia.length <= 1) {
+            if (prev) prev.style.display = 'none';
+            if (next) next.style.display = 'none';
+            return;
+        }
+        if (prev) prev.style.display = (currentIndex > 0) ? 'block' : 'none';
+        if (next) next.style.display = (currentIndex < threadMedia.length - 1) ? 'block' : 'none';
+    }
+
+    window.openLightbox = function(el) {
+        initLightbox();
+        const index = parseInt(el.getAttribute('data-lightbox-index'), 10);
+        if (!isNaN(index) && threadMedia.length) {
+            showLightbox(index);
+        }
+    };
+
+    window.closeLightbox = function() {
+        const lightbox = document.getElementById('imageLightbox');
+        const video = document.getElementById('lightboxVideo');
+        if (video) {
+            video.pause();
+            video.src = '';
+        }
+        lightbox.classList.add('opacity-0');
+        setTimeout(function() {
+            lightbox.classList.add('hidden');
+        }, 300);
+    };
+
+    window.prevLightbox = function() {
+        if (currentIndex > 0) showLightbox(currentIndex - 1);
+    };
+
+    window.nextLightbox = function() {
+        if (currentIndex < threadMedia.length - 1) showLightbox(currentIndex + 1);
+    };
+
+    document.addEventListener('keydown', function(e) {
+        const lightbox = document.getElementById('imageLightbox');
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevLightbox();
+        if (e.key === 'ArrowRight') nextLightbox();
+    });
+
+    document.addEventListener('DOMContentLoaded', initLightbox);
+})();
+</script></main></div><footer class="border-t border-base-200 bg-base-100 mt-auto"><div class="max-w-6xl mx-auto px-4 py-8"><div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2 text-sm font-semibold text-base-content"><i data-lucide="compass" class="w-4 h-4 text-primary"></i>
+        Thread Navigator
+      </div><nav class="flex flex-wrap items-center gap-4 text-sm"><a href="/about/" class="link link-hover opacity-70 hover:opacity-100">About</a><a href="/pricing/" class="link link-hover opacity-70 hover:opacity-100">Pricing</a><a href="/privacy/" class="link link-hover opacity-70 hover:opacity-100">Privacy</a><a href="/terms/" class="link link-hover opacity-70 hover:opacity-100">Terms</a><a href="/disclaimer/" class="link link-hover opacity-70 hover:opacity-100">Disclaimer</a></nav></div><nav aria-label="Creation tools" class="flex flex-wrap justify-center items-center gap-4 mt-6 text-sm"><a href="/visualize/screenshot-maker/" class="link link-hover opacity-70 hover:opacity-100">Screenshot Maker</a></nav><div class="text-center mt-6 text-xs opacity-50">
+      Made with ❤️ for the reading community
+      <span class="mx-1">&middot;</span><a href="/changelog/" class="hover:underline font-mono">v2.10.0</a></div></div></footer><script>
+    const THREAD_STATUS = "completed";
+    const THREAD_SLUG = "2117625737792585969";
+    const TOTAL_POSTS = 175;
+    const IS_AUTHENTICATED = false;
+    const IS_PREMIUM = false;
+</script><script defer src="/static/thread/js/thread.5f15930476c6.js"></script><script defer src="/static/main/js/main.f5f4851948a6.js"></script><script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65419fcfe35d2dd',t:'MTc5NjQ4NDcyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65419fcfe35d2dd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"963972e970fb48c3b4af1cbc18b74d57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

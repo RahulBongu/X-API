@@ -1,0 +1,57 @@
+{
+  "id": "TC03",
+  "name": "Frank–Wolfe with IP oracle and barrier contraction",
+  "purpose": "Solve the Bregman projection when the polytope has exponentially many vertices, using only a linear-minimisation oracle.",
+  "author_stated": [
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "FW builds an active set one vertex per iteration; IP oracle solves min_{z∈Z} c·z; barrier FW optimises over M′=(1−ε)M+εu because ∇R(μ)=ln μ+1 explodes near zero. Reported parameters: α=0.9, ε₀=0.1, tolerance 1e-6, 50–150 iterations, Gurobi 5.5."
+    },
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Paper reported 38% median accuracy improvement for FWMM over LCMM after ~45 settled games."
+    }
+  ],
+  "primary_sources": [
+    {
+      "record": "R0039",
+      "what": "FW is conditional gradient with linear-minimisation oracle; convergence O(L diam(M)/t); barrier variant from Krishnan et al. handles unbounded gradients; experiments use Gurobi 5.5, 30-minute projection limit."
+    },
+    {
+      "record": "R0039",
+      "what": "Verified nuance: 38% median improvement is for security prices at budget level 10 over hourly summaries; bundles improve 9% median. Excluding first 16 games, medians are 12.4% securities / 5.6% bundles."
+    }
+  ],
+  "math": "μ_t = argmin over conv(Z_{t−1}); z_t = argmin_{z∈Z} ∇F(μ_t)·z; gap g = ∇F(μ_t)·(μ_t−z_t); stop when g ≤ ε. Barrier contraction M′ = (1−ε)M + εu bounds the gradient with Lipschitz constant O(1/ε).",
+  "assumptions": [
+    "Convex objective; compact convex set; IP oracle available and fast enough.",
+    "Time limit must allow projection before the trading decision."
+  ],
+  "implementation": "R0044 (frank_wolfe.py) implements γ=2/(t+2) and calls an injected oracle. No Bregman objective, no barrier contraction, no active-set solve, no convergence gap, no IP solver. It is a generic conditional-gradient sketch.",
+  "failure_modes": [
+    "Slow IP oracle makes projections unusable in live markets (R0039 reports first success only after 45 games).",
+    "Unbounded LMSR gradient without contraction.",
+    "Placeholder oracle means no guarantees."
+  ],
+  "analyst_derived": [
+    "The 38% figure is real but conditional; the article omits the bundle result (9%) and the dependence on budget level and elapsed games.",
+    "Specific numeric parameters α=0.9, ε₀=0.1 and tolerance 1e-6 were not located in the primary paper text retrieved; they remain unverified as 'from research'.",
+    "R0044 omits every mechanism that makes FW valid for LMSR in R0039."
+  ],
+  "verification": "Algorithm class confirmed by primary source; article's parameter provenance and implementation completeness fail verification.",
+  "confidence": "High for theory; low for reported parameter provenance and repository implementation.",
+  "missing_evidence": [
+    "Primary evidence for α/ε/tolerance values.",
+    "Working barrier-FW code with IP oracle."
+  ],
+  "related": [
+    "TC01",
+    "TC02",
+    "R0012",
+    "R0039",
+    "R0044"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

@@ -1,0 +1,15 @@
+{"id": "X0001", "url": "https://arxiv.org/abs/2508.03474", "kind": "paper", "first_record": "R0019", "records": ["R0019"], "examined": true}
+{"id": "X0002", "url": "https://github.com/jackson-video-resources", "kind": "repository_or_file", "first_record": "R0019", "records": ["R0019"], "examined": false}
+{"id": "X0003", "url": "https://arxiv.org/abs/1606.02825", "kind": "paper", "first_record": "R0019", "records": ["R0019"], "examined": true}
+{"id": "X0004", "url": "https://github.com/jackson-video-resources/markov-hedge-fund-method", "kind": "repository_or_file", "first_record": "R0019", "records": ["R0019"], "examined": true}
+{"id": "X0005", "url": "https://huggingface.co/spaces/mteb/leaderboard", "kind": "tool_or_site", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0006", "url": "https://github.com/maticnetwork/whitepaper", "kind": "repository_or_file", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0007", "url": "https://github.com/Polymarket/py-clob-client", "kind": "repository_or_file", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0008", "url": "https://docs.polymarket.com/developers/CLOB/introduction#clob-introduction", "kind": "documentation", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0009", "url": "https://github.com/UMAprotocol/whitepaper/blob/master/UMA-DVM-oracle-whitepaper.pdf", "kind": "repository_or_file", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0010", "url": "https://arxiv.org/abs/2203.11171", "kind": "paper", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0011", "url": "https://arxiv.org/abs/2504.09376", "kind": "paper", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0012", "url": "https://docs.polymarket.com/polymarket-learn/markets/how-are-markets-created", "kind": "documentation", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0013", "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B", "kind": "tool_or_site", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0014", "url": "https://huggingface.co/Linq-AI-Research/Linq-Embed-Mistral", "kind": "tool_or_site", "first_record": "R0038", "records": ["R0038"], "examined": false}
+{"id": "X0015", "url": "https://arxiv.org/abs/1605.08618", "kind": "paper", "first_record": "R0040", "records": ["R0040"], "examined": false}

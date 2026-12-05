@@ -1,0 +1,22 @@
+What does the Polymarket math roadmap say about Bregman projection and why is it used?
+How does the Markov chains framework label market regimes and compute transition probabilities?
+What is the 11-step alpha combination procedure and why does it claim 50 weak signals beat one strong signal?
+What critical assessment does the 2026-07-19 third-party review give of the profit claims?
+Which GitHub repositories implement or discuss this material, and who is credited?
+What does the corpus say about Kelly criterion and position sizing?
+Which tools are promoted in the agentic-quant posts: QuantGPT, QuantPilot, REA, Kronos?
+What execution risks does the Polymarket article identify for retail traders?
+Are there contradictions about the account creation date or follower counts in the retrieved sources?
+Which source discusses Hidden Markov Models and what caveats does it give?
+What material is explicitly unavailable or incomplete in this knowledge base?
+What does the 12-step methodology source actually contain?
+"Bregman divergence"
+Does Proposition 4.1 in the primary paper support a guaranteed-profit claim, and against what market structure?
+What implementation defect exists in the mutual-exclusion constraint helper?
+What is the evidence tier of the Rattibha Markov article and why is it not authenticated original content?
+What is the exact publication date of the Kelly thread 2021050990942711849?
+What did the author post in December 2026?
+What does the search snippet say about 88K followers?
+How do the article and companion code disagree on Markov state indices?
+Does any source show audited live trading results for these methods?
+Was the 38% FWMM improvement universal across all reported metrics?

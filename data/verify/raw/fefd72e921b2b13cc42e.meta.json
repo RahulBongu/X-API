@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/projection/frank_wolfe.py",
+  "http_status": 200,
+  "bytes": 335,
+  "raw_file": "data/verify/raw/fefd72e921b2b13cc42e.txt",
+  "raw_sha256": "d12ce673e361de41d1ae695b8ecaeb1299e75af817fd03d152c77ff68e92a31d",
+  "fetched_at": "2026-12-05T15:47:51+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22game%20theory%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22game%20theory%22",
+  "http_status": 202,
+  "bytes": 15194,
+  "raw_file": "data/raw/d2c3f707d7978f86863d.html",
+  "raw_sha256": "bbccfa2d501aff4c4b9a0cf74d3f696ac662d0f07d8d3532a09ec9d6c6178bc1",
+  "fetched_at": "2026-12-05T15:32:49+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

@@ -1,0 +1,55 @@
+{
+  "id": "TC08",
+  "name": "Kelly and empirical position sizing",
+  "purpose": "Size positions from edge, odds and estimation uncertainty.",
+  "author_stated": [
+    {
+      "record": "R0035",
+      "date": "2026-04-08",
+      "claim": "f_empirical = f_kelly × (1 − CV_edge), with f_kelly=(p·b−q)/b and CV_edge from 10,000 Monte Carlo paths."
+    },
+    {
+      "record": "R0012",
+      "date": "2026-02-09",
+      "claim": "Modified Kelly f=(b·p−q)/b × sqrt(p); cap at 50% of order-book depth; $0.05 minimum edge."
+    },
+    {
+      "record": "R0019",
+      "date": "2026-07-19",
+      "claim": "Review: Kelly is standard but full-Kelly framing is reckless; fractional Kelly is the norm; edge-estimation error is the dominant risk."
+    }
+  ],
+  "primary_sources": [],
+  "math": "Standard Kelly: f*=(bp−q)/b where b is net odds, p win probability, q=1−p. The article's sqrt(p) multiplier and CV_edge discount are heuristic dampeners, not Kelly identities.",
+  "assumptions": [
+    "p and b are known or estimable.",
+    "Repeated independent bets.",
+    "No leverage constraints or execution risk beyond the stated caps."
+  ],
+  "implementation": "R0047 (sizing.py) implements max(0,(b·p−q)/b·√p), matching the article's heuristic rather than standard Kelly. It contains no CV_edge, no Monte Carlo, no depth cap and no fractional-Kelly parameter.",
+  "failure_modes": [
+    "Overbetting when p is estimated with error.",
+    "Full Kelly's volatility.",
+    "Ignoring correlated simultaneous bets."
+  ],
+  "analyst_derived": [
+    "Multiplying Kelly by √p is a damping heuristic; it is not derived from Kelly criterion and does not price estimation risk in the way fractional Kelly or CV-based shrinkage would.",
+    "R0047 omits the CV_edge adjustment described in R0035, so the two sources disagree on the implemented rule."
+  ],
+  "verification": "Standard Kelly is mathematically valid; the variants are author-defined heuristics with no primary-source backing in the corpus.",
+  "confidence": "High for standard Kelly; low for the modified rules' justification.",
+  "missing_evidence": [
+    "Derivation of √p damping.",
+    "Working Monte-Carlo CV_edge code.",
+    "Dedicated Kelly thread 2021050990942711849 is not preserved."
+  ],
+  "related": [
+    "TC04",
+    "TC07",
+    "R0012",
+    "R0035",
+    "R0019",
+    "R0047"
+  ],
+  "generated_at": "2026-12-05T16:10:05+00:00"
+}

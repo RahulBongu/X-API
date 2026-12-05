@@ -1,0 +1,121 @@
+{
+  "target": {
+    "raw": "@RohOnChain",
+    "kind": "account",
+    "username": "rohonchain",
+    "post_id": null,
+    "canonical_key": "account:rohonchain",
+    "target_id": "T-2a3de4b6e152",
+    "normalized_at": "2026-12-05T16:43:42+00:00"
+  },
+  "created_at": "2026-12-05T16:43:42+00:00",
+  "updated_at": "2026-12-05T16:43:43+00:00",
+  "steps": [
+    {
+      "id": "S01",
+      "kind": "resolve_target",
+      "desc": "Normalize the target and locate its archive.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "namespace": "C:\\xapi",
+        "db_exists": true,
+        "records": 56
+      }
+    },
+    {
+      "id": "S02",
+      "kind": "inventory",
+      "desc": "Count records, dates and evidence tiers in the archive.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "records": 56,
+        "first_date": "2016-06-09",
+        "last_date": "2026-11-30",
+        "tiers": {
+          "A": 4,
+          "B": 18,
+          "C": 18,
+          "D": 16
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "kind": "gaps",
+      "desc": "Load documented gap dispositions and outstanding work.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "gap_file": "data/gap_dispositions.jsonl",
+        "counts": {
+          "resolved": 4,
+          "partially_resolved": 6,
+          "unresolved": 4
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "kind": "media_accessibility",
+      "desc": "Record media references vs media actually inspected.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "media_references": 64,
+        "media_inspected": 0,
+        "note": "Media are reference-only unless the actual file was supplied and viewed."
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "retrieval_smoke",
+      "desc": "Ask a probe question and validate that citations resolve.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "question": "Bregman projection theorem",
+        "evidence_label": "MIXED EVIDENCE (see source labels)",
+        "citations": [
+          "R0019",
+          "R0039"
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "kind": "source_links",
+      "desc": "Record canonical source URLs and original-post metadata.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "x_urls_recorded_as_metadata": 22,
+        "example": [
+          "https://x.com/rohonchain",
+          "https://x.com/rohonchain/status/2017314080395296995",
+          "https://x.com/rohonchain/status/2041180375838498950"
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "user_intake",
+      "desc": "Check whether user-supplied material is pending import.",
+      "status": "done",
+      "attempts": 1,
+      "last_error": null,
+      "evidence": {
+        "intake_dir": "agent\\intake",
+        "pending_files": []
+      }
+    }
+  ],
+  "search_log": []
+}

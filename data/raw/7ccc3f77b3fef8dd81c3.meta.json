@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/loadxf/quant/main/docs/rohonchain-review.md",
+  "final_url": "https://raw.githubusercontent.com/loadxf/quant/main/docs/rohonchain-review.md",
+  "http_status": 200,
+  "bytes": 10476,
+  "raw_file": "data/raw/7ccc3f77b3fef8dd81c3.txt",
+  "raw_sha256": "7aae26a1eeade5b16224e5e9156a4d4898730e37b05526ab62907d16a0cc530f",
+  "fetched_at": "2026-12-05T15:32:44+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22self-improving%22%20agents",
+  "final_url": "https://html.duckduckgo.com/html/?q=%22RohOnChain%22%20%22self-improving%22%20agents",
+  "http_status": 202,
+  "bytes": 15190,
+  "raw_file": "data/raw/8a543deddc719553d9e4.html",
+  "raw_sha256": "2f448389024aeb8ba3a689cb9e980bcfe1238ef8bd7b96060e73f3bde11ed20e",
+  "fetched_at": "2026-12-05T15:32:51+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

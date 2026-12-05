@@ -1,0 +1,66 @@
+[
+  {
+   "id":"TC11","name":"Neural-network signal framework (stationary features + LSTM)","purpose":"Learn conditional expectation E[Y|X] from stationary features with an LSTM and deploy a sized signal.",
+   "author_stated":[
+    {"record":"R0051","date":"2026-05-11","claim":"A network trained with squared error learns E[Y|X], not the next realization; predicting raw prices fails because financial series are non-stationary. Use log returns, volatility ratios, volatility-normalized momentum, volume z-scores, spread signals and regime indicators; test each with ADF."},
+    {"record":"R0051","date":"2026-05-11","claim":"LSTM gated architecture (forget/input/output gates, cell state update c_t = f_t ⊙ c_{t-1} + i_t ⊙ g_t); sequential train/validation/test split with early stopping and walk-forward validation; expected directional accuracy 52-57%; half Kelly with 2% per-signal cap."}],
+   "primary_sources":[],
+   "math":"argmin_f E[(Y−f(X))²] = E[Y|X] (conditional mean); SGD θ ← θ − α∇θL; ADF stationarity test; LSTM gates as stated in the author text. Equations and code were images in the mirror and are not preserved.",
+   "assumptions":["Features and targets are approximately stationary.","Sequential splits prevent lookahead.","Validation/test discipline is actually followed."],
+   "implementation":"No runnable code preserved: the mirror rendered equations, PyTorch LSTM, training loop and walk-forward code as images. Marked [NOT PRESERVED BY MIRROR] in R0051.",
+   "failure_modes":["Non-stationarity / regime drift.","Overfitting; using the test set for design decisions.","KS>0.1 retraining trigger is a heuristic, not a validated threshold."],
+   "analyst_derived":["The identity argmin E[(Y−f(X))²]=E[Y|X] is a standard result and correctly stated.","The 52-57% directional accuracy figure is an author claim with no data in the record; it is not verified.","The half-Kelly + 2% cap in R0051 is more conservative than the sqrt(p) variant in R0012/R0047 — an internal inconsistency across posts, not a resolved correct answer."],
+   "verification":"Mathematical identity valid; architecture standard; performance and code not recoverable.",
+   "confidence":"High for identity, medium for architecture prose, low for profitability and reproducibility.",
+   "missing_evidence":["Image-only equations/code.","Out-of-sample results and live data."],
+   "related":["TC05","TC08","R0051","R0034"]
+  },
+  {
+   "id":"TC12","name":"Black-Scholes-Merton mispricing and Greeks","purpose":"Price European options from five inputs and trade the gap between theoretical value and market price.",
+   "author_stated":[
+    {"record":"R0052","date":"2026-07-22","claim":"C = S·N(d1) − K·e^(−rT)·N(d2), d1=[ln(S/K)+(r+σ²/2)T]/(σ√T), d2=d1−σ√T; Delta=N(d1); Gamma=N'(d1)/(Sσ√T); Vega=S√T·N'(d1); Theta=−[S N'(d1) σ/(2√T)] − rK e^(−rT) N(d2)."},
+    {"record":"R0052","date":"2026-07-22","claim":"With S=100, K=100, σ=30%, r=5%, T=1 the model gives 14.23 vs a 14.10 quote; the 0.13 gap is an expected-value edge only if repeated many times. LTCM illustrates model misuse, not model failure."}],
+   "primary_sources":[],
+   "math":"Standard Black-Scholes-Merton closed form and Greeks as stated; no primary paper text was retrieved for this card in the current round.",
+   "assumptions":["European exercise, constant volatility, continuous paths, frictionless markets, no dividends in the stated formula."],
+   "implementation":"No code; numeric example in prose only.",
+   "failure_modes":["Volatility clustering, jumps, fat tails, transaction costs; volatility skew invalidates constant-σ pricing.","Single-trade outcome can lose even with positive expected value."],
+   "analyst_derived":["The formula and Greeks match textbook Black-Scholes; the article's own limitations section is candid and partly offsets its 'win every trade' title.","The numeric illustration was not recomputed against a primary source in this round; treat 14.23 as a claim in the mirror, not independently verified here."],
+   "verification":"Formula is standard; numeric example unverified; no evidence of live profitability.",
+   "confidence":"High for standard formula, medium for the numeric illustration, low for edge claims.",
+   "missing_evidence":["Primary option-pricing text.","Backtest or live results for the mispricing rule."],
+   "related":["R0052","R0054","R0035"]
+  },
+  {
+   "id":"TC13","name":"Continuous strategy discovery pipeline","purpose":"Generate, backtest, validate and redeploy strategies continuously as older edges decay.",
+   "author_stated":[
+    {"record":"R0054","date":"2026-09-08","claim":"Four mispricing families: statistical arbitrage (Ornstein-Uhlenbeck / Engle-Granger), volatility surface (Heston), five-factor decomposition, and insider cluster buying (Cohen-Malloy-Pomorski 5.3% annual alpha)."},
+    {"record":"R0054","date":"2026-09-08","claim":"Two-layer stack: Kimi K3 Swarm Max scans ~300 markets with parallel sub-agents; GPT-6 Astra handles Hypothesis, Backtest and Validation bots; an 8-bot architecture with Risk Bot kill switches and Telegram alerts."}],
+   "primary_sources":[],
+   "math":"OU: dX=θ(μ−X)dt+σdW; Heston variance process dv=κ(θ−v)dt+ξ√v dW; Fama-French five-factor decomposition; Cluster Score formula as printed in R0054. All formula images were not preserved.",
+   "assumptions":["Model capabilities and pricing claims are as described by the author.","Validation thresholds actually prevent false discoveries.","Execution venues are accessible from a laptop."],
+   "implementation":"No runnable code preserved; prompts, Python scripts and formula images are absent from the mirror text.",
+   "failure_modes":["Alpha decay; multiple-testing/overfitting in continuous hypothesis generation.","Agent errors amplified across automated deployment.","Author's own honest scope excludes HFT colocation, licensed feeds and insider information."],
+   "analyst_derived":["The cited papers/models are real research topics, but no primary text for them was retrieved in this round; the 5.3% figure is second-hand.","No audited results, backtest outputs or live logs accompany the pipeline description; 'first alert within 6 hours' is a claim, not evidence."],
+   "verification":"Architecture documented; component math not verified against primary sources; profitability unverified.",
+   "confidence":"Low overall; high only that the author made these statements.",
+   "missing_evidence":["Primary papers for the four families.","Code, validation thresholds, logs and results."],
+   "related":["TC10","R0054","R0053","R0019"]
+  },
+  {
+   "id":"TC14","name":"Six-bot hedge-fund research desk","purpose":"Replace manual filings/transcript/sector/sentiment/insider research with a scheduled, shared-filesystem agent swarm.",
+   "author_stated":[
+    {"record":"R0053","date":"2026-08-21","claim":"Six bots: Filings Analyst, Earnings Analyst, Sector Research, Sentiment Analyst, Insider Tracker, Coordinator. Coordinator synthesises at 05:30 and delivers one brief by 06:00; maker/checker separation is the claimed edge."},
+    {"record":"R0053","date":"2026-08-21","claim":"One warning: a swarm without checkable stopping conditions fails quietly; checks must be external facts (EDGAR URL exists, mention count above 50, transcript size above 20KB), not the bot's own claim."}],
+   "primary_sources":[],
+   "math":"Not applicable; architecture description with externally checkable stop conditions.",
+   "assumptions":["Bots share a persistent filesystem and can be scheduled.","External stop conditions are actually enforced."],
+   "implementation":"System prompts, watchlist format and morning-brief example were image-only in the mirror and are marked [NOT PRESERVED].",
+   "failure_modes":["Over-flagging in early weeks (author acknowledges).","Bots self-reporting success without external checks.","Research layer explicitly does not replace market data, execution or private expert insight."],
+   "analyst_derived":["The 'research layer, not a trading system' scope statement is a meaningful limitation and reduces the strength of broader autonomous-trading claims.","No evidence of actual brief quality or performance is provided beyond an inaccessible image example."],
+   "verification":"Architecture documented; performance unverified.",
+   "confidence":"Medium for architecture as described, low for outcomes.",
+   "missing_evidence":["Bot prompts, example brief, measurable output comparison."],
+   "related":["TC10","TC13","R0053","R0001"]
+  }
+]

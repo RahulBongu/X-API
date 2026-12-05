@@ -1,0 +1,11 @@
+{
+  "url": "https://html.duckduckgo.com/html/?q=site%3Ax.com/RohOnChain/status%20%22Kelly%22",
+  "final_url": "https://html.duckduckgo.com/html/?q=site%3Ax.com/RohOnChain/status%20%22Kelly%22",
+  "http_status": 202,
+  "bytes": 15170,
+  "raw_file": "data/raw/a454185a5057b22c5b5e.html",
+  "raw_sha256": "8740906cc8bfe34daa1d2106cc34fe01e37a286ee1855e08c14079a7fdc3dd35",
+  "fetched_at": "2026-12-05T15:32:47+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}

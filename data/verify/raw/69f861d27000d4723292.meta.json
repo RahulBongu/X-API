@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/scripts/markov_regime.py",
+  "http_status": 200,
+  "bytes": 20722,
+  "raw_file": "data/verify/raw/69f861d27000d4723292.txt",
+  "raw_sha256": "cbb3275035e8b864956aa2f6220f697ffd6336269d16dd9e59676421789ec491",
+  "fetched_at": "2026-12-05T15:47:48+00:00",
+  "method": "direct GET; permitted public source; static review only",
+  "ok": true
+}

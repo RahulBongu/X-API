@@ -1,0 +1,68 @@
+# Topic map
+
+- verification: 13 records
+- search result: 12 records
+- source_code: 10 records
+- 💰 Finance & Crypto: 8 records
+- 🤖 AI & Machine Learning: 7 records
+- code: 7 records
+- 💻 Tech & Development: 6 records
+- 🔬 Science & Research: 3 records
+- github: 3 records
+- 🚀 Business & Startups: 2 records
+- 📰 News & Politics: 2 records
+- primary source: 2 records
+- academic: 2 records
+- discovery: 2 records
+- trading: 2 records
+- Kelly: 2 records
+- conflicting observation: 2 records
+- incomplete: 2 records
+- primary_paper_full: 2 records
+- profile: 1 records
+- AI engineering: 1 records
+- profile metrics: 1 records
+- video mirror: 1 records
+- loop engineering: 1 records
+- arbitrage: 1 records
+- critical review: 1 records
+- identity unverified: 1 records
+- Markov chains: 1 records
+- regime detection: 1 records
+- HMM: 1 records
+- alpha combination: 1 records
+- Fundamental Law: 1 records
+- prediction markets: 1 records
+- profile metadata: 1 records
+- 12-step methodology: 1 records
+- teaser: 1 records
+- official_doc: 1 records
+- neural networks: 1 records
+- LSTM: 1 records
+- stationarity: 1 records
+- Black-Scholes: 1 records
+- Greeks: 1 records
+- options: 1 records
+- expected value: 1 records
+- LTCM: 1 records
+- agentic research: 1 records
+- swarm: 1 records
+- Grok Bot: 1 records
+- filings: 1 records
+- insider signals: 1 records
+- strategy discovery: 1 records
+- Kimi K3 Swarm Max: 1 records
+- statistical arbitrage: 1 records
+- Heston: 1 records
+- Fama-French: 1 records
+- insider cluster: 1 records
+- quant education: 1 records
+- probability: 1 records
+- statistics: 1 records
+- linear algebra: 1 records
+- optimization: 1 records
+- stochastic calculus: 1 records
+- index: 1 records
+- thread inventory: 1 records
+
+See `data/analysis.md`, `cards/`, and `data/summaries.jsonl` for source-linked interpretation.

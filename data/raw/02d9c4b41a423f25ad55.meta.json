@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/skills/regime/SKILL.md",
+  "final_url": "https://raw.githubusercontent.com/jackson-video-resources/markov-hedge-fund-method/main/skills/regime/SKILL.md",
+  "http_status": 200,
+  "bytes": 6619,
+  "raw_file": "data/raw/02d9c4b41a423f25ad55.txt",
+  "raw_sha256": "cd9362a5caccb6892655b044cc9041d4c7c9f4897126c4f3d8266f9eb48a92da",
+  "fetched_at": "2026-12-05T15:32:41+00:00",
+  "method": "direct HTTP GET; permitted public source; no X host contacted",
+  "ok": true
+}
