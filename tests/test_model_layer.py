@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Tests for the provider-independent model layer. No network, no real keys."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import unittest
+from unittest import mock
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import model_layer as ml  # noqa: E402
+
+
+def ok_body(content="hello", tool_calls=None, usage=None):
+    msg = {"content": content}
+    if tool_calls:
+        msg["tool_calls"] = tool_calls
+    return json.dumps({"model": "subq-savant-1.4", "choices": [{"message": msg, "finish_reason": "stop"}],
+                       "usage": usage or {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}).encode()
+
+
+class TestConfig(unittest.TestCase):
+    def test_provider_ids(self):
+        self.assertEqual(ml.subq_config().model, "subq-savant-1.4")
+        self.assertEqual(ml.subq_config().base_url, "https://api.subq.ai/v1")
+        self.assertEqual(ml.subq_config().api_key_env, "SUBQ_API_KEY")
+        self.assertEqual(ml.openrouter_config().model, "stealth/tinsel-alpha")
+        self.assertEqual(ml.openrouter_config().base_url, "https://openrouter.ai/api/v1")
+
+    def test_availability_reads_env_only(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(ml.available(ml.subq_config()))
+        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-test-123"}, clear=True):
+            self.assertTrue(ml.available(ml.subq_config()))
+
+    def test_redaction(self):
+        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-secret-value"}, clear=True):
+            self.assertEqual(ml.redact("key sk-secret-value here", ml.subq_config()), "key [REDACTED] here")
+
+    def test_config_dict_has_no_key(self):
+        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-secret-value"}, clear=True):
+            d = ml.subq_config().to_dict()
+            self.assertNotIn("sk-secret-value", json.dumps(d))
+            self.assertEqual(d["api_key"], "from_env:SUBQ_API_KEY")
+
+
+class TestChatClient(unittest.TestCase):
+    def setUp(self):
+        self.env = mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-test"}, clear=True)
+        self.env.start()
+        self.addCleanup(self.env.stop)
+
+    def client(self, transport, **kw):
+        return ml.ChatClient(ml.subq_config(), transport=transport, sleep=lambda s: None, **kw)
+
+    def test_missing_key_raises_without_request(self):
+        calls = []
+        with mock.patch.dict(os.environ, {}, clear=True):
+            c = self.client(lambda *a: calls.append(1) or (200, ok_body()))
+            with self.assertRaises(ml.ProviderError) as ctx:
+                c.generate([{"role": "user", "content": "hi"}])
+        self.assertIn("SUBQ_API_KEY", str(ctx.exception))
+        self.assertEqual(calls, [])
+
+    def test_successful_generation_and_usage(self):
+        seen = {}
+
+        def transport(url, headers, payload, timeout):
+            seen.update(url=url, headers=headers, payload=payload, timeout=timeout)
+            return 200, ok_body("answer text")
+
+        c = self.client(transport)
+        resp = c.generate([{"role": "user", "content": "hi"}])
+        self.assertEqual(resp.text, "answer text")
+        self.assertEqual(resp.usage.total_tokens, 15)
+        self.assertEqual(seen["url"], "https://api.subq.ai/v1/chat/completions")
+        self.assertEqual(seen["headers"]["Authorization"], "Bearer sk-test")
+        self.assertEqual(seen["payload"]["model"], "subq-savant-1.4")
+        self.assertEqual(c.usage.total_tokens, 15)
+
+    def test_tool_call_parsing(self):
+        tc = [{"id": "call_1", "type": "function",
+               "function": {"name": "kb_search", "arguments": "{\"query\": \"Bregman\"}"}}]
+        c = self.client(lambda *a: (200, ok_body("", tool_calls=tc)))
+        resp = c.generate([{"role": "user", "content": "hi"}], tools=[{"type": "function", "function": {"name": "kb_search"}}])
+        self.assertEqual(resp.tool_calls[0].name, "kb_search")
+        self.assertEqual(resp.tool_calls[0].arguments, {"query": "Bregman"})
+
+    def test_retry_on_429_then_success(self):
+        statuses = [429, 200]
+
+        def transport(*a):
+            return statuses.pop(0), ok_body("after retry") if statuses == [] else b"rate limited"
+
+        c = self.client(transport)
+        resp = c.generate([{"role": "user", "content": "hi"}])
+        self.assertEqual(resp.text, "after retry")
+        self.assertEqual(c.requests_made, 2)
+
+    def test_no_retry_on_401(self):
+        c = self.client(lambda *a: (401, b"unauthorized"))
+        with self.assertRaises(ml.ProviderError) as ctx:
+            c.generate([{"role": "user", "content": "hi"}])
+        self.assertFalse(ctx.exception.retryable)
+        self.assertEqual(c.requests_made, 1)
+
+    def test_retries_exhausted_on_500(self):
+        c = self.client(lambda *a: (500, b"boom"))
+        with self.assertRaises(ml.ProviderError):
+            c.generate([{"role": "user", "content": "hi"}])
+        self.assertEqual(c.requests_made, 3)
+
+    def test_transport_exception_is_retryable(self):
+        n = {"n": 0}
+
+        def transport(*a):
+            n["n"] += 1
+            if n["n"] < 2:
+                raise TimeoutError("timed out")
+            return 200, ok_body("recovered")
+
+        c = self.client(transport)
+        self.assertEqual(c.generate([{"role": "user", "content": "hi"}]).text, "recovered")
+
+    def test_cancellation(self):
+        cancel = ml.CancelToken()
+        cancel.cancel("user aborted")
+        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-test"}, clear=True):
+            c = ml.ChatClient(ml.subq_config(), cancel=cancel, transport=lambda *a: (200, ok_body()))
+            with self.assertRaises(ml.ProviderError):
+                c.generate([{"role": "user", "content": "hi"}])
+
+    def test_request_limit(self):
+        c = self.client(lambda *a: (200, ok_body()), max_requests=1)
+        c.generate([{"role": "user", "content": "hi"}])
+        with self.assertRaises(ml.ProviderError):
+            c.generate([{"role": "user", "content": "again"}])
+
+    def test_structured_output(self):
+        c = self.client(lambda *a: (200, ok_body('{"answer": 42}')))
+        self.assertEqual(c.generate_structured([{"role": "user", "content": "hi"}], schema={}), {"answer": 42})
+
+    def test_vision_requires_capability(self):
+        c = self.client(lambda *a: (200, ok_body("seen")))
+        with self.assertRaises(ml.ProviderError) as ctx:
+            c.generate_with_image("describe", b"\x89PNG", "image/png")
+        self.assertIn("vision", str(ctx.exception))
+        cfg = ml.subq_config()
+        cfg.supports_vision = True
+        with mock.patch.dict(os.environ, {"SUBQ_API_KEY": "sk-test"}, clear=True):
+            c2 = ml.ChatClient(cfg, transport=lambda *a: (200, ok_body("a chart")))
+            self.assertEqual(c2.generate_with_image("describe", b"\x89PNG", "image/png").text, "a chart")
+
+    def test_mock_client_surface(self):
+        m = ml.MockChatClient([ml.ModelResponse(text="one"), ml.ModelResponse(text="two")])
+        self.assertEqual(m.generate([], tools=[]).text, "one")
+        self.assertEqual(m.generate([], tools=[]).text, "two")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

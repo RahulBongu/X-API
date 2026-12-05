@@ -138,6 +138,130 @@ def record(args) -> int:
     return 0
 
 
+def analyze(args) -> int:
+    """Inspect media with tools that actually exist. Never overstates what was seen."""
+    import shutil
+    import subprocess
+    rs = rows()
+    hit = [r for r in rs if r["id"].lower() == args.media_id.lower()]
+    if not hit:
+        print(f"ERROR: unknown media id {args.media_id}")
+        return 2
+    r = hit[0]
+    p = Path(r["local_path"])
+    if not p.exists():
+        print("ERROR: local file missing; cannot analyze.")
+        return 2
+    kind = r["media_type"]
+    findings: list[str] = []
+    method_parts: list[str] = []
+    inspected_kind = "metadata"
+
+    # -- images ---------------------------------------------------------
+    if kind == "image":
+        try:
+            from PIL import Image
+            with Image.open(p) as im:
+                im.verify()
+            with Image.open(p) as im:
+                dims = f"{im.width}x{im.height} {im.format} {im.mode}"
+            findings.append(f"Validated image: {dims}")
+            method_parts.append("PIL validation (local)")
+        except Exception as exc:  # noqa: BLE001
+            print(f"ERROR: invalid image: {exc}")
+            return 2
+        cfg, client = _vision_client(args.provider)
+        if client is None:
+            findings.append("VISION PROVIDER NOT CONFIGURED: image content was not analyzed; only format/size validated.")
+        else:
+            try:
+                resp = client.generate_with_image(
+                    "Extract all visible text, formulas, chart labels and diagram details. If illegible, say so.",
+                    p.read_bytes(), r["mime"])
+                findings.append("VISION ANALYSIS:\n" + (resp.text or "(empty response)"))
+                method_parts.append(f"{cfg.name}/{cfg.model} vision request")
+                inspected_kind = "full"
+            except Exception as exc:  # noqa: BLE001
+                findings.append(f"Vision request failed: {type(exc).__name__}: {exc}")
+
+    # -- video ----------------------------------------------------------
+    elif kind == "video":
+        ffprobe = shutil.which("ffprobe")
+        if not ffprobe:
+            findings.append("ffprobe not installed; no video metadata or frames.")
+        else:
+            probe = subprocess.run([ffprobe, "-v", "error", "-show_entries",
+                                    "format=duration:stream=codec_type,width,height,r_frame_rate",
+                                    "-of", "json", str(p)], capture_output=True, text=True, timeout=60)
+            findings.append("ffprobe metadata: " + (probe.stdout.strip() or probe.stderr.strip())[:800])
+            method_parts.append("ffprobe (local)")
+            ffmpeg = shutil.which("ffmpeg")
+            frame_paths = []
+            if ffmpeg:
+                DERIVATIVES.mkdir(parents=True, exist_ok=True)
+                for i in range(1, max(1, args.frames) + 1):
+                    frac = i / (args.frames + 1)
+                    fp = DERIVATIVES / f"{r['id']}_frame{i}.jpg"
+                    out = subprocess.run([ffmpeg, "-y", "-v", "error", "-ss", f"{frac:.3f}", "-i", str(p),
+                                          "-frames:v", "1", str(fp)], capture_output=True, text=True, timeout=120)
+                    if fp.exists():
+                        frame_paths.append(fp)
+            if not frame_paths:
+                findings.append("No frames extracted.")
+            else:
+                findings.append(f"Frames extracted at equal fractions (not full playback): {[str(x.name) for x in frame_paths]}")
+                method_parts.append("ffmpeg frame extraction (local)")
+                cfg, client = _vision_client(args.provider)
+                if client is None:
+                    findings.append("VISION PROVIDER NOT CONFIGURED: extracted frames were not analyzed.")
+                else:
+                    for fp in frame_paths:
+                        try:
+                            resp = client.generate_with_image("Describe this frame; read visible text and charts.", fp.read_bytes(), "image/jpeg")
+                            findings.append(f"FRAME {fp.name}: " + (resp.text or "(empty)"))
+                            inspected_kind = "partial"
+                        except Exception as exc:  # noqa: BLE001
+                            findings.append(f"Frame {fp.name} analysis failed: {exc}")
+
+    # -- audio ----------------------------------------------------------
+    elif kind == "audio":
+        ffprobe = shutil.which("ffprobe")
+        if ffprobe:
+            probe = subprocess.run([ffprobe, "-v", "error", "-show_entries", "format=duration:stream=codec_name,sample_rate,channels",
+                                    "-of", "json", str(p)], capture_output=True, text=True, timeout=60)
+            findings.append("ffprobe metadata: " + (probe.stdout.strip() or probe.stderr.strip())[:800])
+            method_parts.append("ffprobe (local)")
+        if not shutil.which("whisper"):
+            findings.append("TRANSCRIPTION UNAVAILABLE: whisper is not installed. Spoken content was not analyzed.")
+        else:
+            inspected_kind = "partial"
+    else:
+        findings.append(f"Unsupported media type {kind}.")
+
+    text = "\n".join(findings)
+    r["inspection"] = {"kind": inspected_kind, "method": "; ".join(method_parts) or "metadata only",
+                       "findings": text, "inspected_at": now()}
+    r["inspected"] = inspected_kind in ("full", "partial")
+    write(rs)
+    DERIVATIVES.mkdir(parents=True, exist_ok=True)
+    (DERIVATIVES / f"{r['id']}.txt").write_text(text, encoding="utf-8")
+    print(text)
+    print(f"\nRecorded {r['id']}: kind={inspected_kind} inspected={r['inspected']}")
+    return 0
+
+
+def _vision_client(provider: str):
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT))
+    import model_layer as ml
+    names = ["subq", "openrouter"] if provider == "auto" else [provider]
+    for name in names:
+        cfg = ml.provider_config(name)
+        if ml.available(cfg) and cfg.supports_vision:
+            return cfg, ml.ChatClient(cfg)
+    return None, None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -146,11 +270,16 @@ def main() -> int:
     p = sub.add_parser("record"); p.add_argument("media_id"); p.add_argument("--method", required=True)
     p.add_argument("--kind", choices=("full", "partial", "metadata"), required=True)
     p.add_argument("--findings", default="")
+    p = sub.add_parser("analyze"); p.add_argument("media_id")
+    p.add_argument("--provider", default="auto", choices=["auto", "subq", "openrouter"])
+    p.add_argument("--frames", type=int, default=3)
     args = ap.parse_args()
     if args.cmd == "register":
         return register(args)
     if args.cmd == "record":
         return record(args)
+    if args.cmd == "analyze":
+        return analyze(args)
     rs = rows()
     if args.cmd == "pending":
         rs = [r for r in rs if not r["inspected"]]

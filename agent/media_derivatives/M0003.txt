@@ -1,0 +1,19 @@
+ffprobe metadata: {
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "44100",
+            "channels": 1
+        }
+    ],
+    "format": {
+        "duration": "1.000000"
+    }
+}
+TRANSCRIPTION UNAVAILABLE: whisper is not installed. Spoken content was not analyzed.

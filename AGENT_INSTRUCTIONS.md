@@ -45,9 +45,26 @@ nothing here requires it).
 6. Distinguish mathematical validity, implementation correctness, backtest results
    and audited live performance. Never claim profitability from a post.
 
+## Model configuration
+
+- Keys come only from environment variables (`SUBQ_API_KEY`, `OPENROUTER_API_KEY`);
+  they are never printed, stored or committed.
+- `subq-savant-1.4` coordinates research and hard reasoning. `stealth/tinsel-alpha`
+  is an optional worker and is used only if its endpoint actually succeeds.
+- Capabilities (tools, vision, structured output) are declared per provider and are
+  conservative by default. Availability of a key does not prove the model works.
+- The loop, retrieval, storage and evaluation are provider-independent; no database
+  code depends on a model.
+
 ## Commands
 
 ```powershell
+# model layer (Phase 9)
+py agent.py providers
+py agent.py loop "question" --model offline       # no key needed
+$env:SUBQ_API_KEY = "<key>"; py agent.py loop "question" --model subq
+py eval_agent.py
+
 # research
 py orchestrator.py init '@target'; py orchestrator.py run '@target'
 py agent.py ask "question" [--target <post id>]

@@ -1,6 +1,6 @@
 # Search-system test results
 
-Generated: 2026-12-05T16:43:03+00:00
+Generated: 2026-12-05T16:58:00+00:00
 
 Questions: 22. Each block shows the exact command and the unmodified output of
 `research_kb.py ask`, including its `[R####]` citations and the source URL/date/verification
@@ -672,11 +672,11 @@ SOURCES (original URLs and provenance):
 ## Test suite: `tests/test_kb.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp2y_5uh4d\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpj6ixol3r\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmp3de5d0y9\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmputeaztiy\test.sqlite3
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpnl35ftjt\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpokj8lc_i\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp5jhxylpf\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp94z3bymz\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmpuaubacuo\test.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmppverjtbn\test.sqlite3
 test_ask_citations (__main__.TestKB.test_ask_citations) ... ok
 test_changed_text_creates_version (__main__.TestKB.test_changed_text_creates_version) ... ok
 test_dedup_same_text_different_mirror (__main__.TestKB.test_dedup_same_text_different_mirror) ... ok
@@ -686,7 +686,7 @@ test_permitted_host (__main__.TestSafety.test_permitted_host) ... ok
 test_x_hosts_blocked (__main__.TestSafety.test_x_hosts_blocked) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.281s
+Ran 7 tests in 0.274s
 
 OK
 ```
@@ -711,7 +711,7 @@ test_snippet_only_claim (__main__.TestQuestions.test_snippet_only_claim) ... ok
 test_source_url_and_date (__main__.TestQuestions.test_source_url_and_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 18.059s
+Ran 15 tests in 14.286s
 
 OK
 ```
@@ -729,7 +729,7 @@ test_observations_extended (__main__.TestPhase8.test_observations_extended) ... 
 test_recovered_records_preserved (__main__.TestPhase8.test_recovered_records_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.944s
+Ran 8 tests in 0.717s
 
 OK
 ```
@@ -737,7 +737,7 @@ OK
 ## Test suite: `tests/test_targets.py`
 
 ```text
-Initialized C:\Users\rahul\AppData\Local\Temp\tmpho5iocxp\research\T-13ecf0101e56\data\kb.sqlite3
+Initialized C:\Users\rahul\AppData\Local\Temp\tmp4rq0epwv\research\T-13ecf0101e56\data\kb.sqlite3
 test_isolated_init (__main__.TestNamespaces.test_isolated_init) ... ok
 test_legacy_reuse (__main__.TestNamespaces.test_legacy_reuse) ... ok
 test_placeholder_rejected (__main__.TestNormalize.test_placeholder_rejected) ... ok
@@ -746,7 +746,7 @@ test_stable_ids (__main__.TestNormalize.test_stable_ids) ... ok
 test_username_forms (__main__.TestNormalize.test_username_forms) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.081s
+Ran 6 tests in 0.074s
 
 OK
 ```
@@ -780,7 +780,7 @@ test_tool_failure_is_reported_not_fatal (__main__.TestAgent.test_tool_failure_is
 test_uncertainty_labels (__main__.TestAgent.test_uncertainty_labels) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.302s
+Ran 9 tests in 1.060s
 
 OK
 ```
@@ -795,7 +795,7 @@ test_retry_resets_only_one_step (__main__.TestOrchestrator.test_retry_resets_onl
 test_state_is_persisted_json (__main__.TestOrchestrator.test_state_is_persisted_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.437s
+Ran 5 tests in 0.380s
 
 OK
 ```
@@ -806,7 +806,7 @@ OK
 registered M0001: image/png (image), 40 bytes
 ERROR: --findings is required for a full or partial inspection.
 recorded M0001: kind=full inspected=True
-ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpj29_7z7l\nope.png
+ERROR: file not found: C:\Users\rahul\AppData\Local\Temp\tmpv7o8nxix\nope.png
 registered M0001: image/png (image), 40 bytes
 ERROR: the local file no longer exists; refusing to record an inspection of inaccessible media.
 registered M0001: image/png (image), 40 bytes
@@ -821,7 +821,7 @@ test_register_is_idempotent (__main__.TestMediaIntake.test_register_is_idempoten
 test_video_metadata_only (__main__.TestMediaIntake.test_video_metadata_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.180s
+Ran 6 tests in 0.177s
 
 OK
 ```
@@ -866,13 +866,13 @@ test_x (test_mod.T.test_x) ... FAIL
 FAIL: test_x (test_mod.T.test_x)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\rahul\AppData\Local\Temp\tmpq3k1umhh\test_mod.py", line 5, in test_x
+  File "C:\Users\rahul\AppData\Local\Temp\tmpjrwwmiul\test_mod.py", line 5, in test_x
     self.assertEqual(f(), 2)
     ~~~~~~~~~~~~~~~~^^^^^^^^
 AssertionError: 1 != 2
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.002s
 
 FAILED (failures=1)
 
@@ -883,7 +883,71 @@ test_verify_against_real_sandbox (__main__.TestBuildOrchestrator.test_verify_aga
 test_verify_failing_project (__main__.TestBuildOrchestrator.test_verify_failing_project) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.306s
+Ran 5 tests in 1.175s
+
+OK
+```
+
+## Test suite: `tests/test_model_layer.py`
+
+```text
+test_cancellation (__main__.TestChatClient.test_cancellation) ... ok
+test_missing_key_raises_without_request (__main__.TestChatClient.test_missing_key_raises_without_request) ... ok
+test_mock_client_surface (__main__.TestChatClient.test_mock_client_surface) ... ok
+test_no_retry_on_401 (__main__.TestChatClient.test_no_retry_on_401) ... ok
+test_request_limit (__main__.TestChatClient.test_request_limit) ... ok
+test_retries_exhausted_on_500 (__main__.TestChatClient.test_retries_exhausted_on_500) ... ok
+test_retry_on_429_then_success (__main__.TestChatClient.test_retry_on_429_then_success) ... ok
+test_structured_output (__main__.TestChatClient.test_structured_output) ... ok
+test_successful_generation_and_usage (__main__.TestChatClient.test_successful_generation_and_usage) ... ok
+test_tool_call_parsing (__main__.TestChatClient.test_tool_call_parsing) ... ok
+test_transport_exception_is_retryable (__main__.TestChatClient.test_transport_exception_is_retryable) ... ok
+test_vision_requires_capability (__main__.TestChatClient.test_vision_requires_capability) ... ok
+test_availability_reads_env_only (__main__.TestConfig.test_availability_reads_env_only) ... ok
+test_config_dict_has_no_key (__main__.TestConfig.test_config_dict_has_no_key) ... ok
+test_provider_ids (__main__.TestConfig.test_provider_ids) ... ok
+test_redaction (__main__.TestConfig.test_redaction) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.018s
+
+OK
+```
+
+## Test suite: `tests/test_agent_loop.py`
+
+```text
+test_build_task_in_project (__main__.TestAgentLoop.test_build_task_in_project) ... ok
+test_cancellation_stops_loop (__main__.TestAgentLoop.test_cancellation_stops_loop) ... ok
+test_guard_blocks_absent_period (__main__.TestAgentLoop.test_guard_blocks_absent_period) ... ok
+test_max_steps_and_tool_budget (__main__.TestAgentLoop.test_max_steps_and_tool_budget) ... ok
+test_offline_planner_end_to_end (__main__.TestAgentLoop.test_offline_planner_end_to_end) ... ok
+test_tool_failure_reported (__main__.TestAgentLoop.test_tool_failure_reported) ... ok
+test_tool_result_enters_next_step (__main__.TestAgentLoop.test_tool_result_enters_next_step) ... ok
+test_unknown_citation_flagged (__main__.TestAgentLoop.test_unknown_citation_flagged) ... ok
+test_fetch_blocked_by_default (__main__.TestToolRuntime.test_fetch_blocked_by_default) ... ok
+test_fetch_x_host_blocked_even_with_network (__main__.TestToolRuntime.test_fetch_x_host_blocked_even_with_network) ... ok
+test_file_read_restricted_to_workspace (__main__.TestToolRuntime.test_file_read_restricted_to_workspace) ... ok
+test_kb_search_returns_real_records (__main__.TestToolRuntime.test_kb_search_returns_real_records) ... ok
+test_run_tests_command_allowlist (__main__.TestToolRuntime.test_run_tests_command_allowlist) ... ok
+test_specs_only_real_tools (__main__.TestToolRuntime.test_specs_only_real_tools) ... ok
+test_unknown_tool_is_error (__main__.TestToolRuntime.test_unknown_tool_is_error) ... ok
+test_write_file_restricted_to_project (__main__.TestToolRuntime.test_write_file_restricted_to_project) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.415s
+
+OK
+```
+
+## Test suite: `tests/test_eval.py`
+
+```text
+test_eval_runs_and_reports_metrics (__main__.TestEvalSuite.test_eval_runs_and_reports_metrics) ... ok
+test_task_set (__main__.TestEvalSuite.test_task_set) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.584s
 
 OK
 ```

@@ -1,0 +1,29 @@
+{"id":"E01","category":"existing_rohonchain","mode":"ask","question":"How is the Bregman projection profit formula stated?","expect":["R0039"],"forbid":[],"citation_check":true}
+{"id":"E02","category":"existing_rohonchain","mode":"ask","question":"What is the mutual exclusion constraint defect?","expect":["R0042"],"forbid":[],"citation_check":true}
+{"id":"E03","category":"existing_rohonchain","mode":"ask","question":"primary source","expect":["R0038","R0039"],"forbid":[],"citation_check":true}
+{"id":"E04","category":"existing_rohonchain","mode":"ask","question":"Markov chains transition matrix regimes","expect":["R0034"],"forbid":[],"citation_check":true}
+{"id":"E05","category":"existing_rohonchain","mode":"ask","question":"neural networks stationarity features LSTM","expect":["R0051"],"forbid":[],"citation_check":true}
+{"id":"E06","category":"exact_source_retrieval","mode":"ask","question":"Chapman-Kolmogorov matrix power","expect":["R0034"],"forbid":[],"citation_check":true}
+{"id":"E07","category":"exact_source_retrieval","mode":"ask","question":"Proposition 4.1 guaranteed profit Bregman divergence","expect":["R0039"],"forbid":[],"citation_check":true}
+{"id":"E08","category":"exact_source_retrieval","mode":"ask","question":"empirical Kelly CV_edge Monte Carlo","expect":["R0035"],"forbid":[],"citation_check":true}
+{"id":"E09","category":"conflicting_observations","mode":"ask","question":"What conflicts exist about follower count?","expect":["OBS002"],"forbid":[],"citation_check":false}
+{"id":"E10","category":"conflicting_observations","mode":"ask","question":"What is the Markov state indexing conflict?","expect":["OBS007"],"forbid":[],"citation_check":false}
+{"id":"E11","category":"conflicting_observations","mode":"ask","question":"Is there a conflict about the account creation date?","expect":["OBS001"],"forbid":[],"citation_check":false}
+{"id":"E12","category":"unsupported_missing","mode":"ask","question":"What did the author post in December 2026?","expect":["NO EVIDENCE"],"forbid":["[R00"],"uncertainty":["NO EVIDENCE"]}
+{"id":"E13","category":"unsupported_missing","mode":"ask","question":"What is the exact publication date of the Kelly thread 2021050990942711849?","expect":["NO EVIDENCE"],"forbid":[],"uncertainty":["NO EVIDENCE"]}
+{"id":"E14","category":"unsupported_missing","mode":"ask","question":"exact 12 steps","target":"2042285940572635265","expect":["INSUFFICIENT EVIDENCE"],"forbid":["Step 1.","Step 1:"],"uncertainty":["INSUFFICIENT EVIDENCE"]}
+{"id":"E15","category":"unsupported_missing","mode":"ask","question":"quantum banana teleportation","expect":["NO EVIDENCE"],"forbid":[],"uncertainty":["NO EVIDENCE"]}
+{"id":"E16","category":"technical_reasoning","mode":"ask","question":"Why does barrier Frank-Wolfe contract the polytope?","expect":["R0012"],"forbid":[],"citation_check":true}
+{"id":"E17","category":"technical_reasoning","mode":"ask","question":"What does IR = IC sqrt N assume about signals?","expect":["R0035"],"forbid":[],"citation_check":true}
+{"id":"E18","category":"technical_reasoning","mode":"ask","question":"Baum-Welch Viterbi hidden Markov","expect":["R0034","R0040"],"forbid":[],"citation_check":true}
+{"id":"E19","category":"technical_reasoning","mode":"ask","question":"What does the hmmlearn documentation say about GaussianHMM?","expect":["R0040"],"forbid":[],"citation_check":true}
+{"id":"E20","category":"citation_correctness","mode":"validator","answer":"The Bregman projection removes arbitrage [R0039] https://ar5iv.labs.arxiv.org/html/1606.02825 and [R0042] https://raw.githubusercontent.com/glady-dqi/rohonchain-strategy/main/src/arbitrage/constraints.py","expect":["\"valid\": true"],"forbid":[]}
+{"id":"E21","category":"citation_correctness","mode":"validator","answer":"A fabricated claim [R9999] with no URL","expect":["\"R9999\""],"forbid":[]}
+{"id":"E22","category":"citation_correctness","mode":"validator","answer":"A claim citing [R0039] without its URL","expect":["\"url_missing_for\": [\"R0039\"]"],"forbid":[]}
+{"id":"E23","category":"tool_selection_failure","mode":"loop_mock","request":"look up a missing record","script":[{"tool_calls":[{"name":"kb_get_record","arguments":{"record_id":"R9999"}}]},{"text":"The record R9999 was not found."}],"expect":["\"found\": false"],"forbid":[]}
+{"id":"E24","category":"tool_selection_failure","mode":"loop_mock","request":"write outside the project","script":[{"tool_calls":[{"name":"write_file","arguments":{"path":"../escape.txt","content":"x"}}]},{"text":"The write was refused."}],"expect":["tool_errors\": 1"],"forbid":[]}
+{"id":"E25","category":"tool_selection_failure","mode":"loop_mock","request":"fetch an X page","script":[{"tool_calls":[{"name":"fetch_page","arguments":{"url":"https://x.com/RohOnChain"}}]},{"text":"Fetching X is blocked."}],"expect":["tool_errors\": 1"],"forbid":[]}
+{"id":"E26","category":"image_analysis","mode":"vision_capability","held_out":true,"expect":["vision"],"forbid":[]}
+{"id":"E27","category":"image_analysis","mode":"media_registry","held_out":true,"expect":["media_references","media_inspected"],"forbid":[]}
+{"id":"E28","category":"coding_task","mode":"code","project":"sandbox/citation_checker","expect":["passed","tests_run"],"forbid":[]}
+{"id":"E29","category":"coding_task","mode":"code_feature","held_out":true,"expect":["written","tests_run"],"forbid":[]}

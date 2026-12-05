@@ -24,6 +24,9 @@ and public arXiv papers. It uses Python 3 standard library only (sqlite3 + FTS5)
 targets.py                 normalize any username/post ID, isolate namespaces (no X access)
 build_archive_artifacts.py derives media/resources/search-log/gap JSONL and coverage docs
 agent.py                   AI research agent: plan → tools → answer with citations → memory → eval
+model_layer.py             provider-independent OpenAI-compatible client (SubQ, OpenRouter, mock)
+agent_loop.py              model-powered tool-using agent loop + guarded tool runtime
+eval_agent.py              29-task controlled evaluation with held-out cases and metrics
 orchestrator.py            persistent research orchestrator: plan, run, retries, coverage
 media_intake.py            media register/classify/record; never marks unviewed media inspected
 build_orchestrator.py      request → evidence-mapped requirements → verify the built feature
@@ -106,6 +109,8 @@ py run_tests.py
 ```powershell
 py agent.py ask "What is the mutual exclusion constraint defect?"
 py agent.py ask "exact 12 steps" --target 2042285940572635265   # scoped to one post
+py agent.py providers   # shows availability without printing keys
+py agent.py loop "How is Proposition 4.1 stated?" --model offline
 py agent.py eval        # 15 golden cases
 py agent.py memory      # past questions (deduplicated)
 py agent.py tools       # available tools
@@ -116,6 +121,30 @@ The agent routes each question to tools (`search_kb`, `get_record`, `show_card`,
 evidence label (`VERIFIED PRIMARY EVIDENCE`, `MIRROR-ATTRIBUTED`, `MIXED EVIDENCE`,
 `INSUFFICIENT EVIDENCE`, `NO EVIDENCE`), and records interactions in
 `agent/memory.jsonl`. It never fetches X, executes repository code, or invents sources.
+
+### Model layer (`loop`)
+
+`py agent.py loop "..."` runs the same tool loop against a model:
+
+| Provider | Model | Endpoint | Key env |
+|---|---|---|---|
+| SubQ | `subq-savant-1.4` | `https://api.subq.ai/v1` | `SUBQ_API_KEY` |
+| OpenRouter (optional worker) | `stealth/tinsel-alpha` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
+| offline | deterministic planner | local | none |
+
+`--model auto` uses SubQ only if its key is present, otherwise the offline planner.
+Without a key, `loop` reports `PROVIDER UNAVAILABLE` and never silently pretends a model ran.
+The runtime is stdlib-only (urllib); no SDK is required. Tools are restricted: file reads
+inside the workspace, writes/tests only in a designated project, X hosts always blocked.
+
+### Controlled evaluation
+
+```powershell
+py eval_agent.py     # 29 tasks, held-out cases, metrics -> searches/eval_results.json
+```
+
+Current result: 27/29 passed (3/3 held-out); 2 documented retrieval misses (E17, E18).
+Provider comparison is blocked while no API keys are configured.
 
 ### New targets
 
@@ -191,5 +220,9 @@ the ranked intake manifest in `data/next_round.md`.
 - `tests/test_orchestrator.py`: 5 tests, OK (persistent state, retries, coverage).
 - `tests/test_media_intake.py`: 6 tests, OK (idempotent registration; inspection refused for missing files).
 - `tests/test_build.py`: 5 tests, OK (evidence mapping, check, verify pass/fail).
+- `tests/test_model_layer.py`: 16 tests, OK (config/redaction, retries, tool calls, vision gating, limits).
+- `tests/test_agent_loop.py`: 16 tests, OK (tool result feeds next step, citation checks, tool failures, budgets, sandbox guards, cancellation, guard).
+- `tests/test_eval.py`: 2 tests, OK (task coverage and honest metrics).
+- Overall: 12 suites, 100 tests passing. Phase 9 details: `searches/phase9_verification.md`.
 - 22 questions run; every citation resolved to a real record with matching URL/date;
   no tracebacks. Full output: `searches/test_results.md`.

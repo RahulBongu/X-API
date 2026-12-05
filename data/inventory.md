@@ -1,6 +1,6 @@
 # Inventory audit
 
-Generated: 2026-12-05T16:43:30+00:00
+Generated: 2026-12-05T16:58:22+00:00
 Database: `data/kb.sqlite3`. Retrieval dates present: 2026-12-05.
 
 ## 1. Source inventory

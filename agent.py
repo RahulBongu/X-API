@@ -218,8 +218,8 @@ def execute(con, steps: list[dict]) -> list[dict]:
 
 
 def evidence_label(results: list[dict]) -> str:
-    recs = [r for x in results if x["tool"] == "search_kb" and "results" in x for r in x["results"]]
-    recs += [x["record"] for x in results if x["tool"] == "get_record" and x.get("found")]
+    recs = [r for x in results if x.get("tool") == "search_kb" and "results" in x for r in x["results"]]
+    recs += [x["record"] for x in results if x.get("tool") == "get_record" and x.get("found")]
     if not recs:
         return "NO EVIDENCE"
     if not any(r["completeness"] in SUFFICIENT for r in recs):
@@ -439,6 +439,39 @@ def evaluate() -> int:
     return 0 if not failed else 1
 
 
+def run_loop(args) -> int:
+    from agent_loop import AgentLoop, OfflinePlannerClient, ToolRuntime
+    import model_layer as ml
+    runtime = ToolRuntime(project_root=Path(args.project) if args.project else None,
+                          allow_network=args.allow_network)
+    model = args.model
+    if model == "auto":
+        model = "subq" if ml.available(ml.subq_config()) else "offline"
+    if model == "offline":
+        client = OfflinePlannerClient()
+    else:
+        cfg = ml.provider_config(model)
+        if not ml.available(cfg):
+            print(f"PROVIDER UNAVAILABLE: {cfg.api_key_env} is not set; cannot call {cfg.name}/{cfg.model}.")
+            print("No silent fallback. Re-run with --model offline to use the deterministic planner.")
+            return 2
+        client = ml.ChatClient(cfg)
+    loop = AgentLoop(client, runtime, max_steps=args.max_steps, guard=runtime.missing_reference)
+    out = loop.run(args.request)
+    meta = {k: v for k, v in out.items() if k != "answer"}
+    print(json.dumps(meta, indent=2, ensure_ascii=False)[:1800])
+    print("\nANSWER:\n" + out["answer"])
+    return 0 if out["citation_check"]["valid"] else 1
+
+
+def providers_cmd(args) -> int:
+    import model_layer as ml
+    for cfg in (ml.subq_config(), ml.openrouter_config()):
+        print(f"{cfg.name}: model={cfg.model}  base={cfg.base_url}  key_env={cfg.api_key_env}  "
+              f"available={ml.available(cfg)}  tools={cfg.supports_tools}  vision={cfg.supports_vision}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -446,7 +479,16 @@ def main() -> int:
     sub.add_parser("eval")
     p = sub.add_parser("memory"); p.add_argument("--limit", type=int, default=10)
     sub.add_parser("tools")
+    p = sub.add_parser("providers"); p.set_defaults(fn=providers_cmd)
+    p = sub.add_parser("loop"); p.add_argument("request")
+    p.add_argument("--model", default="auto", choices=["auto", "subq", "openrouter", "offline"])
+    p.add_argument("--max-steps", type=int, default=6)
+    p.add_argument("--allow-network", action="store_true")
+    p.add_argument("--project")
+    p.set_defaults(fn=run_loop)
     args = ap.parse_args()
+    if args.cmd == "providers" or args.cmd == "loop":
+        return args.fn(args)
     if args.cmd == "ask":
         print_answer(run_ask(args.question, args.target, args.limit))
         return 0

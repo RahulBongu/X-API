@@ -1,0 +1,1 @@
+900x360 PNG white background. Visible text: 'IR = IC x sqrt(N)'; 'Bregman projection: D(mu||theta) - g(mu)'; '[R0039] primary paper'. Below the text: an outlined rectangle containing four gray bars of increasing then decreasing height. All text legible; no illegible areas.

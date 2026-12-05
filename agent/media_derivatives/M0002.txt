@@ -1,0 +1,1 @@
+2.0s 640x360 10fps testsrc video. Two frames extracted at equal fractions (t~0.67s and t~1.33s); only frame1 (t~0.67s) was viewed: standard ffmpeg test pattern (color bars and moving elements). No full playback; frame2 was extracted but not examined. No audio stream analyzed.

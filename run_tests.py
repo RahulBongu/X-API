@@ -53,7 +53,8 @@ def main() -> int:
         ]
     for suite in ("tests/test_kb.py", "tests/test_retrieval.py", "tests/test_phase8.py",
                   "tests/test_targets.py", "tests/test_archive.py", "tests/test_agent.py",
-                  "tests/test_orchestrator.py", "tests/test_media_intake.py", "tests/test_build.py"):
+                  "tests/test_orchestrator.py", "tests/test_media_intake.py", "tests/test_build.py",
+                  "tests/test_model_layer.py", "tests/test_agent_loop.py", "tests/test_eval.py"):
         proc = subprocess.run([PY, str(ROOT / suite)], capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
         lines += [
